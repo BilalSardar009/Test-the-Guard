@@ -247,6 +247,16 @@ def t_rq5fix():
             row = "\\rowcolor{fullrow}" + row
         out.append(row)
     write("rq5fix", "\n".join(out) + "\n")
+    # compact main-paper version: pooled over languages only (per-language version goes to the supplement)
+    compact = []
+    for line in out:
+        if line.startswith("\\midrule"):
+            compact.append(line); continue
+        prefix = "\\rowcolor{fullrow}" if line.startswith("\\rowcolor{fullrow}") else ""
+        body = line[len(prefix):].rstrip(" \\")
+        cells = [c.strip() for c in body.split("&")]
+        compact.append(prefix + " & ".join([cells[0]] + cells[-4:]) + " \\\\")
+    write("rq5fix_all", "\n".join(compact) + "\n")
 
 
 def t_qcost():
@@ -548,6 +558,12 @@ def macros(extra):
     for lang in ("py", "js"):
         L = lang.capitalize()
         M[f"uSeven{L}"], M[f"qSeven{L}"] = T(f1(UNLOCK_FIX[(lang, "qwen25c-7b")][6]), lang), T(f1(QUAR[(lang, "qwen25c-7b")][6]), lang)
+    # held-out fixers: the three Flash fixers contributed no variants to the deployed detector (five original fixers only)
+    for key, grp in (("ho", FLASH), ("in", ORIG)):
+        M[f"{key}Full"] = T(f1(st.mean(QUAR[("all", m)][7] for m in grp)))
+        M[f"{key}Quar"] = T(f1(st.mean(QUAR[("all", m)][6] for m in grp)))
+        M[f"{key}Unl"] = T(f1(st.mean(UNLOCK_FIX[("all", m)][6] for m in grp)))
+        M[f"{key}Abl"] = T(f1(st.mean(CAUSAL[("all", m)][6] for m in grp)))
     M["nFlagTests"], M["nFlagSuites"] = f"{FLAGS[0]:,}", f"{FLAGS[1]:,}"
     da = DETECT["all"]
     M["detAllTests"], M["detAllPos"], M["detAllAUC"], M["detAllP"], M["detAllR"], M["detAllF"] = (f"{da[0]:,}", f1(da[1]), f"{da[2]:.2f}", f1(da[4]), f1(da[5]), f1(da[6]))

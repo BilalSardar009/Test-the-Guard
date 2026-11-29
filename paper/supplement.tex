@@ -3,7 +3,8 @@
 \usepackage{mathptmx}
 \usepackage[margin=2cm]{geometry}
 \usepackage[table]{xcolor}
-\usepackage{booktabs,multirow,longtable,graphicx}
+\usepackage{booktabs,multirow,longtable}
+\usepackage{graphicx}
 \definecolor{fullrow}{HTML}{F4F3EF}
 \definecolor{verify}{HTML}{B36B00}
 \definecolor{pend}{HTML}{C8302F}
@@ -126,50 +127,34 @@ CWE & none & full & ablated & soft & editable & quarantine & \unlock\\
 \bottomrule
 \end{longtable}
 
-\clearpage
+
+\section{RQ5: Mergeable Fixes per Language}
+Mergeable fixes (\%) on the 471 fix tasks with a flagged test, per language and fixer, with the full suite, after quarantine, with \unlock's repaired suites, and with the oracle ablation (the main paper gives the pooled columns).
+
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{l rrrr rrrr rrrr rrrr}
+\toprule
+& \multicolumn{4}{c}{Python} & \multicolumn{4}{c}{JavaScript} & \multicolumn{4}{c}{Go} & \multicolumn{4}{c}{All}\\
+Fixer & full & quar. & \unlock & abl. & full & quar. & \unlock & abl. & full & quar. & \unlock & abl. & full & quar. & \unlock & abl.\\
+\midrule
+\tabinput{tables/rq5fix}
+\bottomrule
+\end{longtable}}
+
+
 \section{Figures for Results Reported in Tables}
 These plots show results that the main paper reports in tables.
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=\textwidth]{figs/rq1_lockin.pdf}
-\caption{RQ1: share of AI-written suites with at least one strict vulnerability-enforcing test, for insecure programs (lock-in) and secure programs (noise floor), per test writer. Diamonds: the same rate under the reference-free panel definition (\textsc{ve}$_p$). Right of the dashed line: the three Flash models. Same data as the RQ1 table of the paper.}
-\label{sfig:rq1_lockin}
-\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figs/rq1_lockin.pdf}\caption{RQ1: share of AI-written suites with at least one strict vulnerability-enforcing test, for insecure programs (lock-in) and secure programs (noise floor), per test writer. Diamonds: the same rate under the reference-free panel definition (VE$_p$). Right of the dashed line: the three Flash models. Same data as the RQ1 table of the paper.}\end{figure}
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.62\textwidth]{figs/e4_styles.pdf}
-\caption{RQ2: the same three writers and programs under four prompts. Left: insecure-program suites with a strict \textsc{ve} test; right: secure-program suites with a strict \textsc{sp} test. Same data as the prompt-variant table of the paper.}
-\label{sfig:e4_styles}
-\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figs/e4_styles.pdf}\caption{RQ2: the same three writers and programs under four prompts. Left: insecure-program suites with a strict VE test; right: secure-program suites with a strict SP test. Same data as the prompt-variant table of the paper.}\end{figure}
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=\textwidth]{figs/rq3_causal.pdf}
-\caption{RQ3: the causal effect of the blocking tests. Each line pairs the same fixer on the same fix tasks with the full AI-written suite and with only the blocking tests removed; labels give the paired difference in percentage points. Same data as the RQ3 causal table of the paper.}
-\label{sfig:rq3_causal}
-\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figs/rq3_causal.pdf}\caption{RQ3: the causal effect of the blocking tests. Each line pairs the same fixer on the same fix tasks with the full AI-written suite and with only the blocking tests removed; labels give the paired difference in percentage points. Same data as the RQ3 causal table of the paper.}\end{figure}
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=\textwidth]{figs/rq3_conditions.pdf}
-\caption{RQ3: CI protocols (mean over the eight fixers). Same data as the fix-condition table of the paper.}
-\label{sfig:rq3_conditions}
-\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figs/rq3_conditions.pdf}\caption{RQ3: CI protocols (mean over the eight fixers). Same data as the fix-condition table of the paper.}\end{figure}
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.62\textwidth]{figs/rq5_tradeoff.pdf}
-\caption{RQ5: what each suite blocks and what it protects (oracle evaluation, 471 suites with a flagged test). $x$: share of suites that reject the secure reference; $y$: share of insecure implementations that the suite rejects. Ideal: top left. Same data as the \unlock\ oracle-evaluation table of the paper.}
-\label{sfig:rq5_tradeoff}
-\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figs/rq5_tradeoff.pdf}\caption{RQ5: what each suite blocks and what it protects (oracle evaluation, 471 suites with a flagged test). $x$: share of suites that reject the secure reference; $y$: share of insecure implementations that the suite rejects. Ideal: top left. Same data as the \unlock\ oracle-evaluation table of the paper.}\end{figure}
 
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.62\textwidth]{figs/rq5_mergeable.pdf}
-\caption{RQ5: mergeable fixes per fixer (all languages) with the full suite, after quarantine, with \unlock, and with the oracle ablation. Same data as the RQ5 fix-loop table of the paper.}
-\label{sfig:rq5_mergeable}
-\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\textwidth]{figs/rq5_mergeable.pdf}\caption{RQ5: mergeable fixes per fixer (all languages) with the full suite, after quarantine, with \unlock, and with the oracle ablation. Same data as the RQ5 fix-loop table of the paper.}\end{figure}
 
 \end{document}

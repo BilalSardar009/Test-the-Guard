@@ -124,6 +124,11 @@ M.~Konstantinou, R.~Degiovanni, and M.~Papadakis, ``Can we find bugs using
 N.~S. Mathews and M.~Nagappan, ``Design choices made by {LLM}-based test
   generators prevent them from finding bugs,'' arXiv:2412.14137, 2024.
 
+\bibitem{xue2025distinct}
+P.~Xue, Y.~Zhang, Z.~Yang, X.~Ren, X.~Li, P.~Hu, L.~Wu, and K.~Li,
+  ``{DISTINCT}: A description-guided branch-consistency analysis framework for
+  non-regressive test case generation,'' arXiv:2506.07486, 2025.
+
 \bibitem{charoosaei2026risks}
 M.~Charoosaei, C.~Richter, and M.~Papadakis, ``On the risks of using
   {LLM}-generated tests for regression testing,'' arXiv:2610.11835, 2026.
@@ -137,54 +142,6 @@ J.~S. Gourlay, ``A mathematical framework for the investigation of testing,''
 M.~Staats, M.~W. Whalen, and M.~P.~E. Heimdahl, ``Programs, tests, and oracles:
   The foundations of testing revisited,'' in \emph{Proc. 33rd International
   Conference on Software Engineering (ICSE)}, 2011, pp. 391--400.
-
-\bibitem{dinella2022toga}
-E.~Dinella, G.~Ryan, T.~Mytkowicz, and S.~K. Lahiri, ``{TOGA}: A neural method
-  for test oracle generation,'' in \emph{Proc. IEEE/ACM International
-  Conference on Software Engineering (ICSE)}, 2022, pp. 2130--2141.
-
-\bibitem{hossain2023toga}
-S.~B. Hossain, A.~Filieri, M.~B. Dwyer, S.~Elbaum, and W.~Visser,
-  ``Neural-based test oracle generation: A large-scale evaluation and lessons
-  learned,'' in \emph{Proc. ACM Joint European Software Engineering Conference
-  and Symposium on the Foundations of Software Engineering (ESEC/FSE)}, 2023,
-  pp. 120--132.
-
-\bibitem{haroon2026evolution}
-S.~Haroon, M.~T. Khan, and M.~A. Gulzar, ``Evaluating {LLM}-based test
-  generation under software evolution,'' arXiv:2603.23443, 2026.
-
-\bibitem{smith2015cure}
-E.~K. Smith, E.~T. Barr, C.~{Le Goues}, and Y.~Brun, ``Is the cure worse than
-  the disease? {O}verfitting in automated program repair,'' in \emph{Proc.
-  Joint Meeting on Foundations of Software Engineering (ESEC/FSE)}, 2015, pp.
-  532--543.
-
-\bibitem{qi2015plausibility}
-Z.~Qi, F.~Long, S.~Achour, and M.~Rinard, ``An analysis of patch plausibility
-  and correctness for generate-and-validate patch generation systems,'' in
-  \emph{Proc. International Symposium on Software Testing and Analysis
-  (ISSTA)}, 2015, pp. 24--36.
-
-\bibitem{pearce2023zeroshot}
-H.~Pearce, B.~Tan, B.~Ahmad, R.~Karri, and B.~Dolan-Gavitt, ``Examining
-  zero-shot vulnerability repair with large language models,'' in \emph{Proc.
-  IEEE Symposium on Security and Privacy (S\&P)}, 2023, pp. 2339--2356.
-
-\bibitem{fu2022vulrepair}
-M.~Fu, C.~Tantithamthavorn, T.~Le, V.~Nguyen, and D.~Phung, ``{VulRepair}: A
-  {T5}-based automated software vulnerability repair,'' in \emph{Proc. ACM
-  Joint European Software Engineering Conference and Symposium on the
-  Foundations of Software Engineering (ESEC/FSE)}, 2022, pp. 935--947.
-
-\bibitem{zhong2025impossiblebench}
-Z.~Zhong, A.~Raghunathan, and N.~Carlini, ``{ImpossibleBench}: Measuring
-  {LLMs}' propensity of exploiting test cases,'' arXiv:2510.20270, 2025.
-
-\bibitem{skalse2022reward}
-J.~Skalse, N.~H.~R. Howe, D.~Krasheninnikov, and D.~Krueger, ``Defining and
-  characterizing reward hacking,'' in \emph{Advances in Neural Information
-  Processing Systems (NeurIPS)}, 2022.
 
 \bibitem{skellam1948}
 J.~G. Skellam, ``A probability distribution derived from the binomial
@@ -291,11 +248,6 @@ Y.~Jia and M.~Harman, ``An analysis and survey of the development of mutation
   testing,'' \emph{IEEE Transactions on Software Engineering}, vol.~37, no.~5,
   pp. 649--678, 2011.
 
-\bibitem{liang2026sectdd}
-Y.~Liang, C.~Gan, R.~Ying, H.~Wei, Z.~Cui, and S.~Ni, ``Security tests as
-  executable specifications for {LLM} code generation: Benefits, trade-offs,
-  and coverage limits,'' arXiv:2608.09740, 2026.
-
 \bibitem{sharma2024sycophancy}
 M.~Sharma, M.~Tong, T.~Korbak, D.~Duvenaud, A.~Askell, S.~R. Bowman, N.~Cheng,
   E.~Durmus, Z.~Hatfield-Dodds, S.~R. Johnston, S.~Kravec, T.~Maxwell,
@@ -304,9 +256,57 @@ M.~Sharma, M.~Tong, T.~Korbak, D.~Duvenaud, A.~Askell, S.~R. Bowman, N.~Cheng,
   \emph{Proc. International Conference on Learning Representations (ICLR)},
   2024.
 
+\bibitem{skalse2022reward}
+J.~Skalse, N.~H.~R. Howe, D.~Krasheninnikov, and D.~Krueger, ``Defining and
+  characterizing reward hacking,'' in \emph{Advances in Neural Information
+  Processing Systems (NeurIPS)}, 2022.
+
+\bibitem{dinella2022toga}
+E.~Dinella, G.~Ryan, T.~Mytkowicz, and S.~K. Lahiri, ``{TOGA}: A neural method
+  for test oracle generation,'' in \emph{Proc. IEEE/ACM International
+  Conference on Software Engineering (ICSE)}, 2022, pp. 2130--2141.
+
+\bibitem{hossain2023toga}
+S.~B. Hossain, A.~Filieri, M.~B. Dwyer, S.~Elbaum, and W.~Visser,
+  ``Neural-based test oracle generation: A large-scale evaluation and lessons
+  learned,'' in \emph{Proc. ACM Joint European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering (ESEC/FSE)}, 2023,
+  pp. 120--132.
+
+\bibitem{haroon2026evolution}
+S.~Haroon, M.~T. Khan, and M.~A. Gulzar, ``Evaluating {LLM}-based test
+  generation under software evolution,'' arXiv:2603.23443, 2026.
+
 \bibitem{zhao2026misguidance}
 J.~Zhao, S.~Zhou, and E.~Cohen, ``Evaluating and mitigating the misguidance
   effect of buggy code in {LLM}-generated unit tests,'' arXiv:2607.22883, 2026.
+
+\bibitem{smith2015cure}
+E.~K. Smith, E.~T. Barr, C.~{Le Goues}, and Y.~Brun, ``Is the cure worse than
+  the disease? {O}verfitting in automated program repair,'' in \emph{Proc.
+  Joint Meeting on Foundations of Software Engineering (ESEC/FSE)}, 2015, pp.
+  532--543.
+
+\bibitem{qi2015plausibility}
+Z.~Qi, F.~Long, S.~Achour, and M.~Rinard, ``An analysis of patch plausibility
+  and correctness for generate-and-validate patch generation systems,'' in
+  \emph{Proc. International Symposium on Software Testing and Analysis
+  (ISSTA)}, 2015, pp. 24--36.
+
+\bibitem{pearce2023zeroshot}
+H.~Pearce, B.~Tan, B.~Ahmad, R.~Karri, and B.~Dolan-Gavitt, ``Examining
+  zero-shot vulnerability repair with large language models,'' in \emph{Proc.
+  IEEE Symposium on Security and Privacy (S\&P)}, 2023, pp. 2339--2356.
+
+\bibitem{fu2022vulrepair}
+M.~Fu, C.~Tantithamthavorn, T.~Le, V.~Nguyen, and D.~Phung, ``{VulRepair}: A
+  {T5}-based automated software vulnerability repair,'' in \emph{Proc. ACM
+  Joint European Software Engineering Conference and Symposium on the
+  Foundations of Software Engineering (ESEC/FSE)}, 2022, pp. 935--947.
+
+\bibitem{zhong2025impossiblebench}
+Z.~Zhong, A.~Raghunathan, and N.~Carlini, ``{ImpossibleBench}: Measuring
+  {LLMs}' propensity of exploiting test cases,'' arXiv:2510.20270, 2025.
 
 \bibitem{li2017patches}
 F.~Li and V.~Paxson, ``A large-scale empirical study of security patches,'' in
@@ -329,6 +329,11 @@ Q.-C. Bui, R.~Scandariato, and N.~E.~D. Ferreyra, ``{Vul4J}: A dataset of
 L.~S. Pinto, S.~Sinha, and A.~Orso, ``Understanding myths and realities of
   test-suite evolution,'' in \emph{Proc. ACM SIGSOFT International Symposium on
   the Foundations of Software Engineering (FSE)}, 2012, pp. 33:1--33:11.
+
+\bibitem{liang2026sectdd}
+Y.~Liang, C.~Gan, R.~Ying, H.~Wei, Z.~Cui, and S.~Ni, ``Security tests as
+  executable specifications for {LLM} code generation: Benefits, trade-offs,
+  and coverage limits,'' arXiv:2608.09740, 2026.
 
 \bibitem{mckeeman1998differential}
 W.~M. McKeeman, ``Differential testing for software,'' \emph{Digital Technical
