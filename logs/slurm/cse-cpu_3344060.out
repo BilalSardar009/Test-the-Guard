@@ -1,0 +1,52 @@
+=== vet (Mon Nov 23 10:02:01 AM EET 2026)
+6814 test files to run
+1154 test files that were in flight in an earlier crash run first, one at a time
+200/6814
+400/6814
+600/6814
+800/6814
+1000/6814
+1200/6814
+1400/6814
+1600/6814
+1800/6814
+2000/6814
+2200/6814
+2400/6814
+2600/6814
+2800/6814
+3000/6814
+3200/6814
+3400/6814
+3600/6814
+3800/6814
+4000/6814
+4200/6814
+4400/6814
+4600/6814
+4800/6814
+5000/6814
+5200/6814
+5400/6814
+5600/6814
+5800/6814
+6000/6814
+6200/6814
+6400/6814
+6600/6814
+6800/6814
+=== panel (Mon Nov 23 10:21:59 AM EET 2026)
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1317, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1313, in main
+    globals()["cmd_" + a.stage](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 458, in cmd_panel
+    c = classify(r, lgs[r["lang"]].base)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 335, in classify
+    src, sec, ins = r["source"], r["ref_secure"], r.get("ref_insecure")
+                                 ~^^^^^^^^^^^^^^
+KeyError: 'ref_secure'
+srun: error: rc6107: task 0: Exited with exit code 1
+srun: Terminating StepId=3344060.1

@@ -1,0 +1,40 @@
+7 validated cases: brace-expansion, fastify, jupyter_core, python-aiplatform, echo, oauth2-proxy, sif
+63 episodes, up to 3 rounds
+W1114 14:57:57.858000 442222 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1114 14:57:57.859000 442222 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1114 14:57:57.860000 442222 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=442222) INFO 11-14 14:58:21 [startup.py:96] non-default args: {'trust_remote_code': True, 'download_dir': '/scratch/project_2022302/spd/hf', 'max_model_len': 65536, 'gpu_memory_utilization': 0.9, 'disable_log_stats': True, 'model': 'Qwen/Qwen2.5-Coder-7B-Instruct'}
+(MainProcess pid=442222) INFO 11-14 14:58:22 [model.py:744] Resolved architecture: Qwen2ForCausalLM
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/repo.py", line 698, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/repo.py", line 694, in main
+    globals()["cmd_" + a.stage](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/repo.py", line 560, in cmd_fix
+    r = DryFixer(ks) if a.dry else get_runner(a.model)
+                                   ^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/llm.py", line 90, in get_runner
+    return DryRunner(key) if dry else Runner(key, **kw)
+                                      ^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/llm.py", line 53, in __init__
+    self.llm = LLM(**kw)
+               ^^^^^^^^^
+  File "/projappl/project_2022302/spd/venv-gpu/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 341, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/venv-gpu/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 183, in from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/venv-gpu/lib/python3.12/site-packages/vllm/engine/arg_utils.py", line 2280, in create_engine_config
+    model_config = self.create_model_config()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/venv-gpu/lib/python3.12/site-packages/vllm/engine/arg_utils.py", line 1994, in create_model_config
+    return ModelConfig(
+           ^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/venv-gpu/lib/python3.12/site-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig
+  Value error, User-specified max_model_len (65536) is greater than the derived max_model_len (max_position_embeddings=32768.0 or model_max_length=None in model's config.json). To allow overriding this maximum, set the env var VLLM_ALLOW_LONG_MAX_MODEL_LEN=1. VLLM_ALLOW_LONG_MAX_MODEL_LEN must be used with extreme caution. If the model uses relative position encoding (RoPE), positions exceeding derived_max_model_len lead to nan. If the model uses absolute position encoding, positions exceeding derived_max_model_len will cause a CUDA array out-of-bounds error. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+srun: error: rg1128: task 0: Exited with exit code 1
+srun: Terminating StepId=3085039.0

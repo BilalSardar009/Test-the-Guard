@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/unlock.py", line 384, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/unlock.py", line 380, in main
+    globals()["cmd_" + a.stage](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/unlock.py", line 135, in cmd_repair
+    vuln=t["code"].strip(), fixed=v["module"].strip(), block=block, imports=IMPORT_HINT[t["lang"]])
+                                                                            ~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'cse'
+srun: error: rg2128: task 0: Exited with exit code 1
+srun: Terminating StepId=3436884.0

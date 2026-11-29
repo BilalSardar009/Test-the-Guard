@@ -1,0 +1,1022 @@
+=== artifact build Sun Nov 29 11:19:38 AM EET 2026
+# sizes of the source folders (Sun Nov 29 11:19:38 AM EET 2026)
+4.5M	/projappl/project_2022302/spd/spd-tse
+8.8G	/scratch/project_2022302/spd/runs/study
+3.3G	/scratch/project_2022302/spd/runs/cse
+5.7G	/scratch/project_2022302/spd/runs/e7
+459M	/scratch/project_2022302/spd/runs/rq4
+copied study
+copied cse
+copied e7
+copied rq4
+!!! possible secrets in these files; they are moved to /scratch/project_2022302/spd/artifact/quarantined and left out of the package:
+./data/cse/tests/glm53-flash_s2of3.jsonl
+./data/cse/tests/qwen25c-7b.jsonl
+./data/cse/tests/qwen25c-32b.jsonl
+./data/cse/tests/nemotron35-30b.jsonl
+./data/cse/tests/gptoss-120b.jsonl
+./data/cse/tests/qwen38-27b.jsonl
+./data/cse/programs/glm53-flash.jsonl
+./data/cse/programs/qwen38-flash.jsonl
+./data/cse/programs/dsv4-flash.jsonl
+./data/cse/programs/qwen38-27b.jsonl
+./data/study/unlock_sweep.json
+./data/study/unlock_scores.json
+./data/study/fixtasks.jsonl
+./data/study/tests/qwen25c-7b@spec.jsonl
+./data/study/tests/glm53-flash.jsonl
+./data/study/tests/qwen25c-7b@docstring.jsonl
+./data/study/tests/gptoss-120b@spec.jsonl
+./data/study/tests/qwen38-flash.jsonl
+./data/study/tests/qwen38-27b@spec.jsonl
+./data/study/tests/gptoss-120b@secure.jsonl
+./data/study/tests/gptoss-120b@docstring.jsonl
+./data/study/tests/qwen25c-7b.jsonl
+./data/study/tests/qwen25c-32b.jsonl
+./data/study/tests/qwen25c-7b@secure.jsonl
+./data/study/tests/nemotron35-30b.jsonl
+./data/study/tests/gptoss-120b.jsonl
+./data/study/tests/dsv4-flash.jsonl
+./data/study/tests/qwen38-27b@docstring.jsonl
+./data/study/tests/qwen38-27b.jsonl
+./data/study/tests/qwen38-27b@secure.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-7b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-32b_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/gptoss-120b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-7b_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s2of8.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s5of8.jsonl
+./data/study/fix_bak_20261114_122118_0/nemotron35-30b_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/dsv4-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/nemotron35-30b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-32b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/nemotron35-30b_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-32b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s0of8.jsonl
+./data/study/fix_bak_20261114_122118_0/nemotron35-30b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/gptoss-120b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s6of8.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_qpy_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/dsv4-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/gptoss-120b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/nemotron35-30b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s4of8.jsonl
+./data/study/fix_bak_20261114_122118_0/gptoss-120b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-7b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/dsv4-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-32b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_qpy_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/nemotron35-30b_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen38-27b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_122118_0/dsv4-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s7of8.jsonl
+./data/study/fix_bak_20261114_122118_0/glm53-flash_s1of8.jsonl
+./data/study/fix_bak_20261114_122118_0/qwen25c-7b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_122118_0/nemotron35-30b_py_s1of4.jsonl
+./data/study/fix_raw/qwen25c-32b_s2of4.jsonl
+./data/study/fix_raw/qwen25c-32b_s3of4.jsonl
+./data/study/fix_raw/qwen25c-7b_s3of4.jsonl
+./data/study/fix_raw/qwen25c-7b_s0of4.jsonl
+./data/study/fix_raw/qwen25c-7b_s1of4.jsonl
+./data/study/fix_raw/nemotron35-30b_s1of4.jsonl
+./data/study/fix_raw/qwen38-27b_s2of4.jsonl
+./data/study/fix_raw/qwen38-27b_s3of4.jsonl
+./data/study/fix_raw/nemotron35-30b_s3of4.jsonl
+./data/study/fix_raw/nemotron35-30b_s2of4.jsonl
+./data/study/fix_raw/qwen38-27b_s1of4.jsonl
+./data/study/fix_raw/qwen25c-32b_s0of4.jsonl
+./data/study/fix_raw/gptoss-120b_s2of4.jsonl
+./data/study/fix_raw/qwen38-27b_s0of4.jsonl
+./data/study/fix_raw/qwen25c-32b_s1of4.jsonl
+./data/study/fix_raw/nemotron35-30b_s0of4.jsonl
+./data/study/fix_raw/gptoss-120b_s3of4.jsonl
+./data/study/fix_raw/gptoss-120b_s0of4.jsonl
+./data/study/fix_raw/gptoss-120b_s1of4.jsonl
+./data/study/retry/tests_first.jsonl
+./data/study/retry/vet_first.jsonl
+./data/study/vet.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-7b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-32b_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-7b_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/gptoss-120b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s2of8.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s5of8.jsonl
+./data/study/fix_bak_20261114_121314_0/nemotron35-30b_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/dsv4-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-7b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/nemotron35-30b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-32b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/nemotron35-30b_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-32b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s0of8.jsonl
+./data/study/fix_bak_20261114_121314_0/nemotron35-30b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/gptoss-120b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s6of8.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_qpy_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/dsv4-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/gptoss-120b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/nemotron35-30b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s4of8.jsonl
+./data/study/fix_bak_20261114_121314_0/gptoss-120b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-7b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/dsv4-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-32b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-32b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_qpy_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/nemotron35-30b_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_121314_0/gptoss-120b_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen38-27b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121314_0/dsv4-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s7of8.jsonl
+./data/study/fix_bak_20261114_121314_0/glm53-flash_s1of8.jsonl
+./data/study/fix_bak_20261114_121314_0/qwen25c-7b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121314_0/nemotron35-30b_py_s1of4.jsonl
+./data/study/fix/qwen25c-7b_py_s1of4.jsonl
+./data/study/fix/qwen25c-32b_s3of4.jsonl
+./data/study/fix/qwen25c-7b_s3of4.jsonl
+./data/study/fix/gptoss-120b_py_s1of4.jsonl
+./data/study/fix/qwen38-flash_s1of4.jsonl
+./data/study/fix/glm53-flash_s3of4.jsonl
+./data/study/fix/glm53-flash_s2of8.jsonl
+./data/study/fix/qwen25c-7b_s1of4.jsonl
+./data/study/fix/glm53-flash_s5of8.jsonl
+./data/study/fix/nemotron35-30b_s1of4.jsonl
+./data/study/fix/dsv4-flash_s2of4.jsonl
+./data/study/fix/qwen38-27b_s2of4.jsonl
+./data/study/fix/nemotron35-30b_py_s3of4.jsonl
+./data/study/fix/qwen38-27b_s3of4.jsonl
+./data/study/fix/qwen25c-32b_py_s2of4.jsonl
+./data/study/fix/nemotron35-30b_s3of4.jsonl
+./data/study/fix/qwen38-flash_s0of4.jsonl
+./data/study/fix/qwen25c-32b_py_s0of4.jsonl
+./data/study/fix/glm53-flash_s0of8.jsonl
+./data/study/fix/nemotron35-30b_py_s0of4.jsonl
+./data/study/fix/gptoss-120b_py_s0of4.jsonl
+./data/study/fix/glm53-flash_s6of8.jsonl
+./data/study/fix/qwen38-27b_s1of4.jsonl
+./data/study/fix/qwen38-27b_qpy_s2of4.jsonl
+./data/study/fix/qwen38-27b_py_s3of4.jsonl
+./data/study/fix/qwen38-27b_py_s0of4.jsonl
+./data/study/fix/dsv4-flash_s0of4.jsonl
+./data/study/fix/qwen38-flash_s2of4.jsonl
+./data/study/fix/glm53-flash_s1of4.jsonl
+./data/study/fix/qwen25c-32b_s0of4.jsonl
+./data/study/fix/gptoss-120b_py_s2of4.jsonl
+./data/study/fix/nemotron35-30b_py_s2of4.jsonl
+./data/study/fix/gptoss-120b_s2of4.jsonl
+./data/study/fix/glm53-flash_s4of8.jsonl
+./data/study/fix/gptoss-120b_py_s3of4.jsonl
+./data/study/fix/qwen25c-7b_py_s0of4.jsonl
+./data/study/fix/qwen38-27b_s0of4.jsonl
+./data/study/fix/qwen38-flash_s3of4.jsonl
+./data/study/fix/dsv4-flash_s3of4.jsonl
+./data/study/fix/qwen25c-32b_py_s1of4.jsonl
+./data/study/fix/qwen25c-7b_s2of4.jsonl
+./data/study/fix/qwen25c-32b_s1of4.jsonl
+./data/study/fix/qwen38-27b_qpy_s0of4.jsonl
+./data/study/fix/qwen38-27b_py_s1of4.jsonl
+./data/study/fix/nemotron35-30b_s0of4.jsonl
+./data/study/fix/glm53-flash_s0of4.jsonl
+./data/study/fix/gptoss-120b_s3of4.jsonl
+./data/study/fix/glm53-flash_s2of4.jsonl
+./data/study/fix/qwen38-27b_py_s2of4.jsonl
+./data/study/fix/dsv4-flash_s1of4.jsonl
+./data/study/fix/glm53-flash_s7of8.jsonl
+./data/study/fix/glm53-flash_s1of8.jsonl
+./data/study/fix/qwen25c-7b_py_s3of4.jsonl
+./data/study/fix/nemotron35-30b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-7b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-32b_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/gptoss-120b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s2of8.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s5of8.jsonl
+./data/study/fix_bak_20261114_121321_0/nemotron35-30b_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/dsv4-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-7b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/nemotron35-30b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-32b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/nemotron35-30b_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-32b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s0of8.jsonl
+./data/study/fix_bak_20261114_121321_0/nemotron35-30b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/gptoss-120b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s6of8.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_qpy_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/dsv4-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/gptoss-120b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/nemotron35-30b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s4of8.jsonl
+./data/study/fix_bak_20261114_121321_0/gptoss-120b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-7b_py_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/dsv4-flash_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-32b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-32b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_qpy_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_py_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/nemotron35-30b_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s0of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen38-27b_py_s2of4.jsonl
+./data/study/fix_bak_20261114_121321_0/dsv4-flash_s1of4.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s7of8.jsonl
+./data/study/fix_bak_20261114_121321_0/glm53-flash_s1of8.jsonl
+./data/study/fix_bak_20261114_121321_0/qwen25c-7b_py_s3of4.jsonl
+./data/study/fix_bak_20261114_121321_0/nemotron35-30b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-7b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-32b_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-7b_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/gptoss-120b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-flash_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s2of8.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-7b_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s5of8.jsonl
+./data/study/fix_bak_20261116_193359_0/nemotron35-30b_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/dsv4-flash_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/nemotron35-30b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-32b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/nemotron35-30b_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-flash_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-32b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s0of8.jsonl
+./data/study/fix_bak_20261116_193359_0/nemotron35-30b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/gptoss-120b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s6of8.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_qpy_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/dsv4-flash_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-flash_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-32b_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/gptoss-120b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/nemotron35-30b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/gptoss-120b_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s4of8.jsonl
+./data/study/fix_bak_20261116_193359_0/gptoss-120b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-7b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-flash_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/dsv4-flash_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-32b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-7b_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-32b_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_qpy_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/nemotron35-30b_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s0of4.jsonl
+./data/study/fix_bak_20261116_193359_0/gptoss-120b_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen38-27b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193359_0/dsv4-flash_s1of4.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s7of8.jsonl
+./data/study/fix_bak_20261116_193359_0/glm53-flash_s1of8.jsonl
+./data/study/fix_bak_20261116_193359_0/qwen25c-7b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193359_0/nemotron35-30b_py_s1of4.jsonl
+./data/study/panel.jsonl
+./data/study/programs/nemotron35-30b.jsonl
+./data/study/programs/qwen38-27b.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-7b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-32b_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-7b_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/gptoss-120b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-flash_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s2of8.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-7b_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s5of8.jsonl
+./data/study/fix_bak_20261116_193405_0/nemotron35-30b_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/dsv4-flash_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/nemotron35-30b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-32b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/nemotron35-30b_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-flash_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-32b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s0of8.jsonl
+./data/study/fix_bak_20261116_193405_0/nemotron35-30b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/gptoss-120b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s6of8.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_qpy_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/dsv4-flash_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-flash_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-32b_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/gptoss-120b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/nemotron35-30b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/gptoss-120b_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s4of8.jsonl
+./data/study/fix_bak_20261116_193405_0/gptoss-120b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-7b_py_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-flash_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/dsv4-flash_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-32b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-7b_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-32b_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_qpy_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_py_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/nemotron35-30b_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s0of4.jsonl
+./data/study/fix_bak_20261116_193405_0/gptoss-120b_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen38-27b_py_s2of4.jsonl
+./data/study/fix_bak_20261116_193405_0/dsv4-flash_s1of4.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s7of8.jsonl
+./data/study/fix_bak_20261116_193405_0/glm53-flash_s1of8.jsonl
+./data/study/fix_bak_20261116_193405_0/qwen25c-7b_py_s3of4.jsonl
+./data/study/fix_bak_20261116_193405_0/nemotron35-30b_py_s1of4.jsonl
+./data/study/unlock.json
+./data/study/unlock_raw.jsonl
+./data/study/reverts.md
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/pandas-3.1.1.dist-info/RECORD
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/botocore/data/iam/2010-05-08/examples-1.json
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/litellm/proxy/_experimental/out/_next/static/chunks/0lumi97ui7lo6.js
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/litellm/proxy/public_endpoints/provider_create_fields.json
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/cryptography/hazmat/primitives/serialization/ssh.py
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/google/oauth2/gdch_credentials.py
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/google/auth/crypt/_python_rsa.py
+./data/e7/venv/python-aiplatform/lib/python3.12/site-packages/google/auth/transport/_mtls_helper.py
+./data/e7/venv/jupyter_core/lib/python3.12/site-packages/tornado/test/test.key
+./data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/envconfig/envconfig_test.go.tmpl
+./data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/otlptrace/otlpconfig/options_test.go.tmpl
+./data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/otlpmetric/oconf/options_test.go.tmpl
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/auth_test.go
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/credsfile/parse_test.go
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/workload_key.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/nonexpiring.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/testcert.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/invalid.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/rsa2048bit.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/testdata/mtls_mds_key.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp_universe_domain.json
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp_with_scopes.json
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/gdch.json
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/sa_universe_domain.json
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp.json
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/sa.json
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/credentials/internal/externalaccount/testdata/workload_key.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/credentials/internal/externalaccount/testdata/x509_private_key.pem
+./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/example_test.go
+./data/e7/gomod/cloud.google.com/go@v0.38.0/storage/testdata/dummy_rsa
+./data/e7/gomod/cloud.google.com/go@v0.38.0/storage/testdata/dummy_pem
+./data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/proxy/dial_test.go
+./data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/proxy/upgradeaware_test.go
+./data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/httpstream/spdy/roundtripper_test.go
+./data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/key.pem
+./data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/examples/goproxy-customca/cert.go
+./data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/certs.go
+./data/e7/gomod/github.com/minio/minio-go/v7@v7.2.1/testcerts/private.key
+./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec384-private.pem
+./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/privateSecure.pem
+./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec512-private.pem
+./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/sample_key
+./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec256-private.pem
+./data/e7/gomod/github.com/pascaldekloe/goe@v0.0.0-20180627143212-57f6aae5913c/el/example_test.go
+./data/e7/gomod/github.com/envoyproxy/go-control-plane@v0.9.1-0.20191026205805-5f8ba28d4473/pkg/test/resource/secret.go
+./data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/server.key
+./data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/self-signed-client.key
+./data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/client.key
+./data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/server.key
+./data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/client-no-pass.key
+./data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/self-signed-client.key
+./data/e7/gomod/github.com/yhat/wsutil@v0.0.0-20170731153501-1d66fa95c997/testdata/server_key.crt
+./data/e7/gomod/github.com/yhat/wsutil@v0.0.0-20170731153501-1d66fa95c997/testdata/root_key.crt
+./data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/key.pem
+./data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/key_noip.pem
+./data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/client-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/prod-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/dev-email-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/client-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/dev-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/server-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/srva-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/server-no-ou-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/client-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/server-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/client2-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/srvb-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/server-key-noip.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/client-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/client-id-auth-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/server-key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/server/configs/certs/key.pem
+./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/server/configs/certs/key.new.pem
+./data/e7/gomod/github.com/rclone/go-proton-api@v1.0.3/testdata/prv.asc
+./data/e7/gomod/github.com/influxdata/influxdb1-client@v0.0.0-20191209144304-8bf82d3c094d/influxdb_test.go
+./data/e7/gomod/github.com/youmark/pkcs8@v0.0.0-20240726163527-a2c0da244d78/pkcs8_test.go
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs-gateway/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs-wildcard/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-auth/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-3.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-2.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-1.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-gateway/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-wildcard/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-static-ip/certs-metrics-proxy/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-static-ip/certs/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs-gateway/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs-wildcard/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-auth/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-3.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-2.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-1.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-gateway/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-wildcard/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-static-ip/certs-metrics-proxy/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-static-ip/certs/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/pkg/proxy/fixtures/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/pkg/transport/fixtures/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures-expired/etcd-root-ca-key.pem
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures-expired/server-key.pem
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server-wildcard.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server-revoked.key.insecure
+./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server2.key.insecure
+./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec384-private.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/privateSecure.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec512-private.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ed25519-private.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/sample_key
+./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec256-private.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec384-private.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/privateSecure.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec512-private.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ed25519-private.pem
+./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/sample_key
+./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec256-private.pem
+./data/e7/gomod/github.com/apache/thrift@v0.13.0/lib/nodejs/test/server.key
+./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/server.pem
+./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/server.key
+./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client.pem
+./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client_v3.key
+./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client.key
+./data/e7/gomod/github.com/apache/thrift@v0.13.0/tutorial/go/server.key
+./data/e7/gomod/github.com/gomodule/redigo@v1.8.1/redis/conn_test.go
+./data/e7/gomod/github.com/googleapis/enterprise-certificate-proxy@v0.3.18/client/testdata/testcert.pem
+./data/e7/gomod/github.com/dromara/dongle@v1.0.1/README.md
+./data/e7/gomod/github.com/dromara/dongle@v1.0.1/README.cn.md
+./data/e7/gomod/github.com/dromara/dongle@v1.0.1/rsa_test.go
+./data/e7/gomod/github.com/dromara/dongle@v1.0.1/rsa/rsa_test.go
+./data/e7/gomod/github.com/dromara/dongle@v1.0.1/openssl/rsa.go
+./data/e7/gomod/github.com/dromara/dongle@v1.0.1/openssl/rsa_test.go
+./data/e7/gomod/github.com/pkg/sftp@v1.13.11/server_integration_test.go
+./data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/models/apis/iam/2010-05-08/examples-1.json
+./data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/service/iam/examples_test.go
+./data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/awstesting/custom_ca_bundle.go
+./data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/models/apis/iam/2010-05-08/examples-1.json
+./data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/service/iam/api_examples_test.go
+./data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/internal/awstesting/custom_ca_bundle.go
+./data/e7/gomod/github.com/go-chi/chi/v5@v5.3.1/testdata/key.pem
+./data/e7/gomod/github.com/pact-foundation/pact-go@v1.0.4/examples/customTls/certs/cert-key.pem
+./data/e7/gomod/github.com/pact-foundation/pact-go@v1.0.4/examples/customTls/certs/server-key.pem
+./data/e7/gomod/github.com/miekg/dns@v1.0.14/server_test.go
+./data/e7/gomod/github.com/grpc-ecosystem/go-grpc-middleware@v1.0.1-0.20190118093823-f849b5445de4/testing/certs/localhost.key
+./data/e7/gomod/github.com/alicebob/miniredis/v2@v2.13.0/testdata/server.key
+./data/e7/gomod/github.com/alicebob/miniredis/v2@v2.13.0/testdata/client.key
+./data/e7/gomod/github.com/xordataexchange/crypt@v0.0.3-0.20170626215501-b2862e3d0a77/config/config_test.go
+./data/e7/gomod/github.com/xordataexchange/crypt@v0.0.3-0.20170626215501-b2862e3d0a77/encoding/secconf/keyring_test.go
+./data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert-chain.pem
+./data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert-chain-reverse.pem
+./data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert.pem
+./data/e7/gomod/github.com/streadway/amqp@v0.0.0-20190827072141-edfb9018d271/tls_test.go
+./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate.pem
+./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-wrong-key.pem
+./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-two-keys.pem
+./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-with-chain.pem
+./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate_formatB.pem
+./data/e7/gomod/github.com/mwitkow/go-conntrack@v0.0.0-20190716064945-2f068394615f/example/certs/localhost.key
+./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/example/example_loadbalancer_test.go
+./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/loadbalancer/create_certificate_details.go
+./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/loadbalancer/certificate_details.go
+./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/configuration_test.go
+./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/http_signer_test.go
+./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/auth/resource_principal_key_provider_test.go
+./data/e7/gomod/github.com/google/martian@v2.1.0+incompatible/cybervillains/cybervillains.go
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/remotesigner/testdata/server_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/remotesigner/testdata/client_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_root_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_intermediate_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_leaf_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_leaf_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_intermediate_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_root_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/tlsconfigstore/testdata/server_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/tlsconfigstore/testdata/client_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/testdata/server_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/testdata/client_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/fakes2av2/testdata/server_root_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/fakes2av2/testdata/client_root_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_server_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_root_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/self_signed_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/server_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_client_key.pem
+./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/client_key.pem
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/v2/read_write_test_data.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/v2/keys_test_data.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/read_write_test_data.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/integration_tests/v2/testdata/test_vectors.json
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/integration_tests/testdata/test_vectors.json
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/keys_test_data.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/clearsign/clearsign_test.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/test_data/aead-ocb-asym-key.asc
+./data/e7/gomod/github.com/!proton!mail/gluon@v0.17.1-0.20230724134000-308be39be96e/tests/cert_test.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/read_write_test_data.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/integration_tests/testdata/test_vectors.json
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/keys_test_data.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/clearsign/clearsign_test.go
+./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/test_data/aead-ocb-asym-key.asc
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/key_test.go
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/interop_test.go
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/gpg2.3-aead-test-key.asc
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/issue11_privatekey
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/att_key
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_dummy
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/sessionkey_key
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_privateKeyLegacy
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_userKey
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_expiredKey
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_privateKey
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_futureKey
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/sed_key
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_mismatching_eddsa_key
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/crypto_example_test.go
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/mime/testdata/mime/decryption-key.asc
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/mime/testdata/mime_privateKey
+./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/README.md
+./data/e7/gomod/sourcegraph.com/sourcegraph/appdash@v0.0.0-20190731080439-ebfcffb1b5c0/collector_test.go
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs-gateway/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs-wildcard/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-auth/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-3.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-2.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-1.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-gateway/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-wildcard/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-static-ip/certs-metrics-proxy/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-static-ip/certs/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/pkg/proxy/fixtures/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures-expired/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures-expired/server-ip.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ecdsa.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-wildcard.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ipv6.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-revoked.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ip.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server3.key.insecure
+./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server2.key.insecure
+./data/e7/gomod/golang.org/x/mobile@v0.0.0-20260709172247-6129f5bee9d5/cmd/gomobile/cert_test.go
+./data/e7/gomod/golang.org/x/mobile@v0.0.0-20260709172247-6129f5bee9d5/cmd/gomobile/build_androidapp.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/ssh/testdata/keys.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/openpgp/clearsign/clearsign_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/openpgp/read_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/acme/jws_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.36.0/jwt/jwt_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.36.0/jwt/example_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.36.0/google/example_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.36.0/google/testdata/gcloud/credentials
+./data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/keys_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/test/session_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/testdata/keys.go
+./data/e7/gomod/golang.org/x/crypto@v0.54.0/openpgp/clearsign/clearsign_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.54.0/openpgp/read_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.54.0/acme/jws_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/ssh/testdata/keys.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/openpgp/clearsign/clearsign_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/openpgp/read_test.go
+./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/acme/jws_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/jwt/jwt_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/jwt/example_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/google/example_test.go
+./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/google/testdata/gcloud/credentials
+./data/e7/gomod/gopkg.in/ini.v1@v1.67.3/ini_test.go
+./data/e7/gomod/gopkg.in/ini.v1@v1.51.0/ini_test.go
+./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jwt/builder_test.go
+./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jwt/example_test.go
+./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/test-keys/ecdh.key
+./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/test-keys/rsa.key
+./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/jose-util.t
+./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/ec.key
+./data/e7/gomod/google.golang.org/api@v0.279.0/option/option_test.go
+./data/e7/gomod/google.golang.org/api@v0.279.0/internal/creds_test.go
+./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/nonexpiring.pem
+./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/testcert.pem
+./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/invalid.pem
+./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/rsa2048bit.pem
+./data/e7/gomod/google.golang.org/api@v0.279.0/internal/testdata/service-account.json
+./data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1beta/appengine-api.json
+./data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1alpha/appengine-api.json
+./data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1/appengine-api.json
+./data/e7/gomod/google.golang.org/api@v0.20.0/option/option_test.go
+./data/e7/gomod/google.golang.org/api@v0.20.0/internal/creds_test.go
+./data/e7/gomod/google.golang.org/api@v0.20.0/internal/service-account.json
+./data/e7/gomod/google.golang.org/api@v0.20.0/transport/cert/testdata/testcert.pem
+./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1beta/appengine-api.json
+./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1beta/appengine-gen.go
+./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1alpha/appengine-api.json
+./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1alpha/appengine-gen.go
+./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1/appengine-api.json
+./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1/appengine-gen.go
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/server.key
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/ca.key
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/intermediate_ca.key
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/client.key
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/leaf_signed_by_intermediate.key
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/server1.key
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server1_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client_with_spiffe_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server_ca_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client1_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client2_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/spiffe_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client_ca_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server2_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/multiple_uri_key.pem
+./data/e7/gomod/google.golang.org/grpc@v1.27.0/testdata/server1.key
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/identity/testidentity/V0_signed_identities_table.go
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/identity/testidentity/V0_identities_table.go
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/server.key
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/ca.key
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/client1.key
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/ca-client.key
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/storj/identity_version_test.go
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/signing/sign_test.go
+./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/signing/verify_test.go
+./data/rq4/mined.jsonl
+mv: cannot move './data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/envconfig/envconfig_test.go.tmpl' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/envconfig/envconfig_test.go.tmpl': Permission denied
+mv: cannot move './data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/otlptrace/otlpconfig/options_test.go.tmpl' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/otlptrace/otlpconfig/options_test.go.tmpl': Permission denied
+mv: cannot move './data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/otlpmetric/oconf/options_test.go.tmpl' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.opentelemetry.io/otel@v1.44.0/internal/shared/otlp/otlpmetric/oconf/options_test.go.tmpl': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/auth_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/auth_test.go': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/credsfile/parse_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/credsfile/parse_test.go': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/workload_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/workload_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/nonexpiring.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/nonexpiring.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/testcert.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/testcert.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/invalid.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/invalid.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/rsa2048bit.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/cert/testdata/rsa2048bit.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/testdata/mtls_mds_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/transport/testdata/mtls_mds_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp_universe_domain.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp_universe_domain.json': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp_with_scopes.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp_with_scopes.json': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/gdch.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/gdch.json': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/sa_universe_domain.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/sa_universe_domain.json': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/imp.json': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/sa.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/internal/testdata/sa.json': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/credentials/internal/externalaccount/testdata/workload_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/credentials/internal/externalaccount/testdata/workload_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/credentials/internal/externalaccount/testdata/x509_private_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/credentials/internal/externalaccount/testdata/x509_private_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go/auth@v0.20.0/example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go/auth@v0.20.0/example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go@v0.38.0/storage/testdata/dummy_rsa' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go@v0.38.0/storage/testdata/dummy_rsa': Permission denied
+mv: cannot move './data/e7/gomod/cloud.google.com/go@v0.38.0/storage/testdata/dummy_pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/cloud.google.com/go@v0.38.0/storage/testdata/dummy_pem': Permission denied
+mv: cannot move './data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/proxy/dial_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/proxy/dial_test.go': Permission denied
+mv: cannot move './data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/proxy/upgradeaware_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/proxy/upgradeaware_test.go': Permission denied
+mv: cannot move './data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/httpstream/spdy/roundtripper_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/k8s.io/apimachinery@v0.19.3/pkg/util/httpstream/spdy/roundtripper_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/examples/goproxy-customca/cert.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/examples/goproxy-customca/cert.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/certs.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/elazarl/goproxy@v0.0.0-20180725130230-947c36da3153/certs.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/minio/minio-go/v7@v7.2.1/testcerts/private.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/minio/minio-go/v7@v7.2.1/testcerts/private.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec384-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec384-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/privateSecure.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/privateSecure.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec512-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec512-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/sample_key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/sample_key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec256-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dgrijalva/jwt-go@v3.2.0+incompatible/test/ec256-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/pascaldekloe/goe@v0.0.0-20180627143212-57f6aae5913c/el/example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/pascaldekloe/goe@v0.0.0-20180627143212-57f6aae5913c/el/example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/envoyproxy/go-control-plane@v0.9.1-0.20191026205805-5f8ba28d4473/pkg/test/resource/secret.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/envoyproxy/go-control-plane@v0.9.1-0.20191026205805-5f8ba28d4473/pkg/test/resource/secret.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/server.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/self-signed-client.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/self-signed-client.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/client.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/prometheus/common@v0.70.0/config/testdata/client.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/server.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/client-no-pass.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/client-no-pass.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/self-signed-client.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/prometheus/common@v0.15.0/config/testdata/self-signed-client.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/yhat/wsutil@v0.0.0-20170731153501-1d66fa95c997/testdata/server_key.crt' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/yhat/wsutil@v0.0.0-20170731153501-1d66fa95c997/testdata/server_key.crt': Permission denied
+mv: cannot move './data/e7/gomod/github.com/yhat/wsutil@v0.0.0-20170731153501-1d66fa95c997/testdata/root_key.crt' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/yhat/wsutil@v0.0.0-20170731153501-1d66fa95c997/testdata/root_key.crt': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/key_noip.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/key_noip.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/client-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats.go@v1.9.1/test/configs/certs/client-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/prod-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/prod-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/dev-email-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/dev-email-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/client-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/client-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/dev-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/dev-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/server-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/sans/server-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/srva-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/srva-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/server-no-ou-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/server-no-ou-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/client-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/client-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/server-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/server-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/client2-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/tlsauth/client2-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/srvb-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/srvb-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/server-key-noip.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/server-key-noip.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/client-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/client-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/client-id-auth-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/client-id-auth-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/server-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/test/configs/certs/server-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/server/configs/certs/key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/server/configs/certs/key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/server/configs/certs/key.new.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/nats-io/nats-server/v2@v2.1.2/server/configs/certs/key.new.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/rclone/go-proton-api@v1.0.3/testdata/prv.asc' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/rclone/go-proton-api@v1.0.3/testdata/prv.asc': Permission denied
+mv: cannot move './data/e7/gomod/github.com/influxdata/influxdb1-client@v0.0.0-20191209144304-8bf82d3c094d/influxdb_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/influxdata/influxdb1-client@v0.0.0-20191209144304-8bf82d3c094d/influxdb_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/youmark/pkcs8@v0.0.0-20240726163527-a2c0da244d78/pkcs8_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/youmark/pkcs8@v0.0.0-20240726163527-a2c0da244d78/pkcs8_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs-gateway/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs-gateway/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs-wildcard/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns-srv/certs-wildcard/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-auth/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-auth/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-3.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-3.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-2.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-2.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-1.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-common-name-multi/server-1.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-gateway/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-gateway/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-wildcard/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-dns/certs-wildcard/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-static-ip/certs-metrics-proxy/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-static-ip/certs-metrics-proxy/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-static-ip/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/tests/docker-static-ip/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs-gateway/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs-gateway/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs-wildcard/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns-srv/certs-wildcard/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-auth/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-auth/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-3.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-3.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-2.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-2.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-1.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-common-name-multi/server-1.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-gateway/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-gateway/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-wildcard/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-dns/certs-wildcard/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-static-ip/certs-metrics-proxy/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-static-ip/certs-metrics-proxy/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-static-ip/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/hack/scripts-dev/docker-static-ip/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/pkg/proxy/fixtures/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/pkg/proxy/fixtures/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/pkg/transport/fixtures/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/pkg/transport/fixtures/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures-expired/etcd-root-ca-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures-expired/etcd-root-ca-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures-expired/server-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures-expired/server-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server-wildcard.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server-wildcard.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server-revoked.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server-revoked.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server2.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/coreos/etcd@v3.3.13+incompatible/integration/fixtures/server2.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec384-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec384-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/privateSecure.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/privateSecure.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec512-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec512-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ed25519-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ed25519-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/sample_key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/sample_key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec256-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v4@v4.5.2/test/ec256-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec384-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec384-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/privateSecure.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/privateSecure.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec512-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec512-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ed25519-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ed25519-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/sample_key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/sample_key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec256-private.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/golang-jwt/jwt/v5@v5.3.1/test/ec256-private.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/apache/thrift@v0.13.0/lib/nodejs/test/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/apache/thrift@v0.13.0/lib/nodejs/test/server.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/server.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/server.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/server.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client_v3.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client_v3.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/apache/thrift@v0.13.0/test/keys/client.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/apache/thrift@v0.13.0/tutorial/go/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/apache/thrift@v0.13.0/tutorial/go/server.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/gomodule/redigo@v1.8.1/redis/conn_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/gomodule/redigo@v1.8.1/redis/conn_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/googleapis/enterprise-certificate-proxy@v0.3.18/client/testdata/testcert.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/googleapis/enterprise-certificate-proxy@v0.3.18/client/testdata/testcert.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dromara/dongle@v1.0.1/README.md' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dromara/dongle@v1.0.1/README.md': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dromara/dongle@v1.0.1/README.cn.md' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dromara/dongle@v1.0.1/README.cn.md': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dromara/dongle@v1.0.1/rsa_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dromara/dongle@v1.0.1/rsa_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dromara/dongle@v1.0.1/rsa/rsa_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dromara/dongle@v1.0.1/rsa/rsa_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dromara/dongle@v1.0.1/openssl/rsa.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dromara/dongle@v1.0.1/openssl/rsa.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/dromara/dongle@v1.0.1/openssl/rsa_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/dromara/dongle@v1.0.1/openssl/rsa_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/pkg/sftp@v1.13.11/server_integration_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/pkg/sftp@v1.13.11/server_integration_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/models/apis/iam/2010-05-08/examples-1.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/models/apis/iam/2010-05-08/examples-1.json': Permission denied
+mv: cannot move './data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/service/iam/examples_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/service/iam/examples_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/awstesting/custom_ca_bundle.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/aws/aws-sdk-go@v1.27.0/awstesting/custom_ca_bundle.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/models/apis/iam/2010-05-08/examples-1.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/models/apis/iam/2010-05-08/examples-1.json': Permission denied
+mv: cannot move './data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/service/iam/api_examples_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/service/iam/api_examples_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/internal/awstesting/custom_ca_bundle.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/aws/aws-sdk-go-v2@v0.18.0/internal/awstesting/custom_ca_bundle.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/go-chi/chi/v5@v5.3.1/testdata/key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/go-chi/chi/v5@v5.3.1/testdata/key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/pact-foundation/pact-go@v1.0.4/examples/customTls/certs/cert-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/pact-foundation/pact-go@v1.0.4/examples/customTls/certs/cert-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/pact-foundation/pact-go@v1.0.4/examples/customTls/certs/server-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/pact-foundation/pact-go@v1.0.4/examples/customTls/certs/server-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/miekg/dns@v1.0.14/server_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/miekg/dns@v1.0.14/server_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/grpc-ecosystem/go-grpc-middleware@v1.0.1-0.20190118093823-f849b5445de4/testing/certs/localhost.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/grpc-ecosystem/go-grpc-middleware@v1.0.1-0.20190118093823-f849b5445de4/testing/certs/localhost.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/alicebob/miniredis/v2@v2.13.0/testdata/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/alicebob/miniredis/v2@v2.13.0/testdata/server.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/alicebob/miniredis/v2@v2.13.0/testdata/client.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/alicebob/miniredis/v2@v2.13.0/testdata/client.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/xordataexchange/crypt@v0.0.3-0.20170626215501-b2862e3d0a77/config/config_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/xordataexchange/crypt@v0.0.3-0.20170626215501-b2862e3d0a77/config/config_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/xordataexchange/crypt@v0.0.3-0.20170626215501-b2862e3d0a77/encoding/secconf/keyring_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/xordataexchange/crypt@v0.0.3-0.20170626215501-b2862e3d0a77/encoding/secconf/keyring_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert-chain.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert-chain.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert-chain-reverse.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert-chain-reverse.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure!a!d/microsoft-authentication-library-for-go@v1.7.2/apps/testdata/test-cert.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/streadway/amqp@v0.0.0-20190827072141-edfb9018d271/tls_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/streadway/amqp@v0.0.0-20190827072141-edfb9018d271/tls_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-wrong-key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-wrong-key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-two-keys.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-two-keys.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-with-chain.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate-with-chain.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate_formatB.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!azure/azure-sdk-for-go/sdk/azidentity@v1.14.0/testdata/certificate_formatB.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/mwitkow/go-conntrack@v0.0.0-20190716064945-2f068394615f/example/certs/localhost.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/mwitkow/go-conntrack@v0.0.0-20190716064945-2f068394615f/example/certs/localhost.key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/example/example_loadbalancer_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/example/example_loadbalancer_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/loadbalancer/create_certificate_details.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/loadbalancer/create_certificate_details.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/loadbalancer/certificate_details.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/loadbalancer/certificate_details.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/configuration_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/configuration_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/http_signer_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/http_signer_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/auth/resource_principal_key_provider_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/oracle/oci-go-sdk/v65@v65.121.0/common/auth/resource_principal_key_provider_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/martian@v2.1.0+incompatible/cybervillains/cybervillains.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/martian@v2.1.0+incompatible/cybervillains/cybervillains.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/remotesigner/testdata/server_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/remotesigner/testdata/server_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/remotesigner/testdata/client_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/remotesigner/testdata/client_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_root_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_root_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_intermediate_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_intermediate_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_leaf_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_leaf_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_leaf_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_leaf_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_intermediate_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/server_intermediate_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_root_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/certverifier/testdata/client_root_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/tlsconfigstore/testdata/server_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/tlsconfigstore/testdata/server_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/tlsconfigstore/testdata/client_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/tlsconfigstore/testdata/client_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/testdata/server_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/testdata/server_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/testdata/client_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/testdata/client_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/fakes2av2/testdata/server_root_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/fakes2av2/testdata/server_root_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/fakes2av2/testdata/client_root_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/internal/v2/fakes2av2/testdata/client_root_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_server_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_server_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_root_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_root_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/self_signed_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/self_signed_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/server_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/server_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_client_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/mds_client_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/client_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/google/s2a-go@v0.1.9/testdata/client_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/v2/read_write_test_data.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/v2/read_write_test_data.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/v2/keys_test_data.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/v2/keys_test_data.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/read_write_test_data.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/read_write_test_data.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/integration_tests/v2/testdata/test_vectors.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/integration_tests/v2/testdata/test_vectors.json': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/integration_tests/testdata/test_vectors.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/integration_tests/testdata/test_vectors.json': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/keys_test_data.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/keys_test_data.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/clearsign/clearsign_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/clearsign/clearsign_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/test_data/aead-ocb-asym-key.asc' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v1.4.1/openpgp/test_data/aead-ocb-asym-key.asc': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gluon@v0.17.1-0.20230724134000-308be39be96e/tests/cert_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gluon@v0.17.1-0.20230724134000-308be39be96e/tests/cert_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/read_write_test_data.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/read_write_test_data.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/integration_tests/testdata/test_vectors.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/integration_tests/testdata/test_vectors.json': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/keys_test_data.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/keys_test_data.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/clearsign/clearsign_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/clearsign/clearsign_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/test_data/aead-ocb-asym-key.asc' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/go-crypto@v0.0.0-20220824120805-4b6e5c587895/openpgp/test_data/aead-ocb-asym-key.asc': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/key_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/key_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/interop_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/interop_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/gpg2.3-aead-test-key.asc' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/gpg2.3-aead-test-key.asc': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/issue11_privatekey' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/issue11_privatekey': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/att_key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/att_key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_dummy' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_dummy': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/sessionkey_key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/sessionkey_key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_privateKeyLegacy' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_privateKeyLegacy': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_userKey' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_userKey': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_expiredKey' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_expiredKey': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_privateKey' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/keyring_privateKey': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_futureKey' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_futureKey': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/sed_key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/sed_key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_mismatching_eddsa_key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/testdata/key_mismatching_eddsa_key': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/crypto_example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/crypto/crypto_example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/mime/testdata/mime/decryption-key.asc' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/mime/testdata/mime/decryption-key.asc': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/mime/testdata/mime_privateKey' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/mime/testdata/mime_privateKey': Permission denied
+mv: cannot move './data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/README.md' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/github.com/!proton!mail/gopenpgp/v3@v3.4.1/README.md': Permission denied
+mv: cannot move './data/e7/gomod/sourcegraph.com/sourcegraph/appdash@v0.0.0-20190731080439-ebfcffb1b5c0/collector_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/sourcegraph.com/sourcegraph/appdash@v0.0.0-20190731080439-ebfcffb1b5c0/collector_test.go': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs-gateway/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs-gateway/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs-wildcard/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns-srv/certs-wildcard/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-auth/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-auth/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-3.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-3.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-2.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-2.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-1.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-common-name-multi/server-1.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-gateway/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-gateway/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-wildcard/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-dns/certs-wildcard/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-static-ip/certs-metrics-proxy/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-static-ip/certs-metrics-proxy/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-static-ip/certs/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/tests/docker-static-ip/certs/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/pkg/proxy/fixtures/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/pkg/proxy/fixtures/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures-expired/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures-expired/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures-expired/server-ip.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures-expired/server-ip.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ecdsa.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ecdsa.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-wildcard.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-wildcard.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ipv6.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ipv6.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-revoked.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-revoked.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ip.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server-ip.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server3.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server3.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server2.key.insecure' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738/integration/fixtures/server2.key.insecure': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/mobile@v0.0.0-20260709172247-6129f5bee9d5/cmd/gomobile/cert_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/mobile@v0.0.0-20260709172247-6129f5bee9d5/cmd/gomobile/cert_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/mobile@v0.0.0-20260709172247-6129f5bee9d5/cmd/gomobile/build_androidapp.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/mobile@v0.0.0-20260709172247-6129f5bee9d5/cmd/gomobile/build_androidapp.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/ssh/testdata/keys.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/ssh/testdata/keys.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/openpgp/clearsign/clearsign_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/openpgp/clearsign/clearsign_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/openpgp/read_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/openpgp/read_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/acme/jws_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9/acme/jws_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.36.0/jwt/jwt_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.36.0/jwt/jwt_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.36.0/jwt/example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.36.0/jwt/example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.36.0/google/example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.36.0/google/example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.36.0/google/testdata/gcloud/credentials' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.36.0/google/testdata/gcloud/credentials': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/keys_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/keys_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/test/session_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/test/session_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/testdata/keys.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.54.0/ssh/testdata/keys.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.54.0/openpgp/clearsign/clearsign_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.54.0/openpgp/clearsign/clearsign_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.54.0/openpgp/read_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.54.0/openpgp/read_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.54.0/acme/jws_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.54.0/acme/jws_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/ssh/testdata/keys.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/ssh/testdata/keys.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/openpgp/clearsign/clearsign_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/openpgp/clearsign/clearsign_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/openpgp/read_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/openpgp/read_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/acme/jws_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/crypto@v0.0.0-20210921155107-089bfa567519/acme/jws_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/jwt/jwt_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/jwt/jwt_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/jwt/example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/jwt/example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/google/example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/google/example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/google/testdata/gcloud/credentials' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/golang.org/x/oauth2@v0.0.0-20200107190931-bf48bf16ab8d/google/testdata/gcloud/credentials': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/ini.v1@v1.67.3/ini_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/ini.v1@v1.67.3/ini_test.go': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/ini.v1@v1.51.0/ini_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/ini.v1@v1.51.0/ini_test.go': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jwt/builder_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jwt/builder_test.go': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jwt/example_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jwt/example_test.go': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/test-keys/ecdh.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/test-keys/ecdh.key': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/test-keys/rsa.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/test-keys/rsa.key': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/jose-util.t' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/jose-util.t': Permission denied
+mv: cannot move './data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/ec.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/gopkg.in/square/go-jose.v2@v2.4.1/jose-util/ec.key': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/option/option_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/option/option_test.go': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/internal/creds_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/internal/creds_test.go': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/nonexpiring.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/nonexpiring.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/testcert.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/testcert.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/invalid.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/invalid.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/rsa2048bit.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/internal/cert/testdata/rsa2048bit.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/internal/testdata/service-account.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/internal/testdata/service-account.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1beta/appengine-api.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1beta/appengine-api.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1alpha/appengine-api.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1alpha/appengine-api.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1/appengine-api.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.279.0/appengine/v1/appengine-api.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/option/option_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/option/option_test.go': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/internal/creds_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/internal/creds_test.go': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/internal/service-account.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/internal/service-account.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/transport/cert/testdata/testcert.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/transport/cert/testdata/testcert.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1beta/appengine-api.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1beta/appengine-api.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1beta/appengine-gen.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1beta/appengine-gen.go': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1alpha/appengine-api.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1alpha/appengine-api.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1alpha/appengine-gen.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1alpha/appengine-gen.go': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1/appengine-api.json' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1/appengine-api.json': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1/appengine-gen.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/api@v0.20.0/appengine/v1/appengine-gen.go': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/server.key': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/ca.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/ca.key': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/intermediate_ca.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/intermediate_ca.key': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/client.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/client.key': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/leaf_signed_by_intermediate.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/spiffe_end2end/leaf_signed_by_intermediate.key': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/server1.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/server1.key': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server1_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server1_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client_with_spiffe_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client_with_spiffe_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server_ca_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server_ca_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client1_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client1_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client2_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client2_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/spiffe_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/spiffe_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client_ca_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/client_ca_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server2_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/server2_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/multiple_uri_key.pem' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.84.0-dev.0.20260723093437-b6eac429d7b6/testdata/x509/multiple_uri_key.pem': Permission denied
+mv: cannot move './data/e7/gomod/google.golang.org/grpc@v1.27.0/testdata/server1.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/google.golang.org/grpc@v1.27.0/testdata/server1.key': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/identity/testidentity/V0_signed_identities_table.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/identity/testidentity/V0_signed_identities_table.go': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/identity/testidentity/V0_identities_table.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/identity/testidentity/V0_identities_table.go': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/server.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/server.key': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/ca.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/ca.key': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/client1.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/client1.key': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/ca-client.key' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/metrics/testdata/ca-client.key': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/storj/identity_version_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/storj/identity_version_test.go': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/signing/sign_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/signing/sign_test.go': Permission denied
+mv: cannot move './data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/signing/verify_test.go' to '/scratch/project_2022302/spd/artifact/quarantined/./data/e7/gomod/storj.io/common@v0.0.0-20260629224719-ba1bff0a7846/signing/verify_test.go': Permission denied
+gzip: ./data/e7/gomod/google.golang.org/api@v0.279.0/compute/v0.beta/compute-api.json.gz: Permission denied
+gzip: ./data/e7/gomod/google.golang.org/api@v0.279.0/compute/v1/compute-api.json.gz: Permission denied
+gzip: ./data/e7/gomod/google.golang.org/api@v0.279.0/compute/v0.alpha/compute-api.json.gz: Permission denied
+gzip: ./data/e7/gomod/github.com/prometheus/tsdb@v0.7.1/testdata/20kseries.json.gz: Permission denied
+gzip: ./data/e7/gomod/github.com/cloudflare/circl@v1.1.0/hpke/testdata/vectors_v08_779d028.json.gz: Permission denied
+files over 90 MB (only in the full bundle): 1
+github zip: 147908 files
+[2026-11-29T11:34:58.840] error: *** JOB 3543467 ON rc4136 CANCELLED AT 2026-11-29T11:34:58 DUE to SIGNAL Terminated ***

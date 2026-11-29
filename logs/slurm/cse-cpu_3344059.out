@@ -1,0 +1,114 @@
+=== vet (Mon Nov 23 09:52:43 AM EET 2026)
+2 test files excluded: they brought the harness down twice
+20256 test files to run
+67 test files that were in flight in an earlier crash run first, one at a time
+200/20256
+400/20256
+600/20256
+800/20256
+1000/20256
+1200/20256
+1400/20256
+1600/20256
+1800/20256
+2000/20256
+2200/20256
+2400/20256
+2600/20256
+2800/20256
+3000/20256
+3200/20256
+3400/20256
+3600/20256
+3800/20256
+4000/20256
+4200/20256
+4400/20256
+4600/20256
+4800/20256
+5000/20256
+5200/20256
+5400/20256
+5600/20256
+5800/20256
+6000/20256
+6200/20256
+6400/20256
+6600/20256
+6800/20256
+7000/20256
+7200/20256
+7400/20256
+7600/20256
+7800/20256
+8000/20256
+8200/20256
+8400/20256
+8600/20256
+8800/20256
+9000/20256
+9200/20256
+9400/20256
+9600/20256
+9800/20256
+10000/20256
+10200/20256
+10400/20256
+10600/20256
+10800/20256
+11000/20256
+11200/20256
+11400/20256
+11600/20256
+11800/20256
+12000/20256
+12200/20256
+12400/20256
+12600/20256
+12800/20256
+13000/20256
+13200/20256
+13400/20256
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1317, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1313, in main
+    globals()["cmd_" + a.stage](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 421, in cmd_vet
+    for row in pmap(one, part, w):
+               ^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 78, in pmap
+    yield from ex.map(fn, items)
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 406, in one
+    res = {"source": lg.run_tests(g["stem"], src, g["tests"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/cse.py", line 203, in run_tests
+    return run_tests(stem, source, test_code, timeout=timeout, conftest=CSE_CONFTEST)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/testrun.py", line 30, in run_tests
+    r = _run_once(task, source, test_code, timeout, test_timeout, scratch, python, conftest)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/testrun.py", line 48, in _run_once
+    "HOME": d, "TMPDIR": d, "PYTHONPATH": d, "PATH": shim_path(d)})
+                                                     ^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/sandbox.py", line 51, in shim_path
+    p.chmod(0o755)
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1327, in chmod
+    os.chmod(self, mode, follow_symlinks=follow_symlinks)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/bilalsar/3344059/vet_cse_077_p70_qm70bnqm/.spdbin/halt'
+srun: error: rc6107: task 0: Exited with exit code 1
+srun: Terminating StepId=3344059.0

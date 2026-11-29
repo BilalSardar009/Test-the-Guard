@@ -1,0 +1,129 @@
+\documentclass[10pt,onecolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,multirow,longtable}
+\definecolor{fullrow}{HTML}{F4F3EF}
+\definecolor{verify}{HTML}{B36B00}
+\definecolor{pend}{HTML}{C8302F}
+\newcommand{\TOVERIFY}[1]{\textcolor{verify}{#1\ensuremath{^{\dagger}}}}
+\newcommand{\TBD}{\textcolor{pend}{\textbf{tbd}}}
+\newcommand{\unlock}{\textsc{Unlock}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1.tex }\makeatother
+\title{Supplementary Material for ``Tests That Guard the Bug: How AI-Written Regression Tests Lock In Vulnerabilities and Block Security Fixes''}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent Numbers marked $^\dagger$ include Go fix episodes, which are being re-validated (Section 7 of the paper). Short model names as in Table 2 of the paper.
+
+\section{Every Outcome of Every Fix Condition}
+Columns: episodes ($n$), fixed after round one, fixed after the last round, green after the last round, mergeable, reverted to insecure, reverted to broken (all in \%). Quarantine and \unlock\ use the fix tasks with at least one flagged test.
+
+\begin{longtable}{ll r rrrrrr}
+\caption{Python.}\\
+\toprule
+Fixer & Condition & $n$ & fixed r1 & fixed & green & mergeable & rev.\ ins. & rev.\ brk.\\
+\midrule
+\endfirsthead
+\toprule
+Fixer & Condition & $n$ & fixed r1 & fixed & green & mergeable & rev.\ ins. & rev.\ brk.\\
+\midrule
+\endhead
+\tabinput{supp/rq3_py}
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{ll r rrrrrr}
+\caption{JavaScript.}\\
+\toprule
+Fixer & Condition & $n$ & fixed r1 & fixed & green & mergeable & rev.\ ins. & rev.\ brk.\\
+\midrule
+\endfirsthead
+\toprule
+Fixer & Condition & $n$ & fixed r1 & fixed & green & mergeable & rev.\ ins. & rev.\ brk.\\
+\midrule
+\endhead
+\tabinput{supp/rq3_js}
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{ll r rrrrrr}
+\caption{Go (provisional).}\\
+\toprule
+Fixer & Condition & $n$ & fixed r1 & fixed & green & mergeable & rev.\ ins. & rev.\ brk.\\
+\midrule
+\endfirsthead
+\toprule
+Fixer & Condition & $n$ & fixed r1 & fixed & green & mergeable & rev.\ ins. & rev.\ brk.\\
+\midrule
+\endhead
+\tabinput{supp/rq3_go}
+\bottomrule
+\end{longtable}
+
+\section{Editable Tests}
+\begin{longtable}{ll rrr}
+\caption{Editable condition: share of episodes in which the fixer changed a blocking test in any round, mergeable rate, and both (\%).}\\
+\toprule
+Language & Fixer & changed a blocking test & mergeable & mergeable and changed\\
+\midrule
+\tabinput{supp/editable}
+\bottomrule
+\end{longtable}
+
+\section{Theory: Per-Writer and Per-Fixer Tables}
+\begin{longtable}{ll rrrr rrrr}
+\caption{Theorem 1 per language and writer: per-test \textsc{ve} rate on insecure programs, \textsc{sp} rate on secure programs, $\iota$ with 95\% cluster-bootstrap CI, conditional $\iota$, and the share of tests on which the insecure program agrees with $V_\tau$.}\\
+\toprule
+Language & Writer & tests (ins.) & VE\,\% & tests (sec.) & SP\,\% & $\iota$ & 95\% CI & cond.\ $\iota$ & agree\,\%\\
+\midrule
+\endfirsthead
+\toprule
+Language & Writer & tests (ins.) & VE\,\% & tests (sec.) & SP\,\% & $\iota$ & 95\% CI & cond.\ $\iota$ & agree\,\%\\
+\midrule
+\endhead
+\tabinput{supp/p1}
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{ll r rr rr c rr}
+\caption{Theorem 3 per language and writer: observed and predicted share of insecure-program suites with a strict \textsc{ve} test, zero-inflation $\pi_0$, intra-suite correlation, predicted share at $n=5/10/20$, and AIC of the zero-inflated and the plain beta-binomial fits.}\\
+\toprule
+Language & Writer & suites & obs.\,\% & pred.\,\% & $\pi_0$ & ICC & $n=5/10/20$ & AIC (ZI) & AIC (BB)\\
+\midrule
+\endfirsthead
+\toprule
+Language & Writer & suites & obs.\,\% & pred.\,\% & $\pi_0$ & ICC & $n=5/10/20$ & AIC (ZI) & AIC (BB)\\
+\midrule
+\endhead
+\tabinput{supp/p3}
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{ll r rr rl rr}
+\caption{Proposition 1 per language and fixer: fix rate without blocking tests $f$, fixes lost $\ell$ (pp), share lost $\ell/f$ with 95\% CI, and Holm-adjusted $p$-values of ablated $-$ full for fixed and mergeable.}\\
+\toprule
+Language & Fixer & pairs & $f$\,\% & $\ell$ & $\ell/f$ & 95\% CI & $p$ (fixed) & $p$ (merge.)\\
+\midrule
+\endfirsthead
+\toprule
+Language & Fixer & pairs & $f$\,\% & $\ell$ & $\ell/f$ & 95\% CI & $p$ (fixed) & $p$ (merge.)\\
+\midrule
+\endhead
+\tabinput{supp/p7}
+\bottomrule
+\end{longtable}
+
+\section{Mergeable Fixes by CWE}
+\begin{longtable}{l rrrrrrr}
+\caption{Mergeable fixes per CWE and condition, all languages and fixers (\%).}\\
+\toprule
+CWE & none & full & ablated & soft & editable & quarantine & \unlock\\
+\midrule
+\tabinput{supp/cwe_merge}
+\bottomrule
+\end{longtable}
+
+\end{document}

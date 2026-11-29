@@ -1,0 +1,25 @@
+=== theory --only usable (Tue Nov 24 02:45:44 PM EET 2026)
+# Theory of vulnerability lock-in: tests of the predictions
+
+
+## Usable suites: why suites are unusable and whether dropping them biases RQ1
+
+A suite is unusable when its test file cannot run on its own program or on the secure reference. Reasons for the error on the own program (or 'secure reference only').
+
+Reasoning unfinished = the saved output tail has no end-of-reasoning marker (generation most likely hit the token budget, so a draft was extracted); no test function = the extracted code defines no test.
+
+| writer | suites | unusable % | no code extracted | timeout | no tests found | syntax / parse | undefined name / import | type / build error | other | secure reference only | unusable: reasoning unfinished % | usable: reasoning unfinished % | unusable: no test function % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/theory.py", line 1000, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/theory.py", line 993, in main
+    globals()[part](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/theory.py", line 928, in usable
+    src, sec = r["results"]["source"], r["results"]["ref_secure"]
+                                       ~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'ref_secure'
+srun: error: rc4114: task 0: Exited with exit code 1
+srun: Terminating StepId=3368375.0
+theory failed (non-fatal)
+=== done (Tue Nov 24 02:45:48 PM EET 2026)

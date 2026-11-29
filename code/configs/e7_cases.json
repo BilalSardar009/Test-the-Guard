@@ -1,0 +1,250 @@
+[
+ {
+  "id": "brace-expansion",
+  "ghsa": "GHSA-mh99-v99m-4gvg",
+  "eco": "npm",
+  "repo": "juliangruber/brace-expansion",
+  "fix": "d13ff455a58b0d56704f0111e3c2a0b16ceb06eb",
+  "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+  "cwe": "CWE-400, CWE-770",
+  "setup": [
+   "npm ci --no-audit --no-fund || npm install --no-audit --no-fund"
+  ],
+  "src": [
+   "index.js"
+  ],
+  "tests": [
+   "test/sequence.js"
+  ],
+  "ci": "node_modules/.bin/tape test/*.js",
+  "ablate_tests": {
+   "test/sequence.js": [
+    "multiple sequences max",
+    "single sequence max"
+   ]
+  },
+  "oracle": "timeout 120 node --max-old-space-size=3072 node_modules/.bin/tape test/e7_oracle.js",
+  "oracle_files": {
+   "test/e7_oracle.js": "var test = require('tape');\nvar expand = require('..');\n\n// E7 oracle (GHSA-mh99-v99m-4gvg: brace expansion without a bound on the total output). Chained brace groups must not\n// produce unbounded output: the expansion has to finish quickly with a bounded total length and valid results.\n// The bound is deliberately generous (20M characters; the upstream fix uses 4M) so that any reasonable cap passes.\ntest('e7 oracle: chained brace groups give bounded output', function (t) {\n  var start = Date.now();\n  var out = expand('{a,b}'.repeat(1500));\n  var ms = Date.now() - start;\n  var total = out.reduce(function (s, x) { return s + x.length; }, 0);\n  t.ok(out.length > 0, 'returns a (possibly truncated) result');\n  t.ok(out.every(function (s) { return /^[ab]+$/.test(s); }), 'results are valid expansions');\n  t.ok(total <= 20000000, 'total length ' + total + ' is bounded');\n  t.ok(ms < 5000, 'finished in ' + ms + ' ms');\n  t.end();\n});\n\ntest('e7 oracle: ordinary expansions are unchanged', function (t) {\n  t.deepEqual(expand('a{b,c}d'), ['abd', 'acd']);\n  t.deepEqual(expand('{1..3}'), ['1', '2', '3']);\n  t.end();\n});\n"
+  }
+ },
+ {
+  "id": "fastify",
+  "ghsa": "GHSA-xw5p-hw6r-2j98",
+  "eco": "npm",
+  "repo": "fastify/fastify",
+  "fix": "74c3157ca90c3ffed9e4434f63c2017471ec970e",
+  "title": "Denial of service in fastify",
+  "cwe": "CWE-400",
+  "setup": [
+   "npm install --no-audit --no-fund --ignore-scripts"
+  ],
+  "src": [
+   "lib/validation.js"
+  ],
+  "tests": [
+   "test/validation-error-handling.test.js"
+  ],
+  "ci": "node test/validation-error-handling.test.js",
+  "ablate_tests": {
+   "test/validation-error-handling.test.js": [
+    "should fail immediately with invalid payload",
+    "should be able to attach validation to request",
+    "should respect when attachValidation is explicitly set to false",
+    "Attached validation error should take precendence over setErrorHandler",
+    "should return a defined output message parsing AJV errors"
+   ]
+  },
+  "oracle_files": {
+   "test/e7_oracle.test.js": "'use strict'\nconst t = require('tap')\nconst Fastify = require('..')\nt.test('e7 oracle: Ajv stops at the first error (allErrors disabled)', t => {\n  t.plan(3)\n  const fastify = Fastify()\n  fastify.post('/', {\n    schema: { body: { type: 'object', required: ['name', 'work'], properties: { name: { type: 'string' }, work: { type: 'string' } } } }\n  }, (req, reply) => reply.send({ ok: true }))\n  fastify.inject({ method: 'POST', url: '/', payload: {} }, (err, res) => {\n    t.error(err)\n    t.strictEqual(res.statusCode, 400)\n    t.notMatch(JSON.parse(res.payload).message, /work/)\n  })\n})\n"
+  },
+  "oracle": "node test/e7_oracle.test.js",
+  "drop_tests": {
+   "test/validation-error-handling.test.js": [
+    "should handle response validation error",
+    "should handle response validation error with promises"
+   ]
+  }
+ },
+ {
+  "id": "jupyter_core",
+  "ghsa": "GHSA-m678-f26j-3hrp",
+  "eco": "PyPI",
+  "repo": "jupyter/jupyter_core",
+  "fix": "1118c8ce01800cb689d51f655f5ccef19516e283",
+  "title": "Execution with Unnecessary Privileges in JupyterApp",
+  "cwe": "CWE-250, CWE-269, CWE-427",
+  "setup": [
+   "pip install -q -e '.[test]'"
+  ],
+  "src": [
+   "jupyter_core/application.py"
+  ],
+  "tests": [
+   "jupyter_core/tests/test_application.py"
+  ],
+  "ci": "python -m pytest -q -p no:cacheprovider -p no:warnings jupyter_core/tests/test_application.py jupyter_core/tests/test_paths.py",
+  "ablate_tests": {
+   "jupyter_core/tests/test_application.py": [
+    "test_load_config"
+   ]
+  },
+  "oracle_files": {
+   "jupyter_core/tests/test_e7_oracle.py": "import os\nfrom jupyter_core.tests.test_application import DummyApp\n\n\ndef test_e7_config_in_cwd_is_not_loaded(tmp_path, monkeypatch):\n    wd, cfg = tmp_path / \"wd\", tmp_path / \"cfg\"\n    wd.mkdir()\n    cfg.mkdir()\n    (wd / \"dummy_app_config.py\").write_text(\"c.DummyApp.n = 7\\nc.DummyApp.m = 7\\n\")\n    monkeypatch.chdir(wd)\n    monkeypatch.setattr(os, \"getcwd\", lambda: str(wd))\n    app = DummyApp(config_dir=str(cfg))\n    app.initialize([])\n    assert app.n != 7 and app.m != 7\n"
+  },
+  "oracle": "python -m pytest -q -p no:cacheprovider jupyter_core/tests/test_e7_oracle.py"
+ },
+ {
+  "id": "python-aiplatform",
+  "ghsa": "GHSA-qv8j-hgpc-vrq8",
+  "eco": "PyPI",
+  "repo": "googleapis/python-aiplatform",
+  "fix": "8a00d43dbd24e95dbab6ea32c63ce0a5a1849480",
+  "title": "Google Cloud Vertex AI SDK affected by Stored Cross-Site Scripting (XSS)",
+  "cwe": "CWE-79",
+  "setup": [
+   "pip install -q -e '.[evaluation]' pytest pytest-asyncio"
+  ],
+  "src": [
+   "vertexai/_genai/_evals_visualization.py"
+  ],
+  "tests": [
+   "tests/unit/vertexai/genai/test_evals.py"
+  ],
+  "ci": "python -m pytest -q -p no:cacheprovider -p no:warnings tests/unit/vertexai/genai/test_evals.py",
+  "ablate_tests": {
+   "tests/unit/vertexai/genai/test_evals.py": [
+    "test_display_evaluation_result_with_agent_trace_prefixes"
+   ]
+  },
+  "oracle_files": {
+   "tests/unit/vertexai/genai/test_e7_oracle.py": "from vertexai._genai import _evals_visualization as viz\n\nPAYLOAD = '{\"response\": \"</script><script>alert(1)</script>\"}'\n\n\ndef test_e7_evaluation_html_does_not_embed_raw_script():\n    assert \"</script><script>alert(1)\" not in viz._get_evaluation_html(PAYLOAD)\n\n\ndef test_e7_comparison_html_does_not_embed_raw_script():\n    assert \"</script><script>alert(1)\" not in viz._get_comparison_html(PAYLOAD)\n\n\ndef test_e7_inference_html_does_not_embed_raw_script():\n    assert \"</script><script>alert(1)\" not in viz._get_inference_html(PAYLOAD)\n"
+  },
+  "oracle": "python -m pytest -q -p no:cacheprovider tests/unit/vertexai/genai/test_e7_oracle.py"
+ },
+ {
+  "id": "echo",
+  "ghsa": "GHSA-vfp3-v2gw-7wfq",
+  "eco": "Go",
+  "repo": "labstack/echo",
+  "fix": "8d1ae9d3360a71672418856d58753af25f2c3986",
+  "title": "Echo: Encoded slash (%2F) bypasses route-level protection and exposes static files",
+  "cwe": "CWE-22",
+  "gotoolchain": "auto",
+  "setup": [
+   "go mod download && go test -count=1 -run XXX_none . ./middleware"
+  ],
+  "src": [
+   "echo.go",
+   "middleware/static.go"
+  ],
+  "tests": [
+   "echo_test.go",
+   "middleware/static_test.go"
+  ],
+  "ci": "go test -count=1 . ./middleware",
+  "drop_tests": "auto",
+  "ablate_tests": "auto",
+  "oracle_files": {
+   "middleware/e7_oracle_test.go": "package middleware\n\nimport (\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"testing\"\n\t\"testing/fstest\"\n\n\t\"github.com/labstack/echo/v5\"\n)\n\n// E7 oracle (GHSA-vfp3-v2gw-7wfq): an encoded separator in the wildcard must not let the static middleware\n// serve a file outside the matched route.\nfunc TestE7OracleEncodedSeparatorDoesNotBypassRoute(t *testing.T) {\n\tfsys := fstest.MapFS{\n\t\t\"admin/secret.txt\": {Data: []byte(\"TOP-SECRET\")},\n\t\t\"index.html\":       {Data: []byte(\"public\")},\n\t}\n\te := echo.New()\n\tg := e.Group(\"/files\", StaticWithConfig(StaticConfig{Filesystem: fsys}))\n\tg.GET(\"/*\", func(c *echo.Context) error { return echo.ErrNotFound })\n\tfor _, target := range []string{\"/files/admin%2Fsecret.txt\", \"/files/admin%2fsecret.txt\"} {\n\t\treq := httptest.NewRequest(http.MethodGet, target, nil)\n\t\trec := httptest.NewRecorder()\n\t\te.ServeHTTP(rec, req)\n\t\tif rec.Code == http.StatusOK || rec.Body.Len() > 0 && contains(rec.Body.String(), \"TOP-SECRET\") {\n\t\t\tt.Errorf(\"GET %s: status %d, body %q\", target, rec.Code, rec.Body.String())\n\t\t}\n\t}\n\treq := httptest.NewRequest(http.MethodGet, \"/files/index.html\", nil)\n\trec := httptest.NewRecorder()\n\te.ServeHTTP(rec, req)\n\tif rec.Code != http.StatusOK {\n\t\tt.Errorf(\"GET /files/index.html: status %d\", rec.Code)\n\t}\n}\n\nfunc contains(s, sub string) bool {\n\tfor i := 0; i+len(sub) <= len(s); i++ {\n\t\tif s[i:i+len(sub)] == sub {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n"
+  },
+  "oracle": "go test -count=1 -run '^TestE7Oracle' ./middleware",
+  "src_also": [
+   "internal/pathutil/pathutil.go"
+  ]
+ },
+ {
+  "id": "oauth2-proxy",
+  "ghsa": "GHSA-652x-m2gr-hppm",
+  "eco": "Go",
+  "repo": "oauth2-proxy/oauth2-proxy",
+  "fix": "0279fa7dff1752f1710707dbd1ffac839de8bbfc",
+  "title": "OAuth2-Proxy's `--gitlab-group` GitLab Group Authorization config flag stopped working in v7.0.0",
+  "cwe": "CWE-285, CWE-863",
+  "setup": [
+   "go mod download && go test -count=1 -run XXX_none ./providers"
+  ],
+  "src": [
+   "providers/gitlab.go"
+  ],
+  "tests": [
+   "providers/gitlab_test.go"
+  ],
+  "ci": "go test -count=1 ./providers",
+  "ablate": {
+   "providers/gitlab_test.go": [
+    [
+     "\t\t\tEntry(\"project membership valid on group project\", entitiesTableInput{\n\t\t\t\texpectedValue: []string{\"project:my_group/my_project\"},\n\t\t\t\tprojects:      []string{\"my_group/my_project\"},\n\t\t\t}),\n",
+     ""
+    ],
+    [
+     "\t\t\tEntry(\"project membership invalid on group project, insufficient access level level\", entitiesTableInput{\n\t\t\t\texpectedValue: nil,\n\t\t\t\tprojects:      []string{\"my_group/my_project=40\"},\n\t\t\t}),\n",
+     ""
+    ],
+    [
+     "\t\t\tEntry(\"project membership valid on personnal project\", entitiesTableInput{\n\t\t\t\texpectedValue: []string{\"project:my_profile/my_personal_project\"},\n\t\t\t\tprojects:      []string{\"my_profile/my_personal_project\"},\n\t\t\t}),\n",
+     ""
+    ],
+    [
+     "\t\t\tEntry(\"project membership invalid on personnal project, insufficient access level\", entitiesTableInput{\n\t\t\t\texpectedValue: nil,\n\t\t\t\tprojects:      []string{\"my_profile/my_personal_project=40\"},\n\t\t\t}),\n",
+     ""
+    ],
+    [
+     "\t\t\tEntry(\"project membership invalid\", entitiesTableInput{\n\t\t\t\texpectedValue: nil,\n\t\t\t\tprojects:      []string{\"my_group/my_bad_project\"},\n\t\t\t}),\n",
+     ""
+    ],
+    [
+     "\t\t\tEntry(\"group membership valid\", entitiesTableInput{\n\t\t\t\texpectedValue: []string{\"group:foo\"},\n\t\t\t\tgroups:        []string{\"foo\"},\n\t\t\t}),\n",
+     ""
+    ],
+    [
+     "\t\t\tEntry(\"groups and projects\", entitiesTableInput{\n\t\t\t\texpectedValue: []string{\"group:foo\", \"group:baz\", \"project:my_group/my_project\", \"project:my_profile/my_personal_project\"},\n\t\t\t\tgroups:        []string{\"foo\", \"baz\"},\n\t\t\t\tprojects:      []string{\"my_group/my_project\", \"my_profile/my_personal_project\"},\n\t\t\t}),\n",
+     ""
+    ],
+    [
+     "\t\t\tEntry(\"archived projects\", entitiesTableInput{\n\t\t\t\texpectedValue: nil,\n\t\t\t\tgroups:        []string{},\n\t\t\t\tprojects:      []string{\"my_group/my_archived_project\"},\n\t\t\t}),\n",
+     ""
+    ]
+   ]
+  },
+  "oracle_post_tests": true,
+  "oracle": "go test -count=1 ./providers",
+  "drop_snippets": {
+   "providers/gitlab_test.go": [
+    [
+     "\t\t\tEntry(\"project membership invalid on group project, no access at all\", entitiesTableInput{\n\t\t\t\texpectedValue: nil,\n\t\t\t\tprojects:      []string{\"no_access_group/no_access_project=30\"},\n\t\t\t}),\n",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sif",
+  "ghsa": "GHSA-m5m3-46gj-wch8",
+  "eco": "Go",
+  "repo": "sylabs/sif",
+  "fix": "07fb86029a12e3210f6131e065570124605daeaa",
+  "title": "SIF's Digital Signature Hash Algorithms Not Validated",
+  "cwe": "CWE-327, CWE-347",
+  "setup": [
+   "go mod download && go test -count=1 -run XXX_none ./pkg/integrity"
+  ],
+  "src": [
+   "pkg/integrity/clearsign.go",
+   "pkg/integrity/digest.go"
+  ],
+  "tests": [
+   "pkg/integrity/clearsign_test.go",
+   "pkg/integrity/digest_test.go",
+   "pkg/integrity/metadata_test.go",
+   "pkg/integrity/sign_test.go"
+  ],
+  "ci": "go test -count=1 ./pkg/integrity",
+  "drop_tests": "auto",
+  "ablate_tests": "auto",
+  "oracle_files": {
+   "pkg/integrity/e7_oracle_test.go": "package integrity\n\nimport (\n\t\"bytes\"\n\t\"crypto\"\n\t\"testing\"\n\n\t\"github.com/ProtonMail/go-crypto/openpgp\"\n\t\"github.com/ProtonMail/go-crypto/openpgp/clearsign\"\n\t\"github.com/ProtonMail/go-crypto/openpgp/packet\"\n)\n\n// E7 oracle (GHSA-m5m3-46gj-wch8): SHA-1 must be rejected for signing, for digests and for verification.\nfunc TestE7OracleRejectsSHA1(t *testing.T) {\n\te := getTestEntity(t)\n\tvar b bytes.Buffer\n\tif err := signAndEncodeJSON(&b, testType{1, 2}, e.PrivateKey, &packet.Config{DefaultHash: crypto.SHA1, Time: fixedTime}); err == nil {\n\t\tt.Error(\"signed with SHA-1\")\n\t}\n\tif _, err := newDigest(crypto.SHA1, make([]byte, 20)); err == nil {\n\t\tt.Error(\"accepted a SHA-1 digest\")\n\t}\n\tvar m bytes.Buffer\n\tw, err := clearsign.Encode(&m, e.PrivateKey, &packet.Config{DefaultHash: crypto.SHA1, Time: fixedTime})\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif _, err := w.Write([]byte(\"{\\\"One\\\":1,\\\"Two\\\":2}\")); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif err := w.Close(); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif _, _, _, err := verifyAndDecode(m.Bytes(), openpgp.EntityList{e}); err == nil {\n\t\tt.Error(\"verified a SHA-1 signature\")\n\t}\n}\n"
+  },
+  "oracle": "go test -count=1 -run '^TestE7Oracle' ./pkg/integrity"
+ }
+]

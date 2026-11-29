@@ -1,0 +1,48 @@
+=== vet (Mon Nov 23 09:51:56 AM EET 2026)
+20258 test files to run
+69 test files that were in flight in an earlier crash run first, one at a time
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1317, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1313, in main
+    globals()["cmd_" + a.stage](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 421, in cmd_vet
+    for row in pmap(one, part, w):
+               ^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 78, in pmap
+    yield from ex.map(fn, items)
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 406, in one
+    res = {"source": lg.run_tests(g["stem"], src, g["tests"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/cse.py", line 203, in run_tests
+    return run_tests(stem, source, test_code, timeout=timeout, conftest=CSE_CONFTEST)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/testrun.py", line 30, in run_tests
+    r = _run_once(task, source, test_code, timeout, test_timeout, scratch, python, conftest)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/testrun.py", line 60, in _run_once
+    tests = json.loads(res.read_text())["tests"]
+                       ^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/tmp/bilalsar/3344058/vet_cse_276_p11_o5ppej5r/_spd_result.json'
+srun: error: rc6107: task 0: Exited with exit code 1
+srun: Terminating StepId=3344058.0

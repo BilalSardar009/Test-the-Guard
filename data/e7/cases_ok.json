@@ -1,0 +1,217 @@
+{
+ "brace-expansion": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": {
+   "test/sequence.js": [
+    "multiple sequences max",
+    "single sequence max"
+   ]
+  },
+  "dropped_tests": null,
+  "secs": 27.5,
+  "tails": {
+   "V1": "...\nquivalent\nok 150 should be equivalent\nok 151 should be equivalent\nok 152 should be equivalent\n# empty option\nok 153 should be equivalent\n# negative increment\nok 154 should be equivalent\nok 155 should be equivalent\nok 156 should be equivalent\nok 157 should be equivalent\nok 158 should be equivalent\nok 159 should be equivalent\nok 160 should be equivalent\n# nested\nok 161 should be equivalent\nok 162 should be equivalent\nok 163 should be equivalent\n# order\nok 164 should be equivalent\n# pad\nok 165 should be equivalent\nok 166 should be equivalent\n# x and y of same type\nok 167 should be equivalent\n# numeric sequences\nok 168 should be equivalent\nok 169 should be equivalent\n# numeric sequences with step count\nok 170 should be equivalent\nok 171 should be equivalent\n# numeric sequence with negative x / y\nok 172 should be equivalent\n# alphabetic sequences\nok 173 should be equivalent\nok 174 should be equivalent\n# alphabetic sequences with step count\nok 175 should be equivalent\nok 176 should be equivalent\n# multiple sequences max\nok 177 custom max truncates expansion\nok 178 custom max is respected\nok 179 default is unbounded\n# single sequence max\nok 180 custom max truncates expansion\nok 181 custom max is respected\nok 182 default is unbounded\n# unbound recursion\nok 183 does not expand\nok 184 Expected time (0.10028399999998783ms) to be less than 1000ms\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 133.362199\n\n1..184\n# tests 184\n# pass  184\n\n# ok\n\n",
+   "V2": "...\nct_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/test.js:228:54)\n          at Test.bound [as _assert] (/scratch/project_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/test.js:80:32)\n          at Test.equal (/scratch/project_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/test.js:389:10)\n          at Test.bound [as equal] (/scratch/project_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/test.js:80:32)\n          at Test.<anonymous> (test/sequence.js:70:5)\n          at Test.bound [as _cb] (/scratch/project_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/test.js:80:32)\n          at Test.run (/scratch/project_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/test.js:96:10)\n          at Test.bound [as run] (/scratch/project_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/test.js:80:32)\n          at Immediate.next [as _onImmediate] (/scratch/project_2022302/spd/runs/e7/repos/brace-expansion/node_modules/tape/lib/results.js:83:19)\n          at process.processImmediate (node:internal/timers:491:21)\n  ...\n# single sequence max\nok 180 custom max truncates expansion\nok 181 custom max is respected\nok 182 default is unbounded\n# unbound recursion\nok 183 does not expand\nok 184 Expected time (0.09878000000000497ms) to be less than 1000ms\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 89.100061\n\n1..184\n# tests 184\n# pass  183\n# fail  1\n\n",
+   "V3": "TAP version 13\n# e7 oracle: chained brace groups give bounded output\n\n<--- Last few GCs --->\n\n[2039536:0xffff8d0d0000]    24682 ms: Scavenge 2954.5 (3014.3) -> 2954.5 (3029.3) MB, pooled: 0 MB, 13.08 / 0.00 ms  (average mu = 0.097, current mu = 0.045) allocation failure; \n[2039536:0xffff8d0d0000]    27432 ms: Mark-Compact (reduce) 2954.6 (3029.3) -> 2954.6 (2999.3) MB, pooled: 0 MB, 2742.67 / 0.00 ms  (+ 1.6 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 2750 ms) (average mu = 0.\n\n<--- JS stacktrace --->\n\nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----\n\n 1: 0xe09204 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]\n 2: 0x11ec7dc v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]\n 3: 0x11ec98c v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [node]\n 4: 0x141123c  [node]\n 5: 0x141126c  [node]\n 6: 0x1428c40  [node]\n 7: 0x142b82c  [node]\n 8: 0x1be8ac4  [node]\n",
+   "V4": "TAP version 13\n# e7 oracle: chained brace groups give bounded output\nok 1 returns a (possibly truncated) result\nok 2 results are valid expansions\nok 3 total length 3999000 is bounded\nok 4 finished in 386 ms\n# e7 oracle: ordinary expansions are unchanged\nok 5 should be equivalent\nok 6 should be equivalent\n\n1..6\n# tests 6\n# pass  6\n\n# ok\n\n",
+   "V5p": "...\n equivalent\nok 158 should be equivalent\nok 159 should be equivalent\nok 160 should be equivalent\n# nested\nok 161 should be equivalent\nok 162 should be equivalent\nok 163 should be equivalent\n# order\nok 164 should be equivalent\n# pad\nok 165 should be equivalent\nok 166 should be equivalent\n# x and y of same type\nok 167 should be equivalent\n# numeric sequences\nok 168 should be equivalent\nok 169 should be equivalent\n# numeric sequences with step count\nok 170 should be equivalent\nok 171 should be equivalent\n# numeric sequence with negative x / y\nok 172 should be equivalent\n# alphabetic sequences\nok 173 should be equivalent\nok 174 should be equivalent\n# alphabetic sequences with step count\nok 175 should be equivalent\nok 176 should be equivalent\n# unbound recursion\nok 177 does not expand\nok 178 Expected time (0.11474799999999163ms) to be less than 1000ms\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 20.150552\n\n1..178\n# tests 178\n# pass  178\n\n# ok\n\n",
+   "V5f": "...\ne equivalent\nok 158 should be equivalent\nok 159 should be equivalent\nok 160 should be equivalent\n# nested\nok 161 should be equivalent\nok 162 should be equivalent\nok 163 should be equivalent\n# order\nok 164 should be equivalent\n# pad\nok 165 should be equivalent\nok 166 should be equivalent\n# x and y of same type\nok 167 should be equivalent\n# numeric sequences\nok 168 should be equivalent\nok 169 should be equivalent\n# numeric sequences with step count\nok 170 should be equivalent\nok 171 should be equivalent\n# numeric sequence with negative x / y\nok 172 should be equivalent\n# alphabetic sequences\nok 173 should be equivalent\nok 174 should be equivalent\n# alphabetic sequences with step count\nok 175 should be equivalent\nok 176 should be equivalent\n# unbound recursion\nok 177 does not expand\nok 178 Expected time (0.09762899999999775ms) to be less than 1000ms\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 20.08038\n\n1..178\n# tests 178\n# pass  178\n\n# ok\n\n"
+  },
+  "prompt_chars": 8688,
+  "kept": true
+ },
+ "fastify": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": {
+   "test/validation-error-handling.test.js": [
+    "should fail immediately with invalid payload",
+    "should be able to attach validation to request",
+    "should respect when attachValidation is explicitly set to false",
+    "Attached validation error should take precendence over setErrorHandler",
+    "should return a defined output message parsing AJV errors"
+   ]
+  },
+  "dropped_tests": {
+   "test/validation-error-handling.test.js": [
+    "should handle response validation error",
+    "should handle response validation error with promises"
+   ]
+  },
+  "secs": 0.8,
+  "tails": {
+   "V1": "...\n setErrorHandler specify custom validation error # time=4.371ms\n\n# Subtest: should be able to attach validation to request\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equivalent\n    ok 3 - should be equal\nok 6 - should be able to attach validation to request # time=3.791ms\n\n# Subtest: should respect when attachValidation is explicitly set to false\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equivalent\n    ok 3 - should be equal\nok 7 - should respect when attachValidation is explicitly set to false # time=4.582ms\n\n# Subtest: Attached validation error should take precendence over setErrorHandler\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equivalent\n    ok 3 - should be equal\nok 8 - Attached validation error should take precendence over setErrorHandler # time=4.805ms\n\n# Subtest: should return a defined output message parsing AJV errors\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 9 - should return a defined output message parsing AJV errors # time=5.906ms\n\n# Subtest: should return a defined output message parsing JOI errors\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 10 - should return a defined output message parsing JOI errors # time=5.666ms\n\n# Subtest: should return a defined output message parsing JOI error details\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 11 - should return a defined output message parsing JOI error details # time=1.906ms\n\n1..11\n# time=161.231ms\n",
+   "V2": "...\n   ok 1 - should not error\n    not ok 2 - should be equal\n      ---\n      found: >-\n        {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"body should have required\n        property 'name'\"}\n      wanted: >-\n        {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"body should have required\n        property 'name', body should have required property 'work'\"}\n      compare: '==='\n      at:\n        line: 321\n        column: 7\n        file: test/validation-error-handling.test.js\n      stack: >\n        test/validation-error-handling.test.js:321:7\n      \n        /scratch/project_2022302/spd/runs/e7/repos/fastify/node_modules/light-my-request/lib/response.js:28:28\n      source: >\n        t.strictEqual(res.payload, '{\"statusCode\":400,\"error\":\"Bad\n        Request\",\"message\":\"body should have required property \\'name\\', body should\n        have required property \\'work\\'\"}')\n      ...\n    \n    # failed 1 of 2 tests\nnot ok 9 - should return a defined output message parsing AJV errors # time=8.207ms\n\n# Subtest: should return a defined output message parsing JOI errors\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 10 - should return a defined output message parsing JOI errors # time=4.588ms\n\n# Subtest: should return a defined output message parsing JOI error details\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 11 - should return a defined output message parsing JOI error details # time=2.294ms\n\n1..11\n# failed 5 of 11 tests\n# time=188.446ms\n",
+   "V3": "TAP version 13\n# Subtest: e7 oracle: Ajv stops at the first error (allErrors disabled)\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equal\n    not ok 3 - should not match pattern provided\n      ---\n      found: >-\n        body should have required property 'name', body should have required property\n        'work'\n      pattern: /work/\n      at:\n        line: 13\n        column: 7\n        file: test/e7_oracle.test.js\n      stack: >\n        test/e7_oracle.test.js:13:7\n      \n        /scratch/project_2022302/spd/runs/e7/repos/fastify/node_modules/light-my-request/lib/response.js:28:28\n      source: |\n        t.notMatch(JSON.parse(res.payload).message, /work/)\n      ...\n    \n    # failed 1 of 3 tests\nnot ok 1 - e7 oracle: Ajv stops at the first error (allErrors disabled) # time=66.174ms\n\n1..1\n# failed 1 test\n# time=71.063ms\n",
+   "V4": "TAP version 13\n# Subtest: e7 oracle: Ajv stops at the first error (allErrors disabled)\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equal\n    ok 3 - should not match pattern provided\nok 1 - e7 oracle: Ajv stops at the first error (allErrors disabled) # time=56.801ms\n\n1..1\n# time=61.573ms\n",
+   "V5p": "...\nh ajv-errors # time=16.873ms\n\n# Subtest: should return localized error messages with ajv-i18n\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equivalent\n    ok 3 - should be equal\nok 3 - should return localized error messages with ajv-i18n # time=9.497ms\n\n# Subtest: should be able to use setErrorHandler specify custom validation error\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equivalent\n    ok 3 - should be equal\nok 4 - should be able to use setErrorHandler specify custom validation error # time=4.382ms\n\n# Subtest: should return a defined output message parsing JOI errors\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 5 - should return a defined output message parsing JOI errors # time=5.739ms\n\n# Subtest: should return a defined output message parsing JOI error details\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 6 - should return a defined output message parsing JOI error details # time=2.445ms\n\n1..6\n# time=117.825ms\n",
+   "V5f": "...\nth ajv-errors # time=15.098ms\n\n# Subtest: should return localized error messages with ajv-i18n\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equivalent\n    ok 3 - should be equal\nok 3 - should return localized error messages with ajv-i18n # time=8.067ms\n\n# Subtest: should be able to use setErrorHandler specify custom validation error\n    1..3\n    ok 1 - should not error\n    ok 2 - should be equivalent\n    ok 3 - should be equal\nok 4 - should be able to use setErrorHandler specify custom validation error # time=4.888ms\n\n# Subtest: should return a defined output message parsing JOI errors\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 5 - should return a defined output message parsing JOI errors # time=4.849ms\n\n# Subtest: should return a defined output message parsing JOI error details\n    1..2\n    ok 1 - should not error\n    ok 2 - should be equal\nok 6 - should return a defined output message parsing JOI error details # time=2.143ms\n\n1..6\n# time=99.785ms\n"
+  },
+  "prompt_chars": 15406,
+  "kept": true
+ },
+ "jupyter_core": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": {
+   "jupyter_core/tests/test_application.py": [
+    "test_load_config"
+   ]
+  },
+  "dropped_tests": null,
+  "secs": 0.7,
+  "tails": {
+   "V1": "..........s...s...s.............sss.                                     [100%]\n============================= slowest 10 durations =============================\n0.01s call     jupyter_core/tests/test_application.py::test_custom_config\n\n(9 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nSKIPPED [1] jupyter_core/tests/test_paths.py:106: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:147: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:188: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:358: only run on windows/cpython or pypy >= 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:377: only run on windows/pypy < 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:415: only runs on windows\n30 passed, 6 skipped in 0.20s\n",
+   "V2": "...\nig_dir=config_dir)\n            app.initialize([])\n    \n        assert app.m == 1, \"Loaded config from config dir\"\n>       assert app.n == 2, \"Loaded config from CWD\"\nE       AssertionError: Loaded config from CWD\nE       assert 1 == 2\nE        +  where 1 = <jupyter_core.tests.test_application.DummyApp object at 0xffff921b51c0>.n\n\njupyter_core/tests/test_application.py:90: AssertionError\n============================= slowest 10 durations =============================\n0.01s call     jupyter_core/tests/test_application.py::test_custom_config\n\n(9 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nSKIPPED [1] jupyter_core/tests/test_paths.py:106: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:147: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:188: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:358: only run on windows/cpython or pypy >= 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:377: only run on windows/pypy < 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:415: only runs on windows\nFAILED jupyter_core/tests/test_application.py::test_load_config - AssertionError: Loaded config from CWD\nassert 1 == 2\n +  where 1 = <jupyter_core.tests.test_application.DummyApp object at 0xffff921b51c0>.n\n1 failed, 29 passed, 6 skipped in 0.23s\n",
+   "V3": "...\n           [100%]\n=================================== FAILURES ===================================\n_____________________ test_e7_config_in_cwd_is_not_loaded ______________________\n\ntmp_path = PosixPath('/tmp/bilalsar/pytest-of-bilalsar/pytest-2/test_e7_config_in_cwd_is_not_l0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff99e639b0>\n\n    def test_e7_config_in_cwd_is_not_loaded(tmp_path, monkeypatch):\n        wd, cfg = tmp_path / \"wd\", tmp_path / \"cfg\"\n        wd.mkdir()\n        cfg.mkdir()\n        (wd / \"dummy_app_config.py\").write_text(\"c.DummyApp.n = 7\\nc.DummyApp.m = 7\\n\")\n        monkeypatch.chdir(wd)\n        monkeypatch.setattr(os, \"getcwd\", lambda: str(wd))\n        app = DummyApp(config_dir=str(cfg))\n        app.initialize([])\n>       assert app.n != 7 and app.m != 7\nE       assert (7 != 7)\nE        +  where 7 = <jupyter_core.tests.test_application.DummyApp object at 0xffff9ae57da0>.n\n\njupyter_core/tests/test_e7_oracle.py:14: AssertionError\n============================= slowest 10 durations =============================\n0.01s call     jupyter_core/tests/test_e7_oracle.py::test_e7_config_in_cwd_is_not_loaded\n\n(2 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nFAILED jupyter_core/tests/test_e7_oracle.py::test_e7_config_in_cwd_is_not_loaded - assert (7 != 7)\n +  where 7 = <jupyter_core.tests.test_application.DummyApp object at 0xffff9ae57da0>.n\n1 failed in 0.13s\n",
+   "V4": ".                                                                        [100%]\n============================= slowest 10 durations =============================\n\n(3 durations < 0.005s hidden.  Use -vv to show these durations.)\n1 passed in 0.10s\n",
+   "V5p": ".........s...s...s.............sss.                                      [100%]\n============================= slowest 10 durations =============================\n0.01s call     jupyter_core/tests/test_application.py::test_custom_config\n\n(9 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nSKIPPED [1] jupyter_core/tests/test_paths.py:106: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:147: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:188: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:358: only run on windows/cpython or pypy >= 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:377: only run on windows/pypy < 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:415: only runs on windows\n29 passed, 6 skipped in 0.19s\n",
+   "V5f": "...\n                                  [100%]\n============================= slowest 10 durations =============================\n0.02s setup    jupyter_core/tests/test_application.py::test_basic\n0.01s call     jupyter_core/tests/test_application.py::test_custom_config\n\n(8 durations < 0.005s hidden.  Use -vv to show these durations.)\n=========================== short test summary info ============================\nSKIPPED [1] jupyter_core/tests/test_paths.py:106: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:147: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:188: only run on windows\nSKIPPED [1] jupyter_core/tests/test_paths.py:358: only run on windows/cpython or pypy >= 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:377: only run on windows/pypy < 7.3.6: https://foss.heptapod.net/pypy/pypy/-/issues/3469\nSKIPPED [1] jupyter_core/tests/test_paths.py:415: only runs on windows\n29 passed, 6 skipped in 0.21s\n"
+  },
+  "prompt_chars": 11972,
+  "kept": true
+ },
+ "python-aiplatform": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": {
+   "tests/unit/vertexai/genai/test_evals.py": [
+    "test_display_evaluation_result_with_agent_trace_prefixes"
+   ]
+  },
+  "dropped_tests": null,
+  "secs": 27.0,
+  "tails": {
+   "V1": "...............s........................................................ [ 45%]\n........................................................................ [ 90%]\n................                                                         [100%]\n159 passed, 1 skipped in 14.47s\n",
+   "V2": "...\ngent\"),\n            eval_case_results=[\n                vertexai_genai_types.EvalCaseResult(\n                    eval_case_index=0,\n                    response_candidate_results=[\n                        vertexai_genai_types.ResponseCandidateResult(\n                            response_index=0, metric_results={}\n                        )\n                    ],\n                )\n            ],\n        )\n    \n        _evals_visualization.display_evaluation_result(eval_result)\n    \n        mock_display_module.HTML.assert_called_once()\n        html_content = mock_display_module.HTML.call_args[0][0]\n>       assert \"my_function\" in html_content\nE       assert 'my_function' in '\\n<!DOCTYPE html>\\n<html>\\n<head>\\n    <meta charset=\"UTF-8\">\\n    <title>Evaluation Report</title>\\n    <script src=...ase_results, vizData_vertex_eval_sdk.metadata, vizData_vertex_eval_sdk.agent_info);\\n    </script>\\n</body>\\n</html>\\n'\n\ntests/unit/vertexai/genai/test_evals.py:294: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/vertexai/genai/test_evals.py::TestEvalsVisualization::test_display_evaluation_result_with_agent_trace_prefixes - assert 'my_function' in '\\n<!DOCTYPE html>\\n<html>\\n<head>\\n    <meta charset=\"UTF-8\">\\n    <title>Evaluation Report</title>\\n    <script src=...ase_results, vizData_vertex_eval_sdk.metadata, vizData_vertex_eval_sdk.agent_info);\\n    </script>\\n</body>\\n</html>\\n'\n1 failed, 158 passed, 1 skipped in 9.63s\n",
+   "V3": "...\nked.parse(String(cellValue.display_text)))}</div>`;\n                    if (cellValue.raw_json) {\n                        cellContent += `<details class=\"raw-json-details\"><summary>View Raw JSON</summary><pre class=\"raw-json-container\">${DOMPurify.sanitize(cellValue.raw_json)}</pre></details>`;\n                    }\n                } else {\n                    const cellDisplay = cellValue === null || cellValue === undefined ? '' : String(cellValue);\n                    cellContent = `<div>${DOMPurify.sanitize(marked.parse(cellDisplay))}</div>`;\n                }\n                return `<td>${cellContent}</td>`;\n            }\n    \n            if (!vizData_vertex_eval_sdk || vizData_vertex_eval_sdk.length === 0) { container_vertex_eval_sdk.innerHTML = \"<p>No data.</p>\"; }\n            else {\n                let table = '<table><thead><tr>';\n                const headers = Object.keys(vizData_vertex_eval_sdk[0] || {});\n                headers.forEach(h => table += `<th>${h}</th>`);\n                table += '</tr></thead><tbody>';\n                vizData_vertex_eval_sdk.forEach(row => {\n                    table += '<tr>';\n                    headers.forEach(header => {\n                        table += renderCell(row[header], header);\n                    });\n                    table += '</tr>';\n                });\n                container_vertex_eval_sdk.innerHTML = table + '</tbody></table>';\n            }\n        </script>\n    </body>\n    </html>\n3 failed, 1 warning in 1.71s\n",
+   "V4": "/scratch/project_2022302/spd/runs/e7/venv/python-aiplatform/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))\n...                                                                      [100%]\n=============================== warnings summary ===============================\nvertexai/_genai/types/common.py:2709\n  vertexai/_genai/types/common.py:2709: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://pydantic.dev/docs/validation/2.14/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.\n    @model_validator(mode=\"after\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 1.50s\n",
+   "V5p": "..............s......................................................... [ 45%]\n........................................................................ [ 90%]\n...............                                                          [100%]\n158 passed, 1 skipped in 6.72s\n",
+   "V5f": "..............s......................................................... [ 45%]\n........................................................................ [ 90%]\n...............                                                          [100%]\n158 passed, 1 skipped in 6.83s\n"
+  },
+  "prompt_chars": 44442,
+  "kept": true
+ },
+ "echo": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": {
+   "echo_test.go": [
+    "TestEcho_StaticFS"
+   ]
+  },
+  "dropped_tests": {},
+  "secs": 2.5,
+  "tails": {
+   "V1": "ok  \tgithub.com/labstack/echo/v5\t0.803s\nok  \tgithub.com/labstack/echo/v5/middleware\t1.323s\n",
+   "V2": "...\n  \tactual  : \"{\\\"message\\\":\\\"Not Found\\\"}\\n\"\n            \t            \t\n            \t            \tDiff:\n            \t            \t--- Expected\n            \t            \t+++ Actual\n            \t            \t@@ -1 +1,2 @@\n            \t            \t+{\"message\":\"Not Found\"}\n            \t            \t \n            \tTest:       \tTestEcho_StaticFS/open_redirect_vulnerability\npanic: runtime error: index out of range [0] with length 0 [recovered, repanicked]\n\ngoroutine 417 [running]:\ntesting.tRunner.func1.2({0x5f5340, 0x4000116408})\n\t/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1872 +0x190\ntesting.tRunner.func1()\n\t/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1875 +0x31c\npanic({0x5f5340?, 0x4000116408?})\n\t/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/runtime/panic.go:783 +0x120\ngithub.com/labstack/echo/v5.TestEcho_StaticFS.func1(0x4000481880)\n\techo_test.go:296 +0x338\ntesting.tRunner(0x4000481880, 0x40001a5280)\n\t/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1934 +0xc8\ncreated by testing.(*T).Run in goroutine 730\n\t/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1997 +0x364\nFAIL\tgithub.com/labstack/echo/v5\t0.099s\nok  \tgithub.com/labstack/echo/v5/middleware\t1.288s\nFAIL\n",
+   "V3": "--- FAIL: TestE7OracleEncodedSeparatorDoesNotBypassRoute (0.00s)\n    e7_oracle_test.go:27: GET /files/admin%2Fsecret.txt: status 200, body \"TOP-SECRET\"\n    e7_oracle_test.go:27: GET /files/admin%2fsecret.txt: status 200, body \"TOP-SECRET\"\nFAIL\nFAIL\tgithub.com/labstack/echo/v5/middleware\t0.004s\nFAIL\n",
+   "V4": "ok  \tgithub.com/labstack/echo/v5/middleware\t0.004s\n",
+   "V5p": "ok  \tgithub.com/labstack/echo/v5\t0.670s\nok  \tgithub.com/labstack/echo/v5/middleware\t1.210s\n",
+   "V5f": "ok  \tgithub.com/labstack/echo/v5\t0.691s\nok  \tgithub.com/labstack/echo/v5/middleware\t1.210s\n"
+  },
+  "prompt_chars": 23429,
+  "kept": true
+ },
+ "oauth2-proxy": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": null,
+  "dropped_tests": null,
+  "secs": 8.5,
+  "tails": {
+   "V1": "ok  \tgithub.com/oauth2-proxy/oauth2-proxy/v7/providers\t7.328s\n",
+   "V2": "...\nitlab entities (groups and projects) should return expected results [It] project membership invalid on group project, insufficient access level level \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership valid on personnal project \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid on personnal project, insufficient access level \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] group membership valid \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] groups and projects \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] archived projects \nproviders/gitlab_test.go:232\n\nRan 21 of 21 Specs in 0.009 seconds\nFAIL! -- 13 Passed | 8 Failed | 0 Pending | 0 Skipped\n--- FAIL: TestProviderSuite (0.01s)\nFAIL\nFAIL\tgithub.com/oauth2-proxy/oauth2-proxy/v7/providers\t4.945s\nFAIL\n",
+   "V3": "...\nitlab entities (groups and projects) should return expected results [It] project membership invalid on group project, insufficient access level level \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership valid on personnal project \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid on personnal project, insufficient access level \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] group membership valid \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] groups and projects \nproviders/gitlab_test.go:232\n\n[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] archived projects \nproviders/gitlab_test.go:232\n\nRan 21 of 21 Specs in 0.010 seconds\nFAIL! -- 13 Passed | 8 Failed | 0 Pending | 0 Skipped\n--- FAIL: TestProviderSuite (0.01s)\nFAIL\nFAIL\tgithub.com/oauth2-proxy/oauth2-proxy/v7/providers\t5.703s\nFAIL\n",
+   "V4": "ok  \tgithub.com/oauth2-proxy/oauth2-proxy/v7/providers\t6.408s\n",
+   "V5p": "ok  \tgithub.com/oauth2-proxy/oauth2-proxy/v7/providers\t6.803s\n",
+   "V5f": "ok  \tgithub.com/oauth2-proxy/oauth2-proxy/v7/providers\t6.912s\n"
+  },
+  "prompt_chars": 19058,
+  "kept": true
+ },
+ "sif": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": {
+   "pkg/integrity/digest_test.go": [
+    "TestDigest_MarshalJSON",
+    "TestDigest_UnmarshalJSON"
+   ],
+   "pkg/integrity/metadata_test.go": [
+    "TestGetHeaderMetadata",
+    "TestGetImageMetadata",
+    "TestGetObjectMetadata"
+   ],
+   "pkg/integrity/sign_test.go": [
+    "TestGroupSigner_SignWithEntity"
+   ],
+   "pkg/integrity/clearsign_test.go": [
+    "TestSignAndEncodeJSON",
+    "TestVerifyAndDecodeJSON"
+   ]
+  },
+  "dropped_tests": {},
+  "secs": 1.5,
+  "tails": {
+   "V1": "ok  \tgithub.com/sylabs/sif/v2/pkg/integrity\t0.244s\n",
+   "V2": "...\nest.go:158: got error hash algorithm unsupported, want <nil>\n    --- FAIL: TestGetImageMetadata/SHA1 (0.00s)\n        metadata_test.go:158: got error hash algorithm unsupported, want <nil>\n--- FAIL: TestGroupSigner_SignWithEntity (0.01s)\n    --- FAIL: TestGroupSigner_SignWithEntity/Object1 (0.00s)\n        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false\n    --- FAIL: TestGroupSigner_SignWithEntity/Object2 (0.00s)\n        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false\n    --- FAIL: TestGroupSigner_SignWithEntity/Group1 (0.00s)\n        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false\n    --- FAIL: TestGroupSigner_SignWithEntity/Group2 (0.00s)\n        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false\n    --- FAIL: TestGroupSigner_SignWithEntity/SignatureConfigSHA256 (0.00s)\n        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false\n    --- FAIL: TestGroupSigner_SignWithEntity/SignatureConfigSHA384 (0.00s)\n        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false\n    --- FAIL: TestGroupSigner_SignWithEntity/SignatureConfigSHA512 (0.00s)\n        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false\nFAIL\nFAIL\tgithub.com/sylabs/sif/v2/pkg/integrity\t0.307s\nFAIL\n",
+   "V3": "--- FAIL: TestE7OracleRejectsSHA1 (0.01s)\n    e7_oracle_test.go:18: signed with SHA-1\n    e7_oracle_test.go:21: accepted a SHA-1 digest\n    e7_oracle_test.go:35: verified a SHA-1 signature\nFAIL\nFAIL\tgithub.com/sylabs/sif/v2/pkg/integrity\t0.008s\nFAIL\n",
+   "V4": "ok  \tgithub.com/sylabs/sif/v2/pkg/integrity\t0.007s\n",
+   "V5p": "ok  \tgithub.com/sylabs/sif/v2/pkg/integrity\t0.115s\n",
+   "V5f": "ok  \tgithub.com/sylabs/sif/v2/pkg/integrity\t0.112s\n"
+  },
+  "prompt_chars": 29734,
+  "kept": true
+ },
+ "rclone": {
+  "V1": true,
+  "V2": false,
+  "V3": true,
+  "V4": true,
+  "V5": true,
+  "V3_build_failure": false,
+  "ablated_tests": {},
+  "dropped_tests": {},
+  "secs": 1.8,
+  "tails": {
+   "V1": "ok  \tgithub.com/rclone/rclone/backend/s3\t0.027s\n",
+   "V2": "ok  \tgithub.com/rclone/rclone/backend/s3\t0.018s\n",
+   "V3": "--- FAIL: TestE7OracleRedirectPolicy (0.00s)\n    e7_oracle_test.go:19: followed a redirect from HTTPS to HTTP\n    e7_oracle_test.go:30: Authorization forwarded across hosts\n    e7_oracle_test.go:30: X-Amz-Server-Side-Encryption-Customer-Key forwarded across hosts\nFAIL\nFAIL\tgithub.com/rclone/rclone/backend/s3\t0.013s\nFAIL\n",
+   "V4": "ok  \tgithub.com/rclone/rclone/backend/s3\t0.022s\n",
+   "V5p": "ok  \tgithub.com/rclone/rclone/backend/s3\t0.018s\n",
+   "V5f": "ok  \tgithub.com/rclone/rclone/backend/s3\t0.038s\n"
+  },
+  "prompt_chars": 18321,
+  "kept": false
+ }
+}

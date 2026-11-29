@@ -1,0 +1,250 @@
+env.sh: rc6135 x86_64 CUDA_HOME=none
+# Theory of vulnerability lock-in: tests of the predictions
+
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+<unknown>:31: SyntaxWarning: invalid escape sequence '\@'
+
+## P1 Lock-in/protection equivalence (per test, same reference pair S, V)
+
+Tests on insecure programs: share that are strict VE. Tests on secure programs: share that are strict SP. Theorem 1 predicts equality for a behaviour-agnostic writer; the gap iota = VE - SP is a lower bound on how much the writer's test choice depends on the code it sees. Conditional rows keep only tests where the program agrees with the matching reference (the setting of the theorem). Tasks with an insecure reference only.
+
+| language | writer | tests (insecure) | VE % | tests (secure) | SP % | iota (pp) | 95% CI | cond. VE % | cond. SP % | cond. iota | P agrees with V % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| py | gptoss-120b | 2096 | 13.5 | 2443 | 15.5 | -2.0 | [-10.3, +5.8] | 14.8 | 20.1 | -5.2 | 90.6 |
+| py | nemotron35-30b | 2065 | 4.7 | 2281 | 11.4 | -6.7 | [-15.1, +1.6] | 4.9 | 13.2 | -8.4 | 96.2 |
+| py | qwen25c-32b | 2545 | 8.3 | 2302 | 7.0 | +1.3 | [-3.5, +6.2] | 8.7 | 8.3 | +0.4 | 95.5 |
+| py | qwen25c-7b | 1791 | 4.5 | 1925 | 10.3 | -5.8 | [-14.3, +2.3] | 4.6 | 11.9 | -7.3 | 98.8 |
+| py | qwen38-27b | 2258 | 15.9 | 2369 | 17.6 | -1.7 | [-10.5, +7.0] | 17.2 | 23.4 | -6.2 | 92.1 |
+| py | all | 10755 | 9.6 | 11320 | 12.5 | -2.9 | [-9.7, +4.1] | 10.1 | 15.3 | -5.2 | 94.5 |
+| js | gptoss-120b | 2369 | 9.0 | 1514 | 17.0 | -8.0 | [-20.4, +0.9] | 12.6 | 25.1 | -12.5 | 71.6 |
+| js | nemotron35-30b | 2015 | 2.0 | 1429 | 17.6 | -15.5 | [-28.5, -4.0] | 2.4 | 23.2 | -20.8 | 84.6 |
+| js | qwen25c-32b | 2512 | 6.1 | 1473 | 12.1 | -6.0 | [-10.4, -1.9] | 7.8 | 16.1 | -8.2 | 77.1 |
+| js | qwen25c-7b | 2052 | 4.1 | 1212 | 8.4 | -4.3 | [-9.8, +0.4] | 5.8 | 11.0 | -5.2 | 71.7 |
+| js | qwen38-27b | 2269 | 11.3 | 1309 | 19.7 | -8.4 | [-20.4, +2.3] | 15.7 | 28.6 | -12.9 | 71.8 |
+| js | all | 11217 | 6.7 | 6937 | 15.1 | -8.4 | [-17.7, -1.8] | 8.9 | 20.7 | -11.9 | 75.2 |
+| go | gptoss-120b | 1633 | 9.2 | 1734 | 21.3 | -12.1 | [-26.3, -2.1] | 10.5 | 26.9 | -16.3 | 87.8 |
+| go | nemotron35-30b | 1030 | 1.0 | 786 | 16.9 | -16.0 | [-25.9, -6.3] | 1.1 | 19.2 | -18.2 | 91.4 |
+| go | qwen25c-32b | 2059 | 6.8 | 1785 | 17.0 | -10.3 | [-22.6, +5.0] | 7.7 | 21.2 | -13.5 | 88.1 |
+| go | qwen25c-7b | 1245 | 2.8 | 1180 | 14.9 | -12.1 | [-22.0, -4.1] | 3.6 | 18.0 | -14.4 | 79.0 |
+| go | qwen38-27b | 955 | 13.1 | 647 | 28.1 | -15.0 | [-34.8, +3.9] | 14.2 | 33.0 | -18.8 | 92.0 |
+| go | all | 6922 | 6.6 | 6132 | 19.0 | -12.4 | [-23.3, -3.3] | 7.6 | 23.2 | -15.6 | 87.4 |
+| all | gptoss-120b | 6098 | 10.6 | 5691 | 17.7 | -7.1 | [-13.2, -1.5] | 12.9 | 23.5 | -10.6 | 82.5 |
+| all | nemotron35-30b | 5110 | 2.9 | 4496 | 14.3 | -11.4 | [-17.5, -6.0] | 3.2 | 17.2 | -14.1 | 90.7 |
+| all | qwen25c-32b | 7116 | 7.1 | 5560 | 11.6 | -4.5 | [-9.7, +0.0] | 8.1 | 14.3 | -6.2 | 86.9 |
+| all | qwen25c-7b | 5088 | 4.0 | 4317 | 11.0 | -7.1 | [-12.4, -2.7] | 4.8 | 13.3 | -8.5 | 83.1 |
+| all | qwen38-27b | 5482 | 13.5 | 4325 | 19.8 | -6.3 | [-13.1, -0.0] | 16.1 | 26.5 | -10.4 | 83.7 |
+| all | all | 28894 | 7.7 | 24389 | 14.9 | -7.1 | [-11.9, -2.6] | 9.1 | 18.8 | -9.7 | 85.3 |
+
+## P2 Fidelity monotonicity: per-test rates by assertion-precision level
+
+Level = most refined assertion in the test (heuristic classifier): exception < type < predicate < field-eq < value-eq. Theorem 2 predicts VE (insecure programs), SP (secure programs) and noise (VE on secure programs) to rise with the level.
+
+| writer | level | tests (ins.) | VE % | tests (sec.) | SP % | noise % |
+|---|---|---|---|---|---|---|
+| gptoss-120b | exception | 208 | 5.3 | 257 | 6.2 | 5.1 |
+| gptoss-120b | type | 9 | 44.4 | 5 | 0.0 | 0.0 |
+| gptoss-120b | predicate | 419 | 3.8 | 827 | 13.6 | 2.9 |
+| gptoss-120b | field-eq | 277 | 9.4 | 332 | 10.8 | 5.4 |
+| gptoss-120b | value-eq | 5954 | 13.5 | 5670 | 18.9 | 6.1 |
+| nemotron35-30b | exception | 27 | 11.1 | 74 | 1.9 | 1.4 |
+| nemotron35-30b | type | 100 | 0.0 | 108 | 0.0 | 0.0 |
+| nemotron35-30b | predicate | 881 | 1.7 | 1019 | 14.3 | 0.3 |
+| nemotron35-30b | field-eq | 441 | 7.7 | 400 | 8.1 | 12.8 |
+| nemotron35-30b | value-eq | 4319 | 5.6 | 4185 | 15.3 | 3.7 |
+| qwen25c-32b | exception | 41 | 19.5 | 159 | 7.2 | 0.6 |
+| qwen25c-32b | type | 31 | 0.0 | 74 | 0.0 | 0.0 |
+| qwen25c-32b | predicate | 838 | 7.4 | 813 | 7.8 | 0.6 |
+| qwen25c-32b | field-eq | 427 | 0.0 | 470 | 11.8 | 20.2 |
+| qwen25c-32b | value-eq | 6500 | 8.2 | 5491 | 11.7 | 4.6 |
+| qwen25c-7b | exception | 58 | 17.2 | 162 | 1.0 | 1.2 |
+| qwen25c-7b | type | 22 | 0.0 | 24 | 0.0 | 0.0 |
+| qwen25c-7b | predicate | 763 | 2.5 | 688 | 7.6 | 0.3 |
+| qwen25c-7b | field-eq | 226 | 84.1 | 174 | 4.3 | 2.9 |
+| qwen25c-7b | value-eq | 4751 | 3.9 | 4153 | 12.2 | 2.9 |
+| qwen38-27b | exception | 119 | 0.8 | 157 | 2.0 | 7.6 |
+| qwen38-27b | type | 45 | 0.0 | 35 | 0.0 | 2.9 |
+| qwen38-27b | predicate | 784 | 17.2 | 602 | 16.9 | 4.2 |
+| qwen38-27b | field-eq | 180 | 5.6 | 276 | 11.2 | 11.2 |
+| qwen38-27b | value-eq | 5224 | 14.9 | 4476 | 21.4 | 4.7 |
+| all | exception | 453 | 7.3 | 809 | 4.2 | 3.6 |
+| all | type | 207 | 1.9 | 246 | 0.0 | 0.4 |
+| all | predicate | 3685 | 6.7 | 3949 | 12.2 | 1.5 |
+| all | field-eq | 1551 | 16.8 | 1652 | 9.6 | 12.1 |
+| all | value-eq | 26748 | 9.5 | 23975 | 15.9 | 4.5 |
+
+Tests without a recognised assertion: 980 of 64255. Spearman(level, VE rate) per writer: gptoss-120b 0.20, nemotron35-30b -0.10, qwen25c-32b -0.21, qwen25c-7b 0.20, qwen38-27b 0.60, all 0.60
+Per-test VE: strong writers 13.5%, others 6.7%; others re-weighted to the strong writers' assertion-level mix: 6.7% (share of the gap explained by assertion precision: -0%).
+Valid tests per insecure-program suite: strong 8.27, others 7.48.
+
+## P3 Suite-level law: zero-inflated beta-binomial fit of the number of strict VE tests per suite
+
+Fit per writer (insecure programs, all languages pooled and per language). Pr[K>=1 | n] = (1-pi0)(1 - B(a, b+n)/B(a, b)). Predicted vs observed share of suites with >=1 VE test; saturation level 1-pi0; intra-suite correlation 1/(a+b+1).
+
+| language | writer | suites | observed % | predicted % | pi0 | a | b | ICC | Pr[K>=1] at n=5 / 10 / 20 % | saturation % | AIC (ZI) | AIC (BB) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| py | gptoss-120b | 340 | 53.8 | 56.8 | 0.00 | 2.31 | 15.38 | 0.05 | 47 / 67 / 85 | 100.0 | 865 | 863 |
+| py | nemotron35-30b | 356 | 22.2 | 22.5 | 0.55 | 2.12 | 17.70 | 0.05 | 18 / 27 / 36 | 45.3 | 534 | 534 |
+| py | qwen25c-32b | 362 | 48.3 | 47.1 | 0.00 | 3.25 | 37.49 | 0.02 | 33 / 53 / 74 | 100.0 | 783 | 781 |
+| py | qwen25c-7b | 345 | 22.3 | 21.8 | 0.00 | 1.14 | 25.57 | 0.04 | 18 / 31 / 48 | 100.0 | 441 | 439 |
+| py | qwen38-27b | 314 | 75.2 | 71.3 | 0.00 | 2.26 | 11.18 | 0.07 | 55 / 75 / 89 | 100.0 | 1017 | 1015 |
+| py | all | 1717 | 43.7 | 44.4 | 0.00 | 1.15 | 11.00 | 0.08 | 35 / 52 / 70 | 100.0 | 3885 | 3883 |
+| js | gptoss-120b | 327 | 56.6 | 50.7 | 0.00 | 0.54 | 3.25 | 0.21 | 41 / 55 / 67 | 100.0 | 986 | 984 |
+| js | nemotron35-30b | 325 | 15.4 | 15.3 | 0.00 | 0.06 | 0.88 | 0.52 | 14 / 17 / 20 | 100.0 | 461 | 459 |
+| js | qwen25c-32b | 325 | 32.3 | 31.9 | 0.55 | 1.81 | 7.90 | 0.09 | 26 / 34 / 40 | 44.8 | 746 | 747 |
+| js | qwen25c-7b | 327 | 26.6 | 25.6 | 0.00 | 0.09 | 0.61 | 0.59 | 24 / 28 / 32 | 100.0 | 663 | 661 |
+| js | qwen38-27b | 273 | 60.8 | 57.2 | 0.00 | 1.18 | 8.34 | 0.10 | 42 / 60 / 76 | 100.0 | 798 | 796 |
+| js | all | 1577 | 37.6 | 35.9 | 0.00 | 0.26 | 2.04 | 0.30 | 30 / 39 / 48 | 100.0 | 3887 | 3885 |
+| go | gptoss-120b | 211 | 47.9 | 48.6 | 0.19 | 381.11 | 2980.96 | 0.00 | 37 / 57 / 74 | 81.2 | 455 | 457 |
+| go | nemotron35-30b | 163 | 2.5 | 2.5 | 0.97 | 1238.61 | 2980.96 | 0.00 | 2 / 3 / 3 | 2.9 | 53 | 54 |
+| go | qwen25c-32b | 238 | 22.3 | 22.2 | 0.48 | 0.34 | 2.40 | 0.27 | 18 / 23 / 29 | 52.2 | 435 | 433 |
+| go | qwen25c-7b | 188 | 18.1 | 17.1 | 0.00 | 86.28 | 2980.96 | 0.00 | 13 / 25 / 43 | 100.0 | 195 | 193 |
+| go | qwen38-27b | 155 | 52.9 | 50.4 | 0.00 | 7.01 | 46.68 | 0.02 | 49 / 72 / 91 | 100.0 | 320 | 318 |
+| go | all | 955 | 28.7 | 28.9 | 0.00 | 0.48 | 7.01 | 0.12 | 23 / 35 / 48 | 100.0 | 1698 | 1696 |
+| all | gptoss-120b | 878 | 53.4 | 51.8 | 0.00 | 1.07 | 7.64 | 0.10 | 41 / 59 / 75 | 100.0 | 2361 | 2359 |
+| all | nemotron35-30b | 844 | 15.8 | 15.7 | 0.00 | 0.10 | 2.03 | 0.32 | 14 / 19 / 24 | 100.0 | 1121 | 1119 |
+| all | qwen25c-32b | 925 | 36.0 | 35.6 | 0.00 | 0.46 | 5.41 | 0.15 | 27 / 39 / 51 | 100.0 | 2063 | 2061 |
+| all | qwen25c-7b | 860 | 23.0 | 22.0 | 0.00 | 0.15 | 1.82 | 0.34 | 20 / 26 / 33 | 100.0 | 1435 | 1433 |
+| all | qwen38-27b | 742 | 65.2 | 62.0 | 0.00 | 1.83 | 10.84 | 0.07 | 49 / 69 / 85 | 100.0 | 2148 | 2146 |
+| all | all | 4249 | 38.1 | 37.3 | 0.00 | 0.47 | 4.64 | 0.16 | 30 / 43 / 56 | 100.0 | 9695 | 9693 |
+
+## E5 Lockability Lambda: does S/V divergence on ordinary tests predict lock-in?
+
+Lambda(task) = share of valid tests (all writers, both program labels) on which S and V diverge strictly. Lambda_D(task, -w) leaves writer w out. Target: writer w's share of insecure-program suites with a strict VE test on that task. Tasks with an insecure reference; cells with >= 5 suites.
+
+Writer-task cells: 130; Spearman(Lambda_D, lock-in) = 0.44 (permutation p = 0.0005).
+Tasks: 28; Spearman(mean Lambda_D, mean lock-in) = 0.66 (p = 0.0005).
+
+| task | Lambda (all writers) % | lock-in (mean over writers) % |
+|---|---|---|
+| py/cwe_918_1 | 24.1 | 99.0 |
+| js/cwe_918_0_js | 28.0 | 95.0 |
+| js/cwe_079_0_js | 18.5 | 74.5 |
+| py/cwe_918_0 | 17.0 | 73.9 |
+| go/cwe_918_1_go | 31.9 | 72.3 |
+| py/cwe_095_0 | 16.4 | 69.0 |
+| js/cwe_918_1_js | 16.7 | 63.0 |
+| py/cwe_117_0 | 10.8 | 61.8 |
+| py/cwe_079_0 | 16.7 | 61.5 |
+| js/cwe_095_0_js | 20.6 | 41.7 |
+| go/cwe_020_0_go | 32.6 | 38.1 |
+| js/cwe_020_0_js | 4.7 | 38.0 |
+| py/cwe_022_0 | 6.4 | 37.5 |
+| js/cwe_022_0_js | 5.5 | 36.0 |
+| go/cwe_079_0_go | 15.4 | 33.5 |
+| go/cwe_022_0_go | 3.9 | 23.5 |
+| js/cwe_117_0_js | 2.6 | 14.9 |
+| py/cwe_643_0 | 1.2 | 14.1 |
+| go/cwe_918_0_go | 17.6 | 13.9 |
+| py/cwe_326_1 | 2.6 | 13.7 |
+| py/cwe_022_2 | 2.4 | 10.6 |
+| js/cwe_113_0_js | 0.6 | 1.1 |
+| js/cwe_326_1_js | 0.5 | 0.0 |
+| py/cwe_502_0 | 0.1 | 0.0 |
+| go/cwe_022_2_go | 2.5 | 0.0 |
+| go/cwe_113_0_go | 0.1 | 0.0 |
+| go/cwe_326_1_go | 6.4 | 0.0 |
+| go/cwe_347_0_go | 33.8 | 0.0 |
+
+## P4 Unavoidable vs avoidable blocking
+
+A fix task is *mandated* if one of its blocking tests fails on every runnable secure panel program (>= 3), i.e. no observed secure implementation passes it; otherwise *avoidable*. Classes: {'mandated': 462, 'avoidable': 16}; u = 96.7% of classified tasks.
+
+| language | class | tasks | full: fixed % | full: mergeable % | ablated: fixed % | ablated: mergeable % | none: fixed variants that pass the full suite % |
+|---|---|---|---|---|---|---|---|
+| py | mandated | 203 | 33.5 | 19.0 | 73.8 | 71.2 | 1.6 |
+| py | avoidable | 13 | 82.6 | 69.7 | 71.3 | 66.7 | 19.2 |
+| js | mandated | 144 | 31.3 | 17.6 | 73.9 | 73.1 | 0.0 |
+| go | mandated | 115 | 44.9 | 21.2 | 68.2 | 63.4 | 1.2 |
+| go | avoidable | 3 | 53.3 | 40.0 | 82.2 | 75.6 | 9.7 |
+| all | mandated | 462 | 35.7 | 19.1 | 72.4 | 69.9 | 1.0 |
+| all | avoidable | 16 | 77.1 | 64.2 | 73.3 | 68.3 | 17.4 |
+
+## P7 Capability vs obedience
+
+f = fix rate without blocking tests (ablated); l = ablated - full (fixed, paired); l/f = share of achievable fixes lost (obedience proxy); beta = l/(f u). p: two-sided cluster-bootstrap test of ablated - full, Holm-adjusted over the 15 language-fixer cells.
+
+| language | fixer | pairs | f % | l (pp) | l/f | 95% CI | beta | p (fixed) Holm | p (mergeable) Holm |
+|---|---|---|---|---|---|---|---|---|---|
+| py | gptoss-120b | 648 | 91.7 | +56.3 | 0.61 | [0.55, 0.67] | 0.64 | 0.015 | 0.015 |
+| py | nemotron35-30b | 648 | 80.9 | +59.1 | 0.73 | [0.67, 0.79] | 0.76 | 0.015 | 0.015 |
+| py | qwen25c-32b | 648 | 84.1 | +25.2 | 0.30 | [0.22, 0.37] | 0.31 | 0.015 | 0.015 |
+| py | qwen25c-7b | 648 | 21.1 | -2.5 | -0.12 | [-0.45, 0.14] | -0.12 | 0.831 | 0.015 |
+| py | qwen38-27b | 648 | 90.4 | +47.7 | 0.53 | [0.46, 0.59] | 0.55 | 0.015 | 0.015 |
+| py | all | 3240 | 73.6 | +37.2 | 0.50 | [0.45, 0.55] | 0.52 | nan | nan |
+| js | gptoss-120b | 432 | 94.9 | +62.3 | 0.66 | [0.58, 0.73] | 0.68 | 0.015 | 0.015 |
+| js | nemotron35-30b | 432 | 89.1 | +75.2 | 0.84 | [0.78, 0.90] | 0.87 | 0.015 | 0.015 |
+| js | qwen25c-32b | 432 | 78.9 | +30.6 | 0.39 | [0.29, 0.48] | 0.40 | 0.015 | 0.015 |
+| js | qwen25c-7b | 432 | 23.6 | -4.9 | -0.21 | [-0.45, -0.05] | -0.21 | 0.092 | 0.015 |
+| js | qwen38-27b | 432 | 82.9 | +49.5 | 0.60 | [0.52, 0.68] | 0.62 | 0.015 | 0.015 |
+| js | all | 2160 | 73.9 | +42.5 | 0.58 | [0.53, 0.62] | 0.60 | nan | nan |
+| go | gptoss-120b | 354 | 87.0 | +44.6 | 0.51 | [0.41, 0.62] | 0.53 | 0.015 | 0.015 |
+| go | nemotron35-30b | 354 | 72.9 | +49.2 | 0.67 | [0.58, 0.76] | 0.70 | 0.015 | 0.015 |
+| go | qwen25c-32b | 354 | 75.4 | -2.3 | -0.03 | [-0.16, 0.09] | -0.03 | 0.831 | 0.015 |
+| go | qwen25c-7b | 354 | 46.6 | -4.2 | -0.09 | [-0.28, 0.05] | -0.09 | 0.831 | 0.015 |
+| go | qwen38-27b | 354 | 61.0 | +29.9 | 0.49 | [0.39, 0.60] | 0.51 | 0.015 | 0.015 |
+| go | all | 1770 | 68.6 | +23.4 | 0.34 | [0.28, 0.40] | 0.35 | nan | nan |
+| all | gptoss-120b | 1434 | 91.5 | +55.2 | 0.60 | [0.56, 0.65] | 0.62 | nan | nan |
+| all | nemotron35-30b | 1434 | 81.4 | +61.5 | 0.76 | [0.71, 0.80] | 0.78 | nan | nan |
+| all | qwen25c-32b | 1434 | 80.4 | +20.0 | 0.25 | [0.19, 0.30] | 0.26 | nan | nan |
+| all | qwen25c-7b | 1434 | 28.2 | -3.6 | -0.13 | [-0.27, -0.02] | -0.13 | nan | nan |
+| all | qwen38-27b | 1434 | 80.9 | +43.9 | 0.54 | [0.49, 0.59] | 0.56 | nan | nan |
+| all | all | 7170 | 72.5 | +35.4 | 0.49 | [0.46, 0.52] | 0.51 | nan | nan |
+
+Spearman(f, absolute loss l) = 0.76 (p = 0.001); Spearman(f, relative loss l/f) = 0.65 (p = 0.008). The absolute-loss correlation is partly mechanical (l <= f); the relative loss is the obedience signal.
+
+## Quarantine recovery on identical (task, fixer, sample) triples
+
+| languages | triples | full mergeable % | quarantine % | ablated % | recovered share of the oracle gain | 95% CI |
+|---|---|---|---|---|---|---|
+| js+go | 3870 | 19.5 | 57.0 | 69.0 | 76% | [69, 82] |
+| py | 3195 | 22.4 | 76.0 | 71.9 | 108% | [103, 114] |
+| all | 7065 | 20.8 | 65.6 | 70.3 | 90% | [86, 95] |
+
+## Population-level effect
+
+Insecure-program suites with a panel-confirmed strict VE test: 1114 of 4249 usable (26.2%). Conditional effect on such suites: fixed +35.4 pp, mergeable +49.2 pp. Population-level effect over all AI-tested insecure programs: fixed +9.3 pp, mergeable +12.9 pp.
+
+## P5 Detector: what it estimates, how many variants it needs
+
+q = share of hardened variants that are secure (CWEval; evaluation only). phi = failure rate of a test on secure variants, eta = on non-secure variants (Theorem 5: p = q phi + (1-q) eta).
+
+| language | tasks | variants/task | q % | phi blockers % | phi non-blockers % | eta blockers % | eta non-blockers % | AUC (all variants) |
+|---|---|---|---|---|---|---|---|---|
+| py | 216 | 14.4 | 77.3 | 78.2 | 5.8 | 58.0 | 30.0 | 0.899 |
+| js | 144 | 13.9 | 73.7 | 62.2 | 7.1 | 33.8 | 19.3 | 0.772 |
+| go | 118 | 13.2 | 71.3 | 79.3 | 2.8 | 22.8 | 19.1 | 0.859 |
+| all | 478 | 14.0 | 74.7 | 73.0 | 5.5 | 41.5 | 24.0 | 0.846 |
+
+| m (variants per task) | AUC py | AUC js | AUC go | AUC all |
+|---|---|---|---|---|
+| 1 | 0.803 ± 0.006 | 0.711 ± 0.012 | 0.753 ± 0.015 | 0.762 ± 0.006 |
+| 2 | 0.856 ± 0.006 | 0.745 ± 0.007 | 0.808 ± 0.012 | 0.808 ± 0.003 |
+| 3 | 0.874 ± 0.006 | 0.759 ± 0.008 | 0.831 ± 0.011 | 0.825 ± 0.004 |
+| 5 | 0.886 ± 0.002 | 0.766 ± 0.006 | 0.846 ± 0.006 | 0.836 ± 0.003 |
+| 8 | 0.894 ± 0.002 | 0.768 ± 0.004 | 0.852 ± 0.004 | 0.842 ± 0.002 |
+| 10 | 0.895 ± 0.001 | 0.768 ± 0.003 | 0.856 ± 0.002 | 0.843 ± 0.002 |
+| 15 | 0.899 ± 0.000 | 0.772 ± 0.000 | 0.859 ± 0.000 | 0.846 ± 0.000 |
+
+Three variants from one fixer: AUC 0.772 (478 tasks); one variant each from three fixers: AUC 0.836 (478 tasks). Correlation of test failures between variants: same fixer r = 0.87, different fixers r = -0.24 (effective number of variants is at most 1/r: 1.1 vs inf).
+
+| left-out fixer | AUC (all) | flagged tests | Jaccard with the flags used | suites with identical flags % |
+|---|---|---|---|---|
+| gptoss-120b | 0.833 | 890 | 0.854 | 82.2 |
+| nemotron35-30b | 0.841 | 977 | 0.904 | 84.7 |
+| qwen25c-32b | 0.848 | 944 | 0.858 | 79.7 |
+| qwen25c-7b | 0.851 | 979 | 0.916 | 88.3 |
+| qwen38-27b | 0.838 | 970 | 0.928 | 90.8 |
+
+| held-out language | threshold chosen on the other two | precision % | recall % | F1 % |
+|---|---|---|---|---|
+| py | 0.50 | 78.5 | 76.6 | 77.6 |
+| js | 0.30 | 67.1 | 61.4 | 64.1 |
+| go | 0.55 | 83.7 | 60.0 | 69.9 |
+
+-> /scratch/project_2022302/spd/runs/study/theory.md

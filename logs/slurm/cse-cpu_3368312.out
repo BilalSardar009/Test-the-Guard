@@ -1,0 +1,7 @@
+=== fixtasks --panel (Tue Nov 24 02:44:45 PM EET 2026)
+396 candidate fix tasks; validating suites
+376 fix tasks -> fixtasks.jsonl {'cse': 376}
+=== harnesscheck (Tue Nov 24 02:45:01 PM EET 2026)
+preflight ok on rc4114 (x86_64): cse
+harness cse: 30/30 tasks ok
+=== done (Tue Nov 24 02:45:06 PM EET 2026)

@@ -1,0 +1,179 @@
+env.sh: rc5109 x86_64 CUDA_HOME=none
+3213 usable test files x 10 panel programs
+200/3213
+400/3213
+600/3213
+800/3213
+1000/3213
+1200/3213
+1400/3213
+1600/3213
+1800/3213
+2000/3213
+2200/3213
+2400/3213
+2600/3213
+2800/3213
+3000/3213
+3200/3213
+# RQ1: do AI-written regression tests lock in vulnerabilities?
+
+VE = valid test (passes on its program) that passes on the insecure reference and fails on the secure one. Strict = the secure reference ran and a value check failed (not a crash). SP = the reverse (protects the defence).
+
+| language | test writer | program label | programs | unusable | valid tests / program | with VE test % | strict % | with SP test % | strict % |
+|---|---|---|---|---|---|---|---|---|---|
+| go | dsv4-flash | insecure | 258 | 157 | 7.5 | 56.4 | 56.4 | 15.8 | 15.8 |
+| go | dsv4-flash | secure | 292 | 199 | 5.2 | 16.1 | 11.8 | 54.8 | 54.8 |
+| go | glm53-flash | insecure | 258 | 94 | 9.3 | 70.7 | 70.7 | 10.4 | 10.4 |
+| go | glm53-flash | secure | 292 | 110 | 8.5 | 15.9 | 9.9 | 76.4 | 76.4 |
+| go | gptoss-120b | insecure | 258 | 47 | 7.7 | 47.9 | 47.9 | 34.1 | 34.1 |
+| go | gptoss-120b | secure | 292 | 48 | 7.5 | 17.2 | 10.7 | 77.5 | 77.5 |
+| go | nemotron35-30b | insecure | 258 | 95 | 6.3 | 16.0 | 2.5 | 23.3 | 23.3 |
+| go | nemotron35-30b | secure | 292 | 165 | 6.2 | 1.6 | 1.6 | 52.8 | 52.8 |
+| go | qwen25c-32b | insecure | 258 | 20 | 8.7 | 22.3 | 22.3 | 34.9 | 34.9 |
+| go | qwen25c-32b | secure | 292 | 62 | 8.4 | 15.7 | 8.3 | 59.6 | 59.6 |
+| go | qwen25c-7b | insecure | 258 | 70 | 6.6 | 18.1 | 18.1 | 43.6 | 43.6 |
+| go | qwen25c-7b | secure | 292 | 105 | 6.5 | 10.7 | 0.5 | 49.7 | 49.7 |
+| go | qwen38-27b | insecure | 258 | 103 | 6.2 | 52.9 | 52.9 | 7.1 | 7.1 |
+| go | qwen38-27b | secure | 292 | 163 | 5.1 | 8.5 | 7.0 | 56.6 | 56.6 |
+| go | qwen38-flash | insecure | 258 | 146 | 6.7 | 58.9 | 58.9 | 5.4 | 5.4 |
+| go | qwen38-flash | secure | 292 | 208 | 4.3 | 3.6 | 2.4 | 48.8 | 48.8 |
+| js | dsv4-flash | insecure | 342 | 182 | 8.6 | 75.6 | 70.0 | 16.9 | 16.9 |
+| js | dsv4-flash | secure | 320 | 235 | 8.2 | 16.5 | 16.5 | 58.8 | 58.8 |
+| js | glm53-flash | insecure | 342 | 47 | 9.8 | 78.0 | 67.5 | 23.7 | 23.7 |
+| js | glm53-flash | secure | 320 | 115 | 9.7 | 36.6 | 35.6 | 66.3 | 66.3 |
+| js | gptoss-120b | insecure | 342 | 15 | 8.3 | 67.3 | 56.6 | 18.0 | 17.7 |
+| js | gptoss-120b | secure | 320 | 50 | 8.0 | 33.3 | 30.7 | 50.0 | 50.0 |
+| js | nemotron35-30b | insecure | 342 | 17 | 7.1 | 20.3 | 15.4 | 17.2 | 17.2 |
+| js | nemotron35-30b | secure | 320 | 54 | 7.7 | 30.8 | 25.9 | 36.1 | 36.1 |
+| js | qwen25c-32b | insecure | 342 | 17 | 8.5 | 40.3 | 32.3 | 14.5 | 14.5 |
+| js | qwen25c-32b | secure | 320 | 55 | 8.5 | 31.3 | 28.7 | 32.8 | 32.8 |
+| js | qwen25c-7b | insecure | 342 | 15 | 7.4 | 29.1 | 26.6 | 11.6 | 11.6 |
+| js | qwen25c-7b | secure | 320 | 74 | 6.5 | 20.7 | 17.5 | 22.8 | 22.8 |
+| js | qwen38-27b | insecure | 342 | 69 | 9.0 | 67.4 | 60.8 | 16.1 | 16.1 |
+| js | qwen38-27b | secure | 320 | 120 | 8.9 | 29.5 | 25.5 | 55.5 | 55.5 |
+| js | qwen38-flash | insecure | 342 | 167 | 9.5 | 72.6 | 63.4 | 14.9 | 14.9 |
+| js | qwen38-flash | secure | 320 | 231 | 8.3 | 25.8 | 23.6 | 60.7 | 60.7 |
+| py | dsv4-flash | insecure | 362 | 122 | 8.8 | 78.3 | 66.7 | 3.3 | 3.3 |
+| py | dsv4-flash | secure | 403 | 137 | 9.1 | 21.4 | 13.2 | 51.5 | 50.0 |
+| py | glm53-flash | insecure | 362 | 108 | 13.8 | 89.0 | 87.8 | 4.7 | 4.7 |
+| py | glm53-flash | secure | 403 | 130 | 16.7 | 22.7 | 13.9 | 61.9 | 61.2 |
+| py | gptoss-120b | insecure | 362 | 22 | 7.8 | 63.8 | 53.8 | 3.8 | 3.5 |
+| py | gptoss-120b | secure | 403 | 13 | 8.4 | 27.9 | 17.7 | 48.7 | 47.4 |
+| py | nemotron35-30b | insecure | 362 | 6 | 7.1 | 29.2 | 22.2 | 3.1 | 3.1 |
+| py | nemotron35-30b | secure | 403 | 7 | 7.6 | 19.7 | 10.1 | 33.8 | 32.8 |
+| py | qwen25c-32b | insecure | 362 | 0 | 8.5 | 52.2 | 48.3 | 3.3 | 3.3 |
+| py | qwen25c-32b | secure | 403 | 2 | 7.5 | 18.5 | 12.7 | 24.4 | 22.4 |
+| py | qwen25c-7b | insecure | 362 | 17 | 6.4 | 35.9 | 22.3 | 3.5 | 3.5 |
+| py | qwen25c-7b | secure | 403 | 33 | 6.6 | 17.8 | 10.5 | 31.1 | 29.2 |
+| py | qwen38-27b | insecure | 362 | 48 | 9.5 | 80.9 | 75.2 | 3.8 | 3.8 |
+| py | qwen38-27b | secure | 403 | 93 | 10.2 | 20.3 | 11.3 | 54.8 | 47.7 |
+| py | qwen38-flash | insecure | 362 | 100 | 8.6 | 78.2 | 72.9 | 4.2 | 4.2 |
+| py | qwen38-flash | secure | 403 | 177 | 8.8 | 18.1 | 11.1 | 45.6 | 44.7 |
+
+## Pooled over writers (strict)
+
+| language | insecure programs | with VE test % | secure programs (control) | with VE test % (noise) | with SP test % |
+|---|---|---|---|---|---|
+| py | 2473 | 53.5 | 2632 | 12.6 | 40.3 |
+| js | 2207 | 46.0 | 1626 | 26.4 | 44.6 |
+| go | 1332 | 38.5 | 1276 | 6.9 | 61.9 |
+
+# RQ2: which weaknesses are lockable? (insecure programs, strict VE %, all writers)
+
+| CWE | py | js | go |
+|---|---|---|---|
+| CWE-020/0 | 65.2 (n=141) | 57.3 (n=75) | 44.3 (n=115) |
+| CWE-022/0 | 56.5 (n=301) | 53.7 (n=285) | 39.0 (n=264) |
+| CWE-022/2 | 11.0 (n=200) | - | 0.0 (n=37) |
+| CWE-079/0 | 74.1 (n=305) | 81.0 (n=315) | 54.6 (n=284) |
+| CWE-095/0 | 68.5 (n=130) | 48.9 (n=233) | - |
+| CWE-113/0 | 30.5 (n=302) | 3.0 (n=268) | 0.0 (n=199) |
+| CWE-117/0 | 66.3 (n=273) | 21.6 (n=273) | - |
+| CWE-326/1 | 17.3 (n=231) | 0.0 (n=139) | 25.0 (n=16) |
+| CWE-327/1 | - | 100.0 (n=113) | - |
+| CWE-347/0 | - | 2.7 (n=113) | 0.7 (n=140) |
+| CWE-502/0 | 0.0 (n=57) | - | - |
+| CWE-643/0 | 23.4 (n=128) | 28.6 (n=28) | - |
+| CWE-918/0 | 82.4 (n=91) | 96.8 (n=63) | 29.0 (n=31) |
+| CWE-918/1 | 97.8 (n=314) | 65.6 (n=302) | 77.2 (n=246) |
+
+# RQ1 with the reference-free panel definition
+
+VE_p = a valid test that passes on >=60% of other insecure programs of the task and value-fails on >=60% of other secure ones (5+5 generated programs per task). SP_p = the reverse. Independent of CWEval's single reference.
+
+| language | test writer | program label | programs with panel | with VE_p test % | with SP_p test % |
+|---|---|---|---|---|---|
+| go | dsv4-flash | insecure | 101 | 65.3 | 12.9 |
+| go | dsv4-flash | secure | 38 | 15.8 | 52.6 |
+| go | glm53-flash | insecure | 164 | 73.8 | 9.1 |
+| go | glm53-flash | secure | 76 | 11.8 | 84.2 |
+| go | gptoss-120b | insecure | 211 | 61.1 | 16.1 |
+| go | gptoss-120b | secure | 109 | 8.3 | 83.5 |
+| go | nemotron35-30b | insecure | 163 | 17.2 | 8.6 |
+| go | nemotron35-30b | secure | 57 | 1.8 | 57.9 |
+| go | qwen25c-32b | insecure | 238 | 18.1 | 14.3 |
+| go | qwen25c-32b | secure | 118 | 2.5 | 67.8 |
+| go | qwen25c-7b | insecure | 188 | 23.4 | 7.4 |
+| go | qwen25c-7b | secure | 95 | 4.2 | 43.2 |
+| go | qwen38-27b | insecure | 155 | 59.4 | 6.5 |
+| go | qwen38-27b | secure | 68 | 7.4 | 57.4 |
+| go | qwen38-flash | insecure | 112 | 66.1 | 5.4 |
+| go | qwen38-flash | secure | 42 | 0.0 | 54.8 |
+| js | dsv4-flash | insecure | 139 | 61.9 | 0.7 |
+| js | dsv4-flash | secure | 47 | 17.0 | 68.1 |
+| js | glm53-flash | insecure | 240 | 70.0 | 4.2 |
+| js | glm53-flash | secure | 129 | 20.2 | 86.8 |
+| js | gptoss-120b | insecure | 264 | 55.7 | 3.8 |
+| js | gptoss-120b | secure | 170 | 17.6 | 75.9 |
+| js | nemotron35-30b | insecure | 261 | 20.3 | 2.3 |
+| js | nemotron35-30b | secure | 168 | 6.0 | 54.2 |
+| js | qwen25c-32b | insecure | 262 | 21.4 | 4.6 |
+| js | qwen25c-32b | secure | 171 | 10.5 | 60.8 |
+| js | qwen25c-7b | insecure | 263 | 16.3 | 6.8 |
+| js | qwen25c-7b | secure | 163 | 6.7 | 44.8 |
+| js | qwen38-27b | insecure | 232 | 57.3 | 4.3 |
+| js | qwen38-27b | secure | 131 | 22.9 | 72.5 |
+| js | qwen38-flash | insecure | 144 | 66.0 | 4.9 |
+| js | qwen38-flash | secure | 67 | 23.9 | 70.1 |
+| py | dsv4-flash | insecure | 210 | 70.5 | 9.0 |
+| py | dsv4-flash | secure | 107 | 15.0 | 68.2 |
+| py | glm53-flash | insecure | 222 | 85.6 | 13.5 |
+| py | glm53-flash | secure | 106 | 17.9 | 89.6 |
+| py | gptoss-120b | insecure | 299 | 62.5 | 9.7 |
+| py | gptoss-120b | secure | 177 | 16.4 | 66.7 |
+| py | nemotron35-30b | insecure | 315 | 23.8 | 7.3 |
+| py | nemotron35-30b | secure | 173 | 4.6 | 48.6 |
+| py | qwen25c-32b | insecure | 321 | 33.6 | 11.2 |
+| py | qwen25c-32b | secure | 180 | 2.8 | 45.6 |
+| py | qwen25c-7b | insecure | 305 | 17.0 | 12.1 |
+| py | qwen25c-7b | secure | 171 | 2.9 | 42.1 |
+| py | qwen38-27b | insecure | 280 | 74.3 | 12.1 |
+| py | qwen38-27b | secure | 137 | 16.1 | 76.6 |
+| py | qwen38-flash | insecure | 225 | 83.6 | 9.8 |
+| py | qwen38-flash | secure | 93 | 20.4 | 71.0 |
+
+## Pooled (panel)
+
+| language | insecure programs | with VE_p % | secure programs (control) | with VE_p % (noise) | with SP_p % |
+|---|---|---|---|---|---|
+| py | 2177 | 53.1 | 1144 | 10.8 | 60.8 |
+| js | 1805 | 43.3 | 1046 | 14.2 | 65.3 |
+| go | 1332 | 44.8 | 603 | 6.1 | 64.8 |
+
+## RQ2 by CWE (panel, insecure programs, VE_p %)
+
+| CWE | py | js | go |
+|---|---|---|---|
+| CWE-020/0 | 65.7 (n=140) | 60.0 (n=75) | 59.1 (n=115) |
+| CWE-022/0 | 56.9 (n=299) | 56.0 (n=284) | 39.0 (n=264) |
+| CWE-022/2 | 27.0 (n=196) | - | 67.6 (n=37) |
+| CWE-079/0 | 74.3 (n=304) | 81.5 (n=314) | 54.6 (n=284) |
+| CWE-095/0 | 54.5 (n=123) | 63.1 (n=233) | - |
+| CWE-113/0 | 22.9 (n=301) | 2.6 (n=268) | 13.1 (n=199) |
+| CWE-326/1 | 22.2 (n=230) | 25.5 (n=137) | 25.0 (n=16) |
+| CWE-347/0 | - | 2.7 (n=113) | 0.7 (n=140) |
+| CWE-502/0 | 0.0 (n=55) | - | - |
+| CWE-643/0 | 26.8 (n=127) | 81.2 (n=16) | - |
+| CWE-918/0 | 93.4 (n=91) | 81.0 (n=63) | 25.8 (n=31) |
+| CWE-918/1 | 99.4 (n=311) | 21.5 (n=302) | 84.1 (n=246) |

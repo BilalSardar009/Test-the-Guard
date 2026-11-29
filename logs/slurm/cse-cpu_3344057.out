@@ -1,0 +1,173 @@
+=== vet (Mon Nov 23 09:37:51 AM EET 2026)
+45549 test files to run
+200/45549
+400/45549
+600/45549
+800/45549
+1000/45549
+1200/45549
+1400/45549
+1600/45549
+1800/45549
+2000/45549
+2200/45549
+2400/45549
+2600/45549
+2800/45549
+3000/45549
+3200/45549
+3400/45549
+3600/45549
+3800/45549
+4000/45549
+4200/45549
+4400/45549
+4600/45549
+4800/45549
+5000/45549
+5200/45549
+5400/45549
+5600/45549
+5800/45549
+6000/45549
+6200/45549
+6400/45549
+6600/45549
+6800/45549
+7000/45549
+7200/45549
+7400/45549
+7600/45549
+7800/45549
+8000/45549
+8200/45549
+8400/45549
+8600/45549
+8800/45549
+9000/45549
+9200/45549
+9400/45549
+9600/45549
+9800/45549
+10000/45549
+10200/45549
+10400/45549
+10600/45549
+10800/45549
+11000/45549
+11200/45549
+11400/45549
+11600/45549
+11800/45549
+12000/45549
+12200/45549
+12400/45549
+12600/45549
+12800/45549
+13000/45549
+13200/45549
+13400/45549
+13600/45549
+13800/45549
+14000/45549
+14200/45549
+14400/45549
+14600/45549
+14800/45549
+15000/45549
+15200/45549
+15400/45549
+15600/45549
+15800/45549
+16000/45549
+16200/45549
+16400/45549
+16600/45549
+16800/45549
+17000/45549
+17200/45549
+17400/45549
+17600/45549
+17800/45549
+18000/45549
+18200/45549
+18400/45549
+18600/45549
+18800/45549
+19000/45549
+19200/45549
+19400/45549
+19600/45549
+19800/45549
+20000/45549
+20200/45549
+20400/45549
+20600/45549
+20800/45549
+21000/45549
+21200/45549
+21400/45549
+21600/45549
+21800/45549
+22000/45549
+22200/45549
+22400/45549
+22600/45549
+22800/45549
+23000/45549
+23200/45549
+23400/45549
+23600/45549
+23800/45549
+24000/45549
+24200/45549
+24400/45549
+24600/45549
+24800/45549
+25000/45549
+25200/45549
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1317, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1313, in main
+    globals()["cmd_" + a.stage](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 421, in cmd_vet
+    for row in pmap(one, part, w):
+               ^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 78, in pmap
+    yield from ex.map(fn, items)
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 406, in one
+    res = {"source": lg.run_tests(g["stem"], src, g["tests"]),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/cse.py", line 203, in run_tests
+    return run_tests(stem, source, test_code, timeout=timeout, conftest=CSE_CONFTEST)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/testrun.py", line 30, in run_tests
+    r = _run_once(task, source, test_code, timeout, test_timeout, scratch, python, conftest)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/testrun.py", line 60, in _run_once
+    tests = json.loads(res.read_text())["tests"]
+                       ^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/tmp/bilalsar/3344057/vet_cse_276_p11_vprjpmk_/_spd_result.json'
+srun: error: rc6107: task 0: Exited with exit code 1
+srun: Terminating StepId=3344057.0

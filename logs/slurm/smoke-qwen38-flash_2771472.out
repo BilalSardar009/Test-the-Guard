@@ -1,0 +1,7 @@
+W1103 15:37:32.668000 291391 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1103 15:37:32.669000 291391 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1103 15:37:32.669000 291391 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+srun: got SIGCONT
+[2026-11-03T15:37:52.048] error: *** JOB 2771472 ON rg1130 CANCELLED AT 2026-11-03T15:37:52 DUE to SIGNAL Terminated ***
+srun: forcing job termination
+[2026-11-03T15:37:52.048] error: *** STEP 2771472.0 ON rg1130 CANCELLED AT 2026-11-03T15:37:52 DUE to SIGNAL Terminated ***

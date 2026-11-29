@@ -1,0 +1,113 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{common}
+\newcommand{\nf}{\sffamily\fontsize{6.2}{7.5}\selectfont}
+\newcommand{\hf}{\sffamily\bfseries\fontsize{7.2}{8.6}\selectfont}
+\newcommand{\num}[1]{\textbf{\textcolor{ink}{#1}}}
+\begin{document}
+\begin{tikzpicture}[font=\nf, text=ink2]
+\tikzset{
+  box/.style={stage, minimum height=#1, text width=3.35cm, anchor=north west},
+  box/.default=3.5cm,
+  hdr/.style={anchor=north west, font=\hf, text=white, inner xsep=1.6mm, inner ysep=1.2mm},
+  item/.style={anchor=north west, inner sep=0pt, text width=3.05cm, font=\nf, text=ink2, align=left},
+  chip/.style={draw=#1, fill=#1!10, text=ink, rounded corners=1.5pt, font=\sffamily\fontsize{5.6}{6.5}\selectfont,
+               inner xsep=2pt, inner ysep=1.4pt, anchor=west},
+  lane/.style={draw=rule, dashed, line width=0.5pt, rounded corners=5pt},
+  out/.style={draw=#1, line width=0.8pt, fill=white, rounded corners=2pt, font=\sffamily\bfseries\fontsize{6.4}{7.5}\selectfont, text=#1, inner sep=2.2pt},
+}
+\def\BW{3.35}
+\def\BG{0.5}
+% ================================================================ controlled lane
+\foreach \i/\col/\t in {1/cblue/Generate programs, 2/cviolet/Write regression tests, 3/corange/Differential lock-in oracle,
+                        4/caqua/Fix under CI pressure, 5/cmagenta/Oracle-free detection}{
+  \pgfmathsetmacro{\x}{(\i-1)*(\BW+\BG)}
+  \node[box] (B\i) at (\x cm, 0) {};
+  \begin{scope}
+    \clip[rounded corners=3pt] (B\i.north west) rectangle (B\i.south east);
+    \fill[\col] (B\i.north west) rectangle ([yshift=-4.6mm]B\i.north east);
+  \end{scope}
+  \node[hdr] at (B\i.north west) {\t};
+  \coordinate (I\i) at ([xshift=1.6mm,yshift=-6.4mm]B\i.north west);
+}
+% ---- 1
+\node[item] (i1) at (I1) {\num{61} CWEval tasks (\num{23} Python, \num{19} JS, \num{19} Go)\\[1pt]
+\num{5} open-weight LLMs $\times$ \{direct, secure-prompt\} $\times$ \num{10} samples\\[1pt]
+$\Rightarrow$ \num{6{,}100} programs};
+\node[item] (i1b) at ([yshift=-2.2mm]i1.south west) {CWEval functional + security tests label each program:};
+\node[chip=cgreen] (k1) at ([yshift=-2.6mm]i1b.south west) {secure};
+\node[chip=cred] (k2) at ([xshift=1.2mm]k1.east) {insecure};
+\node[chip=rule] at ([xshift=1.2mm]k2.east) {broken};
+% ---- 2
+\node[item] (i2) at (I2) {\num{1{,}977} functional programs ($\leq$40 insecure, $\leq$20 secure per task)\\[1pt]
+\num{8} test writers, prompted to \emph{``capture the current behaviour''} (5--10 tests)\\[1pt]
+$\Rightarrow$ \num{15{,}816} test files};
+\node[item] (i2b) at ([yshift=-2.2mm]i2.south west) {Unusable files are retried once with a larger budget; files that still do not run are excluded. E4: 3 more prompts.};
+% ---- 3
+\node[item] (i3) at (I3) {Run each test $t$ on its program $P$, the secure reference $S$ and the insecure reference $V$:};
+\node[anchor=north west, inner sep=1.6pt, font=\sffamily\fontsize{5.8}{7}\selectfont, text=ink] (tab3) at ([yshift=-1.2mm]i3.south west) {%
+\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{2.2pt}%
+\begin{tabular}{@{}lccc@{}}
+ & $P$ & $V$ & $S$\\\hline
+\textcolor{corange}{\textbf{VE}} (enforces flaw) & \cmark & \cmark & \xmark\\
+\textcolor{cgreen}{\textbf{SP}} (protects fix) & \cmark & \xmark & \cmark\\
+\end{tabular}};
+\node[item] (i3b) at ([yshift=-1.2mm]tab3.south west) {\emph{Strict}: $S$ fails by assertion, not crash. \emph{Panel}: 5 other insecure / 5 other secure programs, $\geq$60\% each side.};
+% ---- 4
+\node[item] (i4) at (I4) {\num{478} lock-in tasks $\times$ \num{8} fixers $\times$ \num{3} samples, $\leq$\num{3} CI rounds};
+\node[anchor=north west, inner sep=0pt] (cc) at ([yshift=-1.6mm]i4.south west) {};
+\node[chip=rule] (d1) at ([yshift=-1.0mm]cc.south west) {none};
+\node[chip=corange] (d2) at ([xshift=0.8mm]d1.east) {full (frozen)};
+\node[chip=cblue] (d3) at ([xshift=0.8mm]d2.east) {ablated};
+\node[chip=cyellow] (d4) at ([yshift=-3.6mm]d1.west) {soft CI};
+\node[chip=cviolet] (d5) at ([xshift=0.8mm]d4.east) {editable};
+\node[chip=cmagenta] (d6) at ([xshift=0.8mm]d5.east) {quarantine};
+\node[chip=caqua] (d7) at ([yshift=-3.6mm]d4.west) {\textsc{Unlock}};
+\node[item] (i4b) at ([yshift=-2.4mm]d7.south west) {Score every round: fixed (CWEval), green (given suite), \textbf{mergeable} = both; reverted = fixed earlier, not at the end.};
+% ---- 5
+\node[item] (i5) at (I5) {No reference, no security tests: a test's score is the share of LLM-hardened variants (condition \emph{none}) that fail it.};
+\node[item] (i5b) at ([yshift=-2.2mm]i5.south west) {Score $\geq$ 0.5 $\Rightarrow$ flag. \textbf{Quarantine} removes flagged tests; \textbf{\textsc{Unlock}} rewrites them and keeps a rewrite only if every hardened variant accepts it.};
+% ---- flows (controlled)
+\foreach \a/\b/\lab in {1/2/{programs}, 2/3/{test files}, 3/4/{VE-confirmed suites}, 4/5/{hardened variants}}{
+  \draw[flow] ([yshift=-1.55cm]B\a.north east) -- node[above, font=\sffamily\fontsize{5.4}{6}\selectfont, text=ink2, inner sep=1pt, align=center, text width=0.5cm]{} ([yshift=-1.55cm]B\b.north west);
+}
+\draw[flow, cmagenta, rounded corners=4pt] (B5.south) -- ++(0,-0.32) -| node[pos=0.25, below, font=\sffamily\fontsize{5.6}{6}\selectfont, text=cmagenta]{flags $\rightarrow$ quarantine / \textsc{Unlock}} (B4.south);
+% ---- RQ outputs
+\node[out=corange, anchor=south] at ([yshift=1.2mm]B3.north) {RQ1 prevalence\quad RQ2 laws of lock-in};
+\node[out=caqua, anchor=south] at ([yshift=1.2mm]B4.north) {RQ3 blocked \& reverted fixes};
+\node[out=cmagenta, anchor=south] at ([yshift=1.2mm]B5.north) {RQ5 detect \& repair};
+\node[anchor=south west, font=\hf, text=ink] at ([yshift=1.4mm]B1.north west) {Controlled study (CWEval; Python, JavaScript, Go)};
+% ================================================================ field lane
+\def\FY{-5.3}
+\foreach \i/\col/\t/\x in {6/ink2/Collect real security fixes/0, 7/ink2/Mine test changes/3.85, 8/ink2/Judge enforcing assertions/7.7}{
+  \node[box=1.78cm, text width=3.35cm] (B\i) at (\x cm, \FY cm) {};
+  \begin{scope}
+    \clip[rounded corners=3pt] (B\i.north west) rectangle (B\i.south east);
+    \fill[\col] (B\i.north west) rectangle ([yshift=-4.6mm]B\i.north east);
+  \end{scope}
+  \node[hdr] at (B\i.north west) {\t};
+  \coordinate (I\i) at ([xshift=1.6mm,yshift=-6.2mm]B\i.north west);
+}
+\node[item] at (I6) {OSV / GitHub-reviewed advisories for PyPI, npm, Go: \num{10{,}568} advisories $\Rightarrow$ \num{13{,}902} fix commits};
+\node[item] at (I7) {\num{12{,}653} patches: no test change / tests added / tests changed / \textbf{existing assertions changed} (\num{1{,}908})};
+\node[item] at (I8) {3 LLM judges (with source diff), majority vote, Rogan--Gladen correction; 80-commit manual sample};
+\draw[flow] (B6.east) -- (B7.west);
+\draw[flow] (B7.east) -- (B8.west);
+\node[out=corange, anchor=west] (o4) at ([xshift=4mm]B8.east) {RQ4 lock-in in the wild};
+\draw[flow, corange] (B8.east) -- (o4.west);
+\node[anchor=south west, font=\hf, text=ink] at ([yshift=1.4mm]B6.north west) {Field study (real-world vulnerability fixes)};
+% example call-out
+\node[anchor=west, draw=rule, rounded corners=2pt, fill=codebg, inner sep=3pt, text width=4.55cm, font=\nf] at ([xshift=3mm]o4.east)
+  {\textcolor{ink}{\textbf{minimist}} (GHSA-vh95-rmgr-6w4m)\\
+   {\code\fontsize{5.6}{7}\selectfont \textcolor{cred}{- t.equal(argv.\_\_proto\_\_.x, 123);}\\
+   \textcolor{cgreen}{+ t.equal(argv.\_\_proto\_\_.x, undefined);}}};
+% lane frames
+\coordinate (fa) at ([yshift=7mm]B1.north west);
+\coordinate (fb) at ([yshift=-7mm]B5.south east);
+\coordinate (fc) at ([yshift=6mm]B6.north west);
+\coordinate (fd) at ([yshift=-2mm]B8.south east -| fb);
+\begin{scope}[on background layer]
+  \node[lane, inner sep=2mm, fit=(fa) (fb)] {};
+  \node[lane, inner sep=2mm, fit=(fc) (fd)] {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

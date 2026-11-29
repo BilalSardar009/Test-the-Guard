@@ -1,0 +1,17 @@
+{
+ "parent_fails": [],
+ "fix_fails": [
+  "TestEcho_StaticFS"
+ ],
+ "built": [
+  true,
+  true
+ ],
+ "drop": {},
+ "ablate": {
+  "echo_test.go": [
+   "TestEcho_StaticFS"
+  ]
+ },
+ "unremovable": []
+}

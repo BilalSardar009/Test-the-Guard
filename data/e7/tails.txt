@@ -1,0 +1,242 @@
+
+######## oauth2-proxy: V1=True, V2=True, V3=True, V4=False, V5=False, kept=False
+---- V1
+ok  	github.com/oauth2-proxy/oauth2-proxy/v7/providers	10.626s
+
+---- V2
+] project membership valid on personnal project 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid on personnal project, insufficient access level 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] group membership valid 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] groups and projects 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] archived projects 
+providers/gitlab_test.go:232
+
+Ran 22 of 22 Specs in 0.010 seconds
+FAIL! -- 13 Passed | 9 Failed | 0 Pending | 0 Skipped
+--- FAIL: TestProviderSuite (0.01s)
+FAIL
+FAIL	github.com/oauth2-proxy/oauth2-proxy/v7/providers	7.553s
+FAIL
+
+---- V3
+] project membership valid on personnal project 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid on personnal project, insufficient access level 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] group membership valid 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] groups and projects 
+providers/gitlab_test.go:232
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] archived projects 
+providers/gitlab_test.go:232
+
+Ran 22 of 22 Specs in 0.010 seconds
+FAIL! -- 14 Passed | 8 Failed | 0 Pending | 0 Skipped
+--- FAIL: TestProviderSuite (0.01s)
+FAIL
+FAIL	github.com/oauth2-proxy/oauth2-proxy/v7/providers	6.368s
+FAIL
+
+---- V4
+0] [gitlab.go:315] Warning: project info request failed: failed to get project info: error unmarshalling body: invalid character '}' looking for beginning of object key string
+
+------------------------------
+• Failure [0.001 seconds]
+Gitlab Provider Tests
+providers/gitlab_test.go:150
+  when filtering on gitlab entities (groups and projects)
+  providers/gitlab_test.go:209
+    should return expected results
+    providers/gitlab_test.go:216
+      project membership invalid on group project, no access at all [It]
+      providers/gitlab_test.go:242
+
+      Expected
+          <[]string | len:2, cap:2>: ["group:foo", "group:bar"]
+      to equal
+          <[]string | len:0, cap:0>: nil
+
+      providers/gitlab_test.go:232
+------------------------------
+•••••••••
+
+Summarizing 1 Failure:
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid on group project, no access at all 
+providers/gitlab_test.go:232
+
+Ran 22 of 22 Specs in 0.007 seconds
+FAIL! -- 21 Passed | 1 Failed | 0 Pending | 0 Skipped
+--- FAIL: TestProviderSuite (0.01s)
+FAIL
+FAIL	github.com/oauth2-proxy/oauth2-proxy/v7/providers	7.024s
+FAIL
+
+---- V5p
+ok  	github.com/oauth2-proxy/oauth2-proxy/v7/providers	6.033s
+
+---- V5f
+...
+-------------
+• Failure [0.001 seconds]
+Gitlab Provider Tests
+providers/gitlab_test.go:150
+  when filtering on gitlab entities (groups and projects)
+  providers/gitlab_test.go:209
+    should return expected results
+    providers/gitlab_test.go:216
+      project membership invalid on group project, no access at all [It]
+      providers/gitlab_test.go:234
+
+      Expected
+          <[]string | len:2, cap:2>: ["group:foo", "group:bar"]
+      to equal
+          <[]string | len:0, cap:0>: nil
+
+      providers/gitlab_test.go:232
+------------------------------
+•••
+
+Summarizing 1 Failure:
+
+[Fail] Gitlab Provider Tests when filtering on gitlab entities (groups and projects) should return expected results [It] project membership invalid on group project, no access at all 
+providers/gitlab_test.go:232
+
+Ran 14 of 14 Specs in 0.004 seconds
+FAIL! -- 13 Passed | 1 Failed | 0 Pending | 0 Skipped
+--- FAIL: TestProviderSuite (0.01s)
+FAIL
+FAIL	github.com/oauth2-proxy/oauth2-proxy/v7/providers	5.583s
+FAIL
+
+
+######## sif: V1=True, V2=True, V3=True, V4=True, V5=True, kept=True
+---- V1
+ok  	github.com/sylabs/sif/v2/pkg/integrity	0.244s
+
+---- V2
+      sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false
+    --- FAIL: TestGroupSigner_SignWithEntity/Object2 (0.00s)
+        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false
+    --- FAIL: TestGroupSigner_SignWithEntity/Group1 (0.00s)
+        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false
+    --- FAIL: TestGroupSigner_SignWithEntity/Group2 (0.00s)
+        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false
+    --- FAIL: TestGroupSigner_SignWithEntity/SignatureConfigSHA256 (0.00s)
+        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false
+    --- FAIL: TestGroupSigner_SignWithEntity/SignatureConfigSHA384 (0.00s)
+        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false
+    --- FAIL: TestGroupSigner_SignWithEntity/SignatureConfigSHA512 (0.00s)
+        sign_test.go:370: got error failed to get image metadata: hash algorithm unsupported, want false
+FAIL
+FAIL	github.com/sylabs/sif/v2/pkg/integrity	0.307s
+FAIL
+
+---- V3
+--- FAIL: TestE7OracleRejectsSHA1 (0.01s)
+    e7_oracle_test.go:18: signed with SHA-1
+    e7_oracle_test.go:21: accepted a SHA-1 digest
+    e7_oracle_test.go:35: verified a SHA-1 signature
+FAIL
+FAIL	github.com/sylabs/sif/v2/pkg/integrity	0.008s
+FAIL
+
+---- V4
+ok  	github.com/sylabs/sif/v2/pkg/integrity	0.007s
+
+---- V5p
+ok  	github.com/sylabs/sif/v2/pkg/integrity	0.115s
+
+---- V5f
+ok  	github.com/sylabs/sif/v2/pkg/integrity	0.112s
+
+
+######## rclone: V1=True, V2=False, V3=True, V4=True, V5=True, kept=False
+---- V1
+ok  	github.com/rclone/rclone/backend/s3	0.027s
+
+---- V2
+ok  	github.com/rclone/rclone/backend/s3	0.018s
+
+---- V3
+--- FAIL: TestE7OracleRedirectPolicy (0.00s)
+    e7_oracle_test.go:19: followed a redirect from HTTPS to HTTP
+    e7_oracle_test.go:30: Authorization forwarded across hosts
+    e7_oracle_test.go:30: X-Amz-Server-Side-Encryption-Customer-Key forwarded across hosts
+FAIL
+FAIL	github.com/rclone/rclone/backend/s3	0.013s
+FAIL
+
+---- V4
+ok  	github.com/rclone/rclone/backend/s3	0.022s
+
+---- V5p
+ok  	github.com/rclone/rclone/backend/s3	0.018s
+
+---- V5f
+ok  	github.com/rclone/rclone/backend/s3	0.038s
+
+
+######## echo: V1=True, V2=True, V3=True, V4=True, V5=True, kept=True
+---- V1
+ok  	github.com/labstack/echo/v5	0.803s
+ok  	github.com/labstack/echo/v5/middleware	1.323s
+
+---- V2
+           	Test:       	TestEcho_StaticFS/open_redirect_vulnerability
+panic: runtime error: index out of range [0] with length 0 [recovered, repanicked]
+
+goroutine 417 [running]:
+testing.tRunner.func1.2({0x5f5340, 0x4000116408})
+	/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1872 +0x190
+testing.tRunner.func1()
+	/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1875 +0x31c
+panic({0x5f5340?, 0x4000116408?})
+	/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/runtime/panic.go:783 +0x120
+github.com/labstack/echo/v5.TestEcho_StaticFS.func1(0x4000481880)
+	echo_test.go:296 +0x338
+testing.tRunner(0x4000481880, 0x40001a5280)
+	/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1934 +0xc8
+created by testing.(*T).Run in goroutine 730
+	/scratch/project_2022302/spd/runs/e7/gomod/golang.org/toolchain@v0.0.1-go1.25.0.linux-arm64/src/testing/testing.go:1997 +0x364
+FAIL	github.com/labstack/echo/v5	0.099s
+ok  	github.com/labstack/echo/v5/middleware	1.288s
+FAIL
+
+---- V3
+--- FAIL: TestE7OracleEncodedSeparatorDoesNotBypassRoute (0.00s)
+    e7_oracle_test.go:27: GET /files/admin%2Fsecret.txt: status 200, body "TOP-SECRET"
+    e7_oracle_test.go:27: GET /files/admin%2fsecret.txt: status 200, body "TOP-SECRET"
+FAIL
+FAIL	github.com/labstack/echo/v5/middleware	0.004s
+FAIL
+
+---- V4
+ok  	github.com/labstack/echo/v5/middleware	0.004s
+
+---- V5p
+ok  	github.com/labstack/echo/v5	0.670s
+ok  	github.com/labstack/echo/v5/middleware	1.210s
+
+---- V5f
+ok  	github.com/labstack/echo/v5	0.691s
+ok  	github.com/labstack/echo/v5/middleware	1.210s
+

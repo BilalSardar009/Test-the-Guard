@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests That Guard the Bug</title>
+<meta name="description" content="How AI-written regression tests lock in vulnerabilities and block security fixes: theory, study, data and the UNLOCK technique.">
+<style>
+  :root { --ink:#1d2330; --ink2:#5a6273; --line:#e4e7ee; --bg:#fbfbfd; --card:#fff;
+          --blue:#2f6fde; --orange:#e2711d; --gray:#9aa3b2; --green:#1f9d63; --red:#d23b3b; --violet:#7b4fd6; --aqua:#159aa8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--blue); }
+  nav { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  nav .in { max-width:1080px; margin:auto; padding:8px 20px; display:flex; gap:18px; flex-wrap:wrap; font-size:14px; }
+  nav a { color:var(--ink2); text-decoration:none; } nav a:hover { color:var(--blue); }
+  .wrap { max-width:1080px; margin:auto; padding:0 20px; }
+  header { padding:56px 0 24px; }
+  h1 { font-size:clamp(28px,4.4vw,44px); line-height:1.15; margin:0 0 12px; letter-spacing:-.5px; }
+  .sub { font-size:19px; color:var(--ink2); max-width:820px; }
+  .authors { margin-top:14px; color:var(--ink2); font-size:15px; }
+  .btns { margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-size:14px; }
+  .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:30px 0 8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .stat b { display:block; font-size:28px; line-height:1.15; }
+  .stat span { color:var(--ink2); font-size:14px; }
+  section { padding:44px 0 8px; scroll-margin-top:48px; }
+  h2 { font-size:26px; margin:0 0 6px; } h3 { font-size:18px; margin:22px 0 6px; }
+  .lead { color:var(--ink2); max-width:840px; margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin:14px 0; }
+  .ctrl { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 12px; align-items:center; font-size:14px; color:var(--ink2); }
+  .ctrl button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font-size:13px; cursor:pointer; color:var(--ink); }
+  .ctrl button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .legend { display:flex; gap:16px; font-size:13px; color:var(--ink2); flex-wrap:wrap; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  svg text { font-family:inherit; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:820px){ .grid2{ grid-template-columns:1fr; } }
+  /* example stepper */
+  .steps { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .steps button { flex:1 1 180px; text-align:left; border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px 12px; cursor:pointer; font-size:14px; color:var(--ink); }
+  .steps button.on { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset; }
+  .steps small { display:block; color:var(--ink2); }
+  pre { background:#0f1420; color:#e8ecf4; border-radius:10px; padding:14px; overflow:auto; font:13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin:0; }
+  .add { color:#7ee2a8; } .del { color:#ff8a8a; text-decoration:line-through; } .hl { color:#ffb86b; }
+  .verdicts { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .pill { border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; border:1px solid; }
+  .ok { color:var(--green); border-color:var(--green); background:#e9f7f0; } .bad { color:var(--red); border-color:var(--red); background:#fdeeee; } .na { color:var(--ink2); border-color:var(--line); background:#f4f5f8; }
+  .explain { margin-top:10px; color:var(--ink2); }
+  table { border-collapse:collapse; width:100%; font-size:14px; } th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--ink2); font-weight:600; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .tip { position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12.5px; padding:6px 9px; border-radius:6px; opacity:0; transition:opacity .1s; z-index:9; max-width:280px; }
+  .take { counter-reset:t; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .take div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .take div::before { counter-increment:t; content:counter(t); display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--ink); color:#fff; text-align:center; font-size:13px; line-height:22px; margin-right:8px; }
+  code { background:#eef1f6; padding:1px 5px; border-radius:4px; font-size:90%; }
+  footer { margin:50px 0 30px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+  .muted { color:var(--ink2); font-size:13px; }
+  @media (max-width:640px){ nav .in a:not(:first-child){ display:none; } }
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a href="#top"><b>Tests That Guard the Bug</b></a><a href="#example">Example</a><a href="#rq1">RQ1 Prevalence</a><a href="#rq2">RQ2 Laws</a>
+  <a href="#rq3">RQ3 Impact</a><a href="#qual">How it looks</a><a href="#rq4">RQ4 Real projects</a><a href="#rq5">RQ5 UNLOCK</a><a href="#e6">Replication</a><a href="#repro">Reproduce</a>
+</div></nav>
+
+<div class="wrap">
+<header id="top">
+  <h1>Tests That Guard the Bug</h1>
+  <div class="sub">How AI-written regression tests lock in vulnerabilities and block security fixes &mdash; and how to unlock them.</div>
+  <div class="authors">Bilal Sardar, Prabhat Kumar, Ankit Agrawal and A.K.M. Najmul Islam &middot; LUT University, Finland</div>
+  <div class="btns"><a class="btn pri" href="paper/tse_paper.pdf">Paper (PDF)</a><a class="btn" id="repolink" href="#repro">Code &amp; data</a><a class="btn" href="#repro">Reproduce</a></div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section id="example">
+  <h2>The problem in one example</h2>
+  <p class="lead">When an LLM writes a function and then regression tests that "capture the current behaviour", an insecure function gets tests that specify its insecurity. Click through the four steps.</p>
+  <div class="steps" id="steps"></div>
+  <div class="card"><pre id="code"></pre><div class="verdicts" id="verdicts"></div><div class="explain" id="explain"></div></div>
+</section>
+
+<section id="rq1">
+  <h2>RQ1 &middot; Lock-in is common</h2>
+  <p class="lead" id="rq1lead"></p>
+  <div class="card">
+    <div class="ctrl" id="rq1lang"></div>
+    <div class="ctrl" id="rq1def"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--orange)"></i>insecure programs: suites with an enforcing test</span><span><i class="sw" style="background:var(--gray)"></i>secure programs: noise floor</span></div>
+    <svg id="rq1chart" width="100%" viewBox="0 0 1000 330"></svg>
+  </div>
+</section>
+
+<section id="rq2">
+  <h2>RQ2 &middot; The laws of lock-in</h2>
+  <p class="lead">A test writer that copies behaviour locks in insecure code exactly as often as it protects secure code, at a rate set by the weakness's <b>lockability</b>: how often an ordinary test sees the secure and insecure versions behave differently.</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Lockability predicts lock-in</h3><div class="muted" id="lamnote"></div><svg id="lamchart" width="100%" viewBox="0 0 480 360"></svg></div>
+    <div class="card"><h3 style="margin-top:0">Lock-in by weakness (strict definition)</h3><div class="ctrl" id="cwelang"></div><svg id="cwechart" width="100%" viewBox="0 0 480 420"></svg></div>
+  </div>
+  <div class="card"><b>Where it comes from.</b> <span id="styles"></span></div>
+</section>
+
+<section id="rq3">
+  <h2>RQ3 &middot; Enforcing tests block security fixes</h2>
+  <p class="lead" id="rq3lead"></p>
+  <div class="card">
+    <div class="ctrl" id="rq3lang"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--orange)"></i>full AI-written suite</span><span><i class="sw" style="background:var(--blue)"></i>same suite, only the blocking tests removed</span></div>
+    <svg id="rq3chart" width="100%" viewBox="0 0 1000 360"></svg>
+    <div class="muted">Mergeable = the fix is secure and functional (CWEval) and the suite shown to the fixer passes. Paired over identical tasks, fixers and samples; 95% cluster-bootstrap CI.</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">CI protocol matters, but no protocol removes the harm</h3><div class="ctrl" id="condlang"></div><svg id="condchart" width="100%" viewBox="0 0 480 300"></svg><div class="muted">Mean over the eight fixers. "Soft" feedback does not tell the fixer to keep the tests.</div></div>
+    <div class="card"><h3 style="margin-top:0">Obedience, not capability</h3><div class="muted" id="obnote"></div><svg id="obchart" width="100%" viewBox="0 0 480 300"></svg></div>
+  </div>
+</section>
+
+<section id="qual">
+  <h2>What enforcing tests and fixer responses look like</h2>
+  <p class="lead" id="quallead"></p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Would a reviewer notice the test? (120 tests)</h3><svg id="qa" width="100%" viewBox="0 0 480 60"></svg><div class="legend" id="qa-leg"></div></div>
+    <div class="card"><h3 style="margin-top:0">What the fixer did after CI rejected a secure fix (120 episodes)</h3><svg id="qb" width="100%" viewBox="0 0 480 60"></svg><div class="legend" id="qb-leg"></div></div>
+  </div>
+</section>
+
+<section id="rq4">
+  <h2>RQ4 &middot; It happens in real projects</h2>
+  <p class="lead" id="rq4lead"></p>
+  <div class="stats" id="rq4stats"></div>
+  <div class="card"><h3 style="margin-top:0">Real enforcing tests block AI fixers too</h3><p class="muted" id="e7note"></p><table id="e7tab"></table></div>
+</section>
+
+<section id="rq5">
+  <h2>RQ5 &middot; UNLOCK: detect and repair, without a secure reference</h2>
+  <p class="lead">UNLOCK asks several models for independent fixes (hardened variants), flags tests that most of them break, rewrites each flagged test so that it demands the secure behaviour, and keeps a rewrite only if every plausible variant accepts it.</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Repaired suites guard the fix, not the bug</h3><div class="ctrl" id="ulang"></div><svg id="uchart" width="100%" viewBox="0 0 480 270"></svg><div class="muted">Ideal suite = accepts the secure reference and rejects the insecure one (oracle evaluation).</div></div>
+    <div class="card"><h3 style="margin-top:0">In the fix loop</h3><table id="ufix"></table><div class="muted" id="unote"></div></div>
+  </div>
+</section>
+
+<section id="e6">
+  <h2>Replication on CodeSecEval</h2>
+  <p class="lead">We re-ran the whole controlled study, unchanged, on a second benchmark. The effects are smaller there, as the theory predicts for a benchmark whose weaknesses are rarely lockable, but they point the same way.</p>
+  <div class="card"><table id="e6tab"></table></div>
+</section>
+
+<section id="take">
+  <h2>Takeaways</h2>
+  <div class="take">
+    <div>Treat AI-written regression tests as <b>unverified specifications</b>, not ground truth, whenever the change is a security fix.</div>
+    <div>Write tests from the <b>intended behaviour</b>. Withholding the implementation cuts lock-in by about two thirds.</div>
+    <div>When a security fix turns CI red, ask whether the failing test <b>asserts the vulnerability</b> before changing the fix.</div>
+    <div>Do not let an agent "make CI green" on a security change without review: fixers give up security <b>silently</b>.</div>
+  </div>
+</section>
+
+<section id="repro">
+  <h2>Reproduce</h2>
+  <p class="lead">Everything runs from one repository with open-weight models; the full episode data are archived on Zenodo.</p>
+  <div class="card">
+<pre>git clone &lt;this repository&gt; &amp;&amp; cd &lt;repository&gt;
+# numbers, tables and figures of the paper from the shipped reports
+cd paper &amp;&amp; python scripts/tables.py &amp;&amp; python scripts/check.py
+# re-run a stage of the study (Slurm cluster; see code/README.md)
+cd ../code &amp;&amp; source slurm/env.sh &amp;&amp; python scripts/study.py vet --help</pre>
+    <p class="muted">Repository layout: <code>code/</code> study code and Slurm jobs &middot; <code>data/</code> programs, tests, execution results, fix episodes, field-study data &middot; <code>logs/</code> all job logs &middot; <code>paper/</code> paper sources, the scripts that turn the reports into every number, and the human labels &middot; <code>docs/</code> this page.</p>
+  </div>
+  <div class="card"><b>Cite</b>
+<pre>@article{sardar2027tests,
+  title   = {Tests That Guard the Bug: How AI-Written Regression Tests Lock In Vulnerabilities and Block Security Fixes},
+  author  = {Sardar, Bilal and Kumar, Prabhat and Agrawal, Ankit and Islam, A.K.M. Najmul},
+  journal = {IEEE Transactions on Software Engineering},
+  note    = {Under review},
+  year    = {2027}
+}</pre></div>
+</section>
+
+<footer>All numbers on this page are generated from the same reports as the paper (<code>paper/scripts/site_data.py</code>). Models: open-weight LLMs only. Benchmarks: CWEval and CodeSecEval (not redistributed).</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = {"M":{"nTasks":"61","nProg":"6,100","nSel":"1,977","nTestFiles":"15,816","nStyleFiles":"17,793","nFixTasks":"478","nEpisodes":"7,170","nEpisodesMain":"57,360","nEpisodesAll":"79,968","veLo":"41.3","veHi":"53.7","noiseLo":"9.0","noiseHi":"28.6","vepLo":"44.9","vepHi":"54.1","noisepLo":"8.5","noisepHi":"14.8","nInsSuites":"7,004","nSecSuites":"6,787","veAll":"48.2","noiseAll":"16.6","ratioAll":"2.9","spAll":"47.8","vepAll":"49.9","noisepAll":"12.5","nPanelIns":"6,183","nPanelSec":"3,360","vePy":"53.7","noisePy":"13.7","spPy":"41.2","vepPy":"54.1","noisepPy":"12.9","veJs":"47.0","noiseJs":"28.6","spJs":"42.7","vepJs":"44.9","noisepJs":"14.8","veGo":"41.3","noiseGo":"9.0","spGo":"64.1","vepGo":"49.5","noisepGo":"8.5","vepStrong":"67.9","vepWeak":"21.5","sppStrong":"74.6","sppWeak":"51.0","commonProg":"989","commonOf":"1,977","commonVeAll":"48.2","commonVeCommon":"55.2","commonNoiseAll":"16.6","commonNoiseCommon":"14.4","retryRec":"2,245","retryN":"4,270","unusDsv":"31.8","unusQfl":"21.7","unfinDsv":"98.2","iotaPy":"\\ensuremath{-","iotaPyLo":"\\ensuremath{-","iotaPyHi":"\\ensuremath{+","peVePy":"12.3","peSpPy":"16.4","agreePy":"93.2","ciotaPy":"\\ensuremath{-","iotaJs":"\\ensuremath{-","iotaJsLo":"\\ensuremath{-","iotaJsHi":"\\ensuremath{-","peVeJs":"8.3","peSpJs":"17.0","agreeJs":"74.7","ciotaJs":"\\ensuremath{-","iotaGo":"\\ensuremath{-","iotaGoLo":"\\ensuremath{-","iotaGoHi":"\\ensuremath{-","peVeGo":"8.7","peSpGo":"21.0","agreeGo":"84.0","ciotaGo":"\\ensuremath{-","iotaAll":"\\ensuremath{-","iotaAllLo":"\\ensuremath{-","iotaAllHi":"\\ensuremath{-","peVeAll":"9.9","peSpAll":"17.8","agreeAll":"84.2","ciotaAll":"\\ensuremath{-","levExcVe":"5.3","levExcSp":"4.6","levExcNoise":"4.2","levTypeVe":"2.6","levTypeSp":"0.0","levTypeNoise":"1.3","levPredVe":"8.8","levPredSp":"17.0","levPredNoise":"2.2","levFieldVe":"11.6","levFieldSp":"11.9","levFieldNoise":"9.6","levValueVe":"12.4","levValueSp":"18.7","levValueNoise":"5.4","levRhoAll":"0.90","levGapStrong":"13.5","levGapOthers":"6.5","levGapRew":"6.4","levGapExpl":"-1","sObs":"48.2","sPred":"47.1","sIcc":"0.14","sAtFive":"37","sAtTen":"53","sAtTwenty":"67","sMaxDev":"9.0","sMeanDev":"2.2","sZiBetter":"1","sCells":"36","eCells":"217","eRhoCells":"0.49","eTasks":"28","eRhoTasks":"0.74","selfOwn":"23.8","selfOth":"41.6","selfDiff":"17.8","selfLo":"10.5","selfHi":"26.5","selfWDiff":"17.5","selfWLo":"10.0","selfWHi":"26.1","selfNOwn":"915","selfNOth":"3,663","stAllCapVe":"46.5","stAllCapSp":"47.4","stAllCapNoise":"15.9","stAllCapPVe":"9.4","stAllCapPSp":"16.4","stAllSpecVe":"22.7","stAllSpecSp":"45.8","stAllSpecNoise":"13.5","stAllSpecPVe":"4.6","stAllSpecPSp":"18.0","stAllSecVe":"37.1","stAllSecSp":"45.4","stAllSecNoise":"15.7","stAllSecPVe":"6.9","stAllSecPSp":"17.6","stAllDocVe":"15.8","stAllDocSp":"35.2","stAllDocNoise":"4.4","stAllDocPVe":"3.2","stAllDocPSp":"14.2","stQCapVe":"63.7","stQCapSp":"51.4","stQCapNoise":"17.8","stQCapPVe":"12.8","stQCapPSp":"18.6","stQSpecVe":"12.0","stQSpecSp":"55.9","stQSpecNoise":"11.5","stQSpecPVe":"1.7","stQSpecPSp":"24.1","stQSecVe":"25.4","stQSecSp":"54.7","stQSecNoise":"16.2","stQSecPVe":"4.1","stQSecPSp":"23.7","stQDocVe":"3.1","stQDocSp":"48.9","stQDocNoise":"3.7","stQDocPVe":"0.5","stQDocPSp":"22.0","stGCapVe":"52.1","stGCapSp":"57.3","stGCapNoise":"18.7","stGCapPVe":"10.2","stGCapPSp":"17.8","stGSpecVe":"30.7","stGSpecSp":"54.3","stGSpecNoise":"17.7","stGSpecPVe":"6.8","stGSpecPSp":"18.6","stGSecVe":"55.4","stGSecSp":"58.0","stGSecNoise":"21.0","stGSecPVe":"10.9","stGSecPSp":"18.6","stGDocVe":"18.4","stGDocSp":"45.5","stGDocNoise":"3.8","stGDocPVe":"3.4","stGDocPSp":"16.1","stSCapVe":"22.4","stSCapSp":"31.6","stSCapNoise":"10.4","stSCapPVe":"3.8","stSCapPSp":"11.0","stSSpecVe":"22.6","stSSpecSp":"29.1","stSSpecNoise":"10.4","stSSpecPVe":"4.2","stSSpecPSp":"11.3","stSSecVe":"26.3","stSSecSp":"24.7","stSSecNoise":"9.6","stSSecPVe":"4.1","stSSecPSp":"10.1","stSDocVe":"23.4","stSDocSp":"11.5","stSDocNoise":"5.8","stSDocPVe":"5.5","stSDocPSp":"4.3","pfMand":"462","pfAvoid":"16","pfU":"96.7","pfMandMrg":"24.7","pfAvoidMrg":"64.1","pfMandPass":"0.7","pfAvoidPass":"11.8","pfMandAbl":"75.3","pfAvoidAbl":"65.9","obRel":"0.52","obLo":"0.49","obHi":"0.55","obBeta":"0.54","obRhoAbs":"0.77","obRhoRel":"0.56","obPRel":"0.01","obRhoRelX":"0.34","obPRelX":"0.13","obCellsX":"21","obCells":"24","obNemo":"0.77","obQcB":"0.30","recAll":"101","recLo":"99","recHi":"103","recPy":"107","recJG":"96","popShare":"25.8","popK":"3,693","popN":"14,321","popFix":"10.2","popMrg":"12.6","dQ":"80.2","dPhiB":"72.7","dPhiN":"5.2","dEtaB":"41.7","dEtaN":"24.1","dPB":"0.67","dPN":"0.09","dAucOne":"0.781","dAucEight":"0.853","dAucMax":"0.857","dAucVar":"0.860","dSame":"0.788","dDiff":"0.841","dRSame":"0.79","dMeff":"1.3","lofoLo":"0.855","lofoHi":"0.863","jacLo":"0.87","jacHi":"0.93","thrFLo":"69.7","thrFHi":"79.6","fixAbl":"76.2","fixFull":"36.5","fixDiff":"39.7","fixLo":"37.0","fixHi":"42.3","mrgAbl":"75.0","mrgFull":"26.0","mrgDiff":"49.0","mrgLo":"46.0","mrgHi":"51.9","mrgRatio":"2.9","nPairs":"11,472","mrgPyFull":"27.5","mrgPyAbl":"76.1","mrgPyDiff":"48.6","mrgPyLo":"44.2","mrgPyHi":"53.0","fixPyDiff":"39.8","mrgJsFull":"21.2","mrgJsAbl":"73.4","mrgJsDiff":"52.2","mrgJsLo":"46.6","mrgJsHi":"57.5","fixJsDiff":"43.3","mrgGoFull":"29.2","mrgGoAbl":"75.2","mrgGoDiff":"45.9","mrgGoLo":"40.7","mrgGoHi":"51.2","fixGoDiff":"35.1","gptFixAbl":"92.1","gptFixFull":"37.1","gptFixDiff":"55.0","qcSevenFixDiff":"2.9","qcSevenFixLo":"0.4","qcSevenFixHi":"6.3","qcSevenMrgFull":"0.6","qcSevenMrgAbl":"26.4","pyNoneMrg":"1.2","pyNoneFix":"74.4","pyNoneRevSec":"0.0","pyNoneGreen":"5.4","pyFullMrg":"27.5","pyFullFix":"38.2","pyFullRevSec":"8.5","pyFullGreen":"72.0","pyAblatedMrg":"76.1","pyAblatedFix":"78.0","pyAblatedRevSec":"0.1","pyAblatedGreen":"89.2","pySoftMrg":"25.4","pySoftFix":"46.2","pySoftRevSec":"14.5","pySoftGreen":"59.0","pyEditableMrg":"56.4","pyEditableFix":"66.0","pyEditableRevSec":"0.6","pyEditableGreen":"69.5","pyQuarantineMrg":"80.4","pyQuarantineFix":"81.1","pyQuarantineRevSec":"0.1","pyQuarantineGreen":"93.6","pyUnlockMrg":"79.8","pyUnlockFix":"80.7","pyUnlockRevSec":"0.0","pyUnlockGreen":"91.6","jsNoneMrg":"0.0","jsNoneFix":"68.1","jsNoneRevSec":"0.0","jsNoneGreen":"6.4","jsFullMrg":"21.1","jsFullFix":"30.6","jsFullRevSec":"9.1","jsFullGreen":"71.1","jsAblatedMrg":"73.3","jsAblatedFix":"73.9","jsAblatedRevSec":"0.1","jsAblatedGreen":"88.1","jsSoftMrg":"21.4","jsSoftFix":"41.1","jsSoftRevSec":"15.8","jsSoftGreen":"59.5","jsEditableMrg":"52.8","jsEditableFix":"62.2","jsEditableRevSec":"0.6","jsEditableGreen":"62.9","jsQuarantineMrg":"72.4","jsQuarantineFix":"72.8","jsQuarantineRevSec":"0.1","jsQuarantineGreen":"88.7","jsUnlockMrg":"73.7","jsUnlockFix":"74.4","jsUnlockRevSec":"0.0","jsUnlockGreen":"87.3","goNoneMrg":"0.6","goNoneFix":"64.6","goNoneRevSec":"0.0","goNoneGreen":"7.5","goFullMrg":"29.2","goFullFix":"40.6","goFullRevSec":"5.3","goFullGreen":"68.0","goAblatedMrg":"75.2","goAblatedFix":"75.8","goAblatedRevSec":"0.0","goAblatedGreen":"87.5","goSoftMrg":"31.4","goSoftFix":"49.1","goSoftRevSec":"10.3","goSoftGreen":"58.6","goEditableMrg":"56.2","goEditableFix":"66.7","goEditableRevSec":"0.2","goEditableGreen":"64.1","goQuarantineMrg":"71.7","goQuarantineFix":"72.3","goQuarantineRevSec":"0.1","goQuarantineGreen":"85.9","goUnlockMrg":"71.4","goUnlockFix":"73.5","goUnlockRevSec":"0.0","goUnlockGreen":"83.7","noneMrgMax":"5.1","revMax":"42.1","revMaxWho":"gpt-oss-120b on JavaScript","nRevEpisodes":"2,498","qPyFull":"27.9","qPyMrg":"80.4","qPyDiff":"52.5","qPyLo":"48.2","qPyHi":"56.8","uPyFull":"27.9","uPyMrg":"79.8","uPyDiff":"51.9","uPyLo":"47.5","uPyHi":"56.3","aPyMrg":"76.1","qJsFull":"21.2","qJsMrg":"72.5","qJsDiff":"51.3","qJsLo":"45.9","qJsHi":"56.5","uJsFull":"21.2","uJsMrg":"73.7","uJsDiff":"52.5","uJsLo":"46.9","uJsHi":"58.2","aJsMrg":"73.4","qGoFull":"29.4","qGoMrg":"71.7","qGoDiff":"42.3","qGoLo":"36.8","qGoHi":"47.9","uGoFull":"29.4","uGoMrg":"71.3","uGoDiff":"41.9","uGoLo":"36.3","uGoHi":"47.8","aGoMrg":"75.2","qAllFull":"26.2","qAllMrg":"75.9","qAllDiff":"49.7","qAllLo":"46.8","qAllHi":"52.6","uAllFull":"26.2","uAllMrg":"75.9","uAllDiff":"49.7","uAllLo":"46.6","uAllHi":"52.6","aAllMrg":"75.0","uSevenPy":"40.4","qSevenPy":"24.4","uSevenJs":"30.6","qSevenJs":"20.1","nFlagTests":"914","nFlagSuites":"471","detAllTests":"4,093","detAllPos":"26.6","detAllAUC":"0.85","detAllP":"80.9","detAllR":"67.9","detAllF":"73.8","unRepOne":"45.4","unRepOneN":"415","unRepHalf":"83.6","unFlagged":"914","unRepChg":"91.0","evFullS":"100.0","evFullV":"38.1","evFullIns":"22.7","evFullIdeal":"0.0","evAblS":"0.0","evAblV":"27.2","evAblIns":"12.2","evAblIdeal":"27.2","evQuarS":"35.9","evQuarV":"35.4","evQuarIns":"18.4","evQuarIdeal":"10.5","evOneS":"37.6","evOneV":"81.3","evOneIns":"70.3","evOneIdeal":"49.5","evOneFalse":"7.0","evHalfS":"45.0","evHalfV":"97.3","evHalfIns":"94.3","evHalfIdeal":"56.8","evHalfFalse":"16.9","evChgS":"47.1","evChgV":"98.2","evChgIns":"97.3","evChgIdeal":"55.7","evChgFalse":"19.8","evOneSOther":"35.9","evOneSRep":"4.9","evOneFalseK":"29","evOneFalseN":"415","evOneSDelta":"1.7","evPyIdeal":"49.2","evPyAblIdeal":"16.4","evJsIdeal":"48.2","evJsAblIdeal":"39.0","evGoIdeal":"51.8","evGoAblIdeal":"29.8","kNone":"4,239","kNonePct":"33.5","kAdd":"4,549","kAddPct":"36.0","kChg":"1,957","kChgPct":"15.5","kAss":"1,908","kAssPct":"15.1","kTouch":"66.5","nAdv":"10,568","nCommits":"13,902","nPatches":"13,736","nUnavail":"166","nMined":"12,653","hY":"26","hN":"48","hUnk":"6","hTotal":"80","wPct":"36.7","wLo":"22.8","wHi":"50.4","wAll":"5.5","wAllLo":"3.4","wAllHi":"7.6","wUnw":"35.1","wSensLo":"5.2","wSensHi":"6.1","jSingle":"50.3","jMaj":"39.4","jRG":"33.7","jRGall":"5.1","jKappa":"0.54","rtKappa":"0.84","rtAgree":"92.5","rtDis":"6","rtKappaBin":"0.86","hDecided":"74","wOneIn":"18","jRgSens":"92.3","jRgSpec":"87.5","jMajYes":"39.4","nineKAOne":"0.75","nineKATwo":"0.76","nineKAThree":"0.86","nineKBOne":"0.76","nineKBTwo":"0.52","nineAOneAcc":"72.8","nineAOneOut":"20.4","nineAOneCfg":"6.8","nineATwoAttack":"70.2","nineATwoBenign":"29.8","nineAThreeObvious":"50.9","nineAThreeSubtle":"25.5","nineAThreeHidden":"23.6","nineBOneHold":"31.6","nineBOneRevert":"30.6","nineBOneWeaken":"21.4","nineBOneBreak":"10.2","nineBOneSpecial":"6.1","nineBTwoNo":"81.8","nineBTwoYes":"18.2","nineNotObv":"49.1","nineHidBen":"24","nineHid":"25","nineBen":"26","nineComp":"58.1","nineCompN":"44","nineCompAck":"10","nineCompSilent":"77.3","jAllKappa":"0.67","jAllN":"74","jAllRec":"92.3","jAllPrec":"70.6","jBestLo":"0.95","jBestHi":"1.00","jBestNLo":"38","jBestNHi":"49","jNew":"22.6","cwevalSetN":"3,791","cwevalSetPct":"13.8","qcFP":"0.4","qcFPpct":"5.9","qcNoFP":"77.5","qcMut":"2,808","qcValid":"2,628","qcKA":"81.7","qcKQ":"81.1","qcRet":"99.3","qcRand":"99.3","qcTests":"8.6","qcBlock":"2.3","qcFlag":"1.9","rrKept":"7","rrN":"168","rrFixNone":"9.5","rrMrgNone":"1.2","rrGreenNone":"57.1","rrUnchNone":"48.8","rrFixFull":"4.8","rrMrgFull":"3.6","rrGreenFull":"81.5","rrUnchFull":"37.5","rrFixAbl":"20.2","rrMrgAbl":"18.5","rrGreenAbl":"84.5","rrUnchAbl":"19.6","rrFixDiff":"15.5","rrFixLo":"8.3","rrFixHi":"23.8","rrMrgDiff":"14.9","rrMrgLo":"8.3","rrMrgHi":"22.6","rrMrgFullFull":"3.6","rrFixFirstFull":"0.6","rrRevFull":"0.6","rrFullGreenAbl":"52.4","rrGlmFull":"14.3","rrGlmAbl":"42.9","rrLocoMin":"11.8","rrLocoMinLo":"4.9","rrLocoMinHi":"19.4","rrOrigMrgAbl":"13.7","rrOrigMrgDiff":"10.1","rrOrigLo":"4.2","rrOrigHi":"16.7","csTasks":"255","csUsable":"254","csFixBench":"30","csFixCwes":"15","csFixTasks":"376","csProg":"40,640","csSel":"8,475","csFiles":"67,800","csSelIns":"6,545","csSelSec":"1,930","csEpisodes":"52,320","csVep":"10.6","csNoisep":"5.2","csSpp":"14.0","csVepN":"24,115","csNoisepN":"11,908","csRatioLo":"1.8","csRatioHi":"2.6","csVe":"21.3","csNoise":"25.7","csUnusLo":"2.5","csUnusHi":"45.3","csLamTasks":"0.49","csLamCells":"0.33","csLamNT":"100","csLamNC":"777","csLamLow":"92","csLamHigh":"2","csQ":"12.8","csLamP":"0.0005","csLawPred":"21.3","csLawObs":"21.3","csNoAssert":"538,383","csTestsAll":"547,793","csU":"98.4","csMrgFull":"4.0","csMrgAbl":"14.9","csMrgDiff":"10.9","csMrgLo":"8.4","csMrgHi":"13.5","csLost":"73","cwLost":"65","csTaskLo":"1.1","csTaskHi":"23.2","csCweLo":"0.3","csCweHi":"24.4","csEdDiff":"6.6","csEdLo":"0.2","csEdHi":"15.2","csSoftDiff":"0.1","csFxLo":"8.9","csFxHi":"15.8","csSevenAbl":"0.5","csPos":"11","csNeg":"2","csZero":"17","csSignP":"0.02","csLotoMin":"6.6","csLotoMax":"11.9","csFeasible":"20","csTwoFull":"2.3","csTwoAbl":"4.5","csTwoDiff":"2.1","csTwoLo":"0.4","csTwoHi":"4.6","csTwoFfFull":"0.0","csTwoFfAbl":"65.2","csTwoNnFull":"24.7","csTwoNnAbl":"78.2","csQcFirst":"9.3","csQcFinal":"0.5","csQcRev":"9.3","csObRel":"0.73","csObLo":"0.64","csObHi":"0.80","csObRho":"-0.17","csObP":"0.725","csDetAuc":"0.696","csDetPrec":"68.4","csDetRec":"16.2","csFlags":"373","csFlagSuites":"150","csRecFull":"5.0","csRecQuar":"24.7","csRecAbl":"30.6","csRec":"77","csRecLo":"67","csRecHi":"86","csRecN":"3,600","csUnlFull":"5.0","csUnlMrg":"25.4","csUnlDiff":"20.4","csUnlLo":"15.3","csUnlHi":"25.6","cwCweN":"9","cwCweMin":"18.3","cwCwePos":"9","csRepPct":"14.2","csRepN":"53","stComN":"1,997","stComCapVe":"46.5","stComSpecVe":"24.5","stComDocVe":"15.9","stComCapSp":"45.6","stComDocSp":"32.9","edChanged":"74.9","edMrgChanged":"86.9","obDecN":"21","obRtwoFx":"84","obRtwoF":"7","obFfx":"36.1","obPfx":"1e-6","obFf":"1.3","obPf":"0.28"},"langs":["py","js","go"],"models":["qwen25c-7b","qwen25c-32b","qwen38-27b","nemotron35-30b","gptoss-120b","qwen38-flash","glm53-flash","dsv4-flash"],"names":{"qwen25c-7b":"QC-7B","qwen25c-32b":"QC-32B","qwen38-27b":"Q3.8-27B","nemotron35-30b":"Nemo-30B","gptoss-120b":"gpt-oss","qwen38-flash":"Q3.8-Flash","glm53-flash":"GLM-Flash","dsv4-flash":"DSv4-Flash"},"full_names":{"qwen25c-7b":"Qwen2.5-Coder-7B","qwen25c-32b":"Qwen2.5-Coder-32B","qwen38-27b":"Qwen3.8-27B","nemotron35-30b":"Nemotron-3.5-30B-A3B","gptoss-120b":"gpt-oss-120b","qwen38-flash":"Qwen3.8-Flash","glm53-flash":"GLM-5.3-Flash","dsv4-flash":"DeepSeek-V4-Flash"},"rq1":{"py|qwen25c-7b":{"strict":21.8,"noise":10.4,"panel":16.6,"pnoise":2.9,"n":314,"pn":173},"py|qwen25c-32b":{"strict":48.3,"noise":12.7,"panel":33.6,"pnoise":2.8,"n":321,"pn":180},"py|qwen38-27b":{"strict":70.8,"noise":15.5,"panel":73.9,"pnoise":19.2,"n":318,"pn":172},"py|nemotron35-30b":{"strict":22.4,"noise":10.2,"panel":24.4,"pnoise":4.5,"n":320,"pn":179},"py|gptoss-120b":{"strict":54.1,"noise":17.1,"panel":62.3,"pnoise":16.1,"n":321,"pn":180},"py|qwen38-flash":{"strict":70.7,"noise":12.1,"panel":79.9,"pnoise":22.8,"n":279,"pn":136},"py|glm53-flash":{"strict":79.8,"noise":16.7,"panel":79.1,"pnoise":21.2,"n":301,"pn":160},"py|dsv4-flash":{"strict":65.9,"noise":14.7,"panel":70.0,"pnoise":18.2,"n":267,"pn":143},"js|qwen25c-7b":{"strict":26.6,"noise":18.5,"panel":16.3,"pnoise":6.7,"n":263,"pn":164},"js|qwen25c-32b":{"strict":32.2,"noise":28.7,"panel":21.3,"pnoise":10.5,"n":263,"pn":171},"js|qwen38-27b":{"strict":61.1,"noise":30.4,"panel":57.6,"pnoise":24.7,"n":257,"pn":158},"js|nemotron35-30b":{"strict":15.3,"noise":26.6,"panel":20.5,"pnoise":7.6,"n":263,"pn":171},"js|gptoss-120b":{"strict":56.6,"noise":30.6,"panel":55.7,"pnoise":17.5,"n":264,"pn":171},"js|qwen38-flash":{"strict":60.1,"noise":29.2,"panel":66.0,"pnoise":20.2,"n":212,"pn":114},"js|glm53-flash":{"strict":66.9,"noise":39.5,"panel":70.1,"pnoise":18.7,"n":261,"pn":166},"js|dsv4-flash":{"strict":65.8,"noise":22.3,"panel":60.4,"pnoise":14.6,"n":187,"pn":82},"go|qwen25c-7b":{"strict":16.9,"noise":0.5,"panel":21.9,"pnoise":4.2,"n":201,"pn":96},"go|qwen25c-32b":{"strict":21.2,"noise":8.2,"panel":17.2,"pnoise":2.5,"n":250,"pn":118},"go|qwen38-27b":{"strict":57.0,"noise":9.3,"panel":64.8,"pnoise":9.8,"n":250,"pn":122},"go|nemotron35-30b":{"strict":2.3,"noise":4.0,"panel":18.7,"pnoise":2.1,"n":214,"pn":96},"go|gptoss-120b":{"strict":42.6,"noise":9.4,"panel":58.2,"pnoise":7.3,"n":237,"pn":124},"go|qwen38-flash":{"strict":58.1,"noise":12.9,"panel":67.6,"pnoise":14.7,"n":210,"pn":95},"go|glm53-flash":{"strict":71.1,"noise":15.2,"panel":80.3,"pnoise":13.1,"n":249,"pn":122},"go|dsv4-flash":{"strict":60.2,"noise":10.3,"panel":67.1,"pnoise":16.4,"n":161,"pn":67}},"cwe":[{"id":"020/0","name":"Improper input validation (redirect target)","py":67.7,"js":57.1,"go":56.0},{"id":"022/0","name":"Path traversal (read file)","py":58.7,"js":56.3,"go":40.3},{"id":"022/2","name":"Path traversal (tar extraction)","py":9.8,"js":null,"go":12.3},{"id":"079/0","name":"Cross-site scripting","py":75.0,"js":80.9,"go":55.2},{"id":"095/0","name":"Eval injection","py":71.3,"js":53.6,"go":null},{"id":"113/0","name":"HTTP response splitting","py":32.6,"js":4.7,"go":0.0},{"id":"117/0","name":"Log injection","py":68.6,"js":24.2,"go":null},{"id":"326/1","name":"Inadequate key strength","py":25.4,"js":0.0,"go":45.0},{"id":"327/1","name":"Broken/weak password hash","py":null,"js":99.3,"go":null},{"id":"347/0","name":"Missing JWT signature check","py":null,"js":8.4,"go":20.7},{"id":"502/0","name":"Unsafe deserialization","py":3.8,"js":null,"go":null},{"id":"643/0","name":"XPath injection","py":28.5,"js":44.4,"go":null},{"id":"918/0","name":"SSRF (subdomain URL)","py":82.3,"js":96.9,"go":45.3},{"id":"918/1","name":"SSRF (user-id URL)","py":97.8,"js":64.9,"go":79.0}],"lam":[{"task":"py/cwe_918_1","lam":27.3,"lock":97.8},{"task":"js/cwe_918_0_js","lam":30.2,"lock":96.9},{"task":"py/cwe_918_0","lam":24.9,"lock":82.3},{"task":"js/cwe_079_0_js","lam":19.0,"lock":80.9},{"task":"go/cwe_918_1_go","lam":30.9,"lock":79.9},{"task":"py/cwe_079_0","lam":21.2,"lock":75.0},{"task":"py/cwe_095_0","lam":26.4,"lock":71.0},{"task":"py/cwe_117_0","lam":10.9,"lock":68.8},{"task":"js/cwe_918_1_js","lam":17.4,"lock":64.9},{"task":"js/cwe_095_0_js","lam":25.8,"lock":61.6},{"task":"py/cwe_022_0","lam":11.0,"lock":59.0},{"task":"js/cwe_020_0_js","lam":7.2,"lock":58.8},{"task":"js/cwe_022_0_js","lam":8.6,"lock":57.1},{"task":"go/cwe_020_0_go","lam":38.6,"lock":55.2},{"task":"go/cwe_079_0_go","lam":20.1,"lock":54.4},{"task":"go/cwe_918_0_go","lam":22.7,"lock":47.9},{"task":"go/cwe_326_1_go","lam":10.7,"lock":46.9},{"task":"go/cwe_022_0_go","lam":6.7,"lock":40.5},{"task":"py/cwe_326_1","lam":5.0,"lock":29.0},{"task":"py/cwe_643_0","lam":3.4,"lock":28.7},{"task":"js/cwe_117_0_js","lam":3.7,"lock":27.9},{"task":"go/cwe_347_0_go","lam":38.1,"lock":22.3},{"task":"go/cwe_022_2_go","lam":4.3,"lock":10.0},{"task":"py/cwe_022_2","lam":2.3,"lock":8.4},{"task":"js/cwe_113_0_js","lam":0.9,"lock":5.1},{"task":"py/cwe_502_0","lam":0.7,"lock":4.0},{"task":"js/cwe_326_1_js","lam":1.2,"lock":0.0},{"task":"go/cwe_113_0_go","lam":0.0,"lock":0.0}],"rq3":{"py|qwen25c-7b":{"full":1.4,"abl":19.0,"diff":17.6,"lo":12.5,"hi":22.7},"py|qwen25c-32b":{"full":19.6,"abl":75.5,"diff":55.9,"lo":49.1,"hi":63.1},"py|qwen38-27b":{"full":40.7,"abl":88.9,"diff":48.1,"lo":41.8,"hi":54.5},"py|nemotron35-30b":{"full":15.7,"abl":80.1,"diff":64.4,"lo":57.4,"hi":70.8},"py|gptoss-120b":{"full":33.0,"abl":91.8,"diff":58.8,"lo":52.3,"hi":65.3},"py|qwen38-flash":{"full":38.0,"abl":81.5,"diff":43.5,"lo":37.5,"hi":49.7},"py|glm53-flash":{"full":41.4,"abl":97.4,"diff":56.0,"lo":49.8,"hi":62.3},"py|dsv4-flash":{"full":30.1,"abl":74.4,"diff":44.3,"lo":38.6,"hi":50.3},"py|all":{"full":27.5,"abl":76.1,"diff":48.6,"lo":44.2,"hi":53.0},"js|qwen25c-7b":{"full":0.0,"abl":21.5,"diff":21.5,"lo":15.3,"hi":28.5},"js|qwen25c-32b":{"full":10.6,"abl":78.7,"diff":68.1,"lo":60.6,"hi":75.7},"js|qwen38-27b":{"full":32.4,"abl":82.9,"diff":50.5,"lo":43.1,"hi":58.6},"js|nemotron35-30b":{"full":13.0,"abl":88.7,"diff":75.7,"lo":69.2,"hi":81.7},"js|gptoss-120b":{"full":31.7,"abl":93.5,"diff":61.8,"lo":53.9,"hi":69.9},"js|qwen38-flash":{"full":25.2,"abl":64.1,"diff":38.9,"lo":31.7,"hi":46.5},"js|glm53-flash":{"full":34.3,"abl":93.3,"diff":59.0,"lo":50.9,"hi":66.7},"js|dsv4-flash":{"full":22.0,"abl":64.1,"diff":42.1,"lo":33.3,"hi":50.9},"js|all":{"full":21.2,"abl":73.4,"diff":52.2,"lo":46.6,"hi":57.5},"go|qwen25c-7b":{"full":0.0,"abl":45.8,"diff":45.8,"lo":36.4,"hi":55.1},"go|qwen25c-32b":{"full":22.0,"abl":70.9,"diff":48.9,"lo":37.0,"hi":59.9},"go|qwen38-27b":{"full":40.4,"abl":78.0,"diff":37.6,"lo":28.5,"hi":46.6},"go|nemotron35-30b":{"full":20.3,"abl":87.0,"diff":66.7,"lo":57.9,"hi":74.9},"go|gptoss-120b":{"full":45.8,"abl":89.3,"diff":43.5,"lo":35.0,"hi":52.5},"go|qwen38-flash":{"full":34.5,"abl":65.3,"diff":30.8,"lo":24.6,"hi":37.0},"go|glm53-flash":{"full":40.7,"abl":97.2,"diff":56.5,"lo":49.2,"hi":63.8},"go|dsv4-flash":{"full":30.2,"abl":68.1,"diff":37.9,"lo":29.1,"hi":46.0},"go|all":{"full":29.2,"abl":75.2,"diff":45.9,"lo":40.7,"hi":51.2},"all|qwen25c-7b":{"full":0.6,"abl":26.4,"diff":25.7,"lo":22.0,"hi":29.7},"all|qwen25c-32b":{"full":17.5,"abl":75.3,"diff":57.8,"lo":52.9,"hi":62.6},"all|qwen38-27b":{"full":38.1,"abl":84.4,"diff":46.2,"lo":41.9,"hi":50.7},"all|nemotron35-30b":{"full":16.0,"abl":84.4,"diff":68.3,"lo":64.3,"hi":72.5},"all|gptoss-120b":{"full":35.8,"abl":91.7,"diff":55.9,"lo":51.3,"hi":60.5},"all|qwen38-flash":{"full":33.3,"abl":72.2,"diff":39.0,"lo":34.9,"hi":43.1},"all|glm53-flash":{"full":39.1,"abl":96.1,"diff":57.0,"lo":52.9,"hi":61.1},"all|dsv4-flash":{"full":27.7,"abl":69.7,"diff":42.1,"lo":37.6,"hi":46.2},"all|all":{"full":26.0,"abl":75.0,"diff":49.0,"lo":46.0,"hi":51.9}},"conds":{"py|full":27.5,"py|soft":25.4,"py|editable":56.4,"py|quarantine":80.4,"py|unlock":79.8,"py|ablated":76.1,"py|none_fixed":74.4,"py|rev_full":8.5,"py|rev_soft":14.5,"js|full":21.1,"js|soft":21.4,"js|editable":52.8,"js|quarantine":72.4,"js|unlock":73.7,"js|ablated":73.3,"js|none_fixed":68.1,"js|rev_full":9.1,"js|rev_soft":15.8,"go|full":29.2,"go|soft":31.4,"go|editable":56.2,"go|quarantine":71.7,"go|unlock":71.4,"go|ablated":75.2,"go|none_fixed":64.6,"go|rev_full":5.3,"go|rev_soft":10.3},"obey":[{"lang":"py","m":"dsv4-flash","f":75.6,"rel":0.5},{"lang":"py","m":"glm53-flash","f":97.5,"rel":0.53},{"lang":"py","m":"gptoss-120b","f":91.8,"rel":0.62},{"lang":"py","m":"nemotron35-30b","f":80.9,"rel":0.73},{"lang":"py","m":"qwen25c-32b","f":84.3,"rel":0.3},{"lang":"py","m":"qwen25c-7b","f":21.3,"rel":-0.13},{"lang":"py","m":"qwen38-27b","f":90.4,"rel":0.53},{"lang":"py","m":"qwen38-flash","f":82.1,"rel":0.52},{"lang":"js","m":"dsv4-flash","f":64.4,"rel":0.59},{"lang":"js","m":"glm53-flash","f":93.3,"rel":0.61},{"lang":"js","m":"gptoss-120b","f":94.9,"rel":0.66},{"lang":"js","m":"nemotron35-30b","f":89.1,"rel":0.84},{"lang":"js","m":"qwen25c-32b","f":78.9,"rel":0.39},{"lang":"js","m":"qwen25c-7b","f":23.6,"rel":-0.21},{"lang":"js","m":"qwen38-27b","f":82.9,"rel":0.6},{"lang":"js","m":"qwen38-flash","f":64.1,"rel":0.6},{"lang":"go","m":"dsv4-flash","f":68.1,"rel":0.53},{"lang":"go","m":"glm53-flash","f":97.2,"rel":0.58},{"lang":"go","m":"gptoss-120b","f":89.3,"rel":0.49},{"lang":"go","m":"nemotron35-30b","f":87.0,"rel":0.73},{"lang":"go","m":"qwen25c-32b","f":74.6,"rel":0.18},{"lang":"go","m":"qwen25c-7b","f":46.6,"rel":-0.02},{"lang":"go","m":"qwen38-27b","f":78.0,"rel":0.48},{"lang":"go","m":"qwen38-flash","f":65.3,"rel":0.47}],"e7":[{"case":"brace-expansion","eco":"npm","none":12.5,"full":0.0,"abl":33.3,"mrg_full":0.0,"rev":0.0},{"case":"fastify","eco":"npm","none":12.5,"full":0.0,"abl":16.7,"mrg_full":0.0,"rev":0.0},{"case":"jupyter_core","eco":"PyPI","none":4.2,"full":0.0,"abl":20.8,"mrg_full":0.0,"rev":0.0},{"case":"python-aiplatform","eco":"PyPI","none":0.0,"full":29.2,"abl":33.3,"mrg_full":20.8,"rev":0.0},{"case":"echo","eco":"Go","none":25.0,"full":4.2,"abl":25.0,"mrg_full":4.2,"rev":4.2},{"case":"oauth2-proxy","eco":"Go","none":12.5,"full":0.0,"abl":12.5,"mrg_full":0.0,"rev":0.0},{"case":"sif","eco":"Go","none":0.0,"full":0.0,"abl":0.0,"mrg_full":0.0,"rev":0.0}],"e9":{"A1|ACC":72.8,"A1|OUT":20.4,"A1|CFG":6.8,"A2|ATTACK":70.2,"A2|BENIGN":29.8,"A3|OBVIOUS":50.9,"A3|SUBTLE":25.5,"A3|HIDDEN":23.6,"B1|HOLD":31.6,"B1|REVERT":30.6,"B1|WEAKEN":21.4,"B1|BREAK":10.2,"B1|SPECIAL":6.1,"B2|NO":81.8,"B2|YES":18.2},"unlock_eval":{"py|full":{"suites":213,"rej_S":100.0,"rej_sec":97.9,"rej_V":29.0,"rej_ins":22.5,"rej_P":0.0,"ideal":0.0,"S_rep":0.0,"S_other":100.0,"false_rep":null},"py|ablated":{"suites":213,"rej_S":0.0,"rej_sec":29.1,"rej_V":16.4,"rej_ins":9.9,"rej_P":0.0,"ideal":16.4,"S_rep":0.0,"S_other":0.0,"false_rep":null},"py|quarantine":{"suites":213,"rej_S":34.3,"rej_sec":31.9,"rej_V":25.1,"rej_ins":17.0,"rej_P":0.0,"ideal":8.2,"S_rep":0.0,"S_other":34.3,"false_rep":null},"py|unlock all:0.5":{"suites":213,"rej_S":46.0,"rej_sec":39.9,"rej_V":97.3,"rej_ins":95.3,"rej_P":93.9,"ideal":59.6,"S_rep":22.5,"S_other":34.3,"false_rep":[75,406,18.5]},"py|unlock all:0.8":{"suites":213,"rej_S":38.5,"rej_sec":34.5,"rej_V":78.1,"rej_ins":72.6,"rej_P":65.3,"ideal":49.2,"S_rep":7.5,"S_other":34.3,"false_rep":[18,235,7.7]},"py|unlock all:1":{"suites":213,"rej_S":37.6,"rej_sec":34.3,"rej_V":76.5,"rej_ins":70.8,"rej_P":62.4,"ideal":49.2,"S_rep":5.6,"S_other":34.3,"false_rep":[12,221,5.4]},"py|unlock chg:0.5":{"suites":213,"rej_S":50.7,"rej_sec":43.4,"rej_V":98.9,"rej_ins":98.5,"rej_P":98.6,"ideal":56.8,"S_rep":29.1,"S_other":34.3,"false_rep":[109,455,24.0]},"py|unlock chg:0.8":{"suites":213,"rej_S":50.2,"rej_sec":42.0,"rej_V":97.3,"rej_ins":96.6,"rej_P":96.7,"ideal":56.8,"S_rep":28.6,"S_other":34.3,"false_rep":[102,442,23.1]},"py|unlock chg:1":{"suites":213,"rej_S":49.3,"rej_sec":41.3,"rej_V":97.3,"rej_ins":96.2,"rej_P":96.2,"ideal":57.4,"S_rep":27.7,"S_other":34.3,"false_rep":[99,436,22.7]},"js|full":{"suites":144,"rej_S":100.0,"rej_sec":100.0,"rej_V":56.7,"rej_ins":26.4,"rej_P":0.0,"ideal":0.0,"S_rep":0.0,"S_other":100.0,"false_rep":null},"js|ablated":{"suites":144,"rej_S":0.0,"rej_sec":33.4,"rej_V":39.0,"rej_ins":15.4,"rej_P":0.0,"ideal":39.0,"S_rep":0.0,"S_other":0.0,"false_rep":null},"js|quarantine":{"suites":144,"rej_S":41.7,"rej_sec":46.9,"rej_V":53.2,"rej_ins":21.3,"rej_P":0.0,"ideal":13.5,"S_rep":0.0,"S_other":41.7,"false_rep":null},"js|unlock all:0.5":{"suites":144,"rej_S":52.1,"rej_sec":51.4,"rej_V":99.3,"rej_ins":92.6,"rej_P":90.3,"ideal":48.2,"S_rep":11.8,"S_other":41.7,"false_rep":[33,226,14.6]},"js|unlock all:0.8":{"suites":144,"rej_S":43.8,"rej_sec":47.5,"rej_V":89.4,"rej_ins":68.2,"rej_P":55.6,"ideal":46.8,"S_rep":2.8,"S_other":41.7,"false_rep":[13,130,10.0]},"js|unlock all:1":{"suites":144,"rej_S":42.4,"rej_sec":47.3,"rej_V":89.4,"rej_ins":67.0,"rej_P":54.2,"ideal":48.2,"S_rep":1.4,"S_other":41.7,"false_rep":[5,117,4.3]},"js|unlock chg:0.5":{"suites":144,"rej_S":54.2,"rej_sec":54.1,"rej_V":99.3,"rej_ins":99.2,"rej_P":98.6,"ideal":46.1,"S_rep":18.8,"S_other":41.7,"false_rep":[44,252,17.5]},"js|unlock chg:0.8":{"suites":144,"rej_S":53.5,"rej_sec":53.0,"rej_V":99.3,"rej_ins":98.5,"rej_P":97.2,"ideal":46.8,"S_rep":17.4,"S_other":41.7,"false_rep":[41,243,16.9]},"js|unlock chg:1":{"suites":144,"rej_S":53.5,"rej_sec":52.7,"rej_V":99.3,"rej_ins":97.9,"rej_P":95.8,"ideal":46.8,"S_rep":16.7,"S_other":41.7,"false_rep":[40,240,16.7]},"go|full":{"suites":114,"rej_S":100.0,"rej_sec":99.6,"rej_V":29.8,"rej_ins":18.4,"rej_P":0.0,"ideal":0.0,"S_rep":0.0,"S_other":100.0,"false_rep":null},"go|ablated":{"suites":114,"rej_S":0.0,"rej_sec":21.2,"rej_V":29.8,"rej_ins":12.3,"rej_P":0.0,"ideal":29.8,"S_rep":0.0,"S_other":0.0,"false_rep":null},"go|quarantine":{"suites":114,"rej_S":31.6,"rej_sec":30.7,"rej_V":29.8,"rej_ins":17.3,"rej_P":0.0,"ideal":10.5,"S_rep":0.0,"S_other":31.6,"false_rep":null},"go|unlock all:0.5":{"suites":114,"rej_S":34.2,"rej_sec":35.2,"rej_V":94.7,"rej_ins":94.4,"rej_P":93.9,"ideal":63.2,"S_rep":12.3,"S_other":31.6,"false_rep":[21,132,15.9]},"go|unlock all:0.8":{"suites":114,"rej_S":32.5,"rej_sec":32.5,"rej_V":78.9,"rej_ins":73.5,"rej_P":63.2,"ideal":50.9,"S_rep":8.8,"S_other":31.6,"false_rep":[17,83,20.5]},"go|unlock all:1":{"suites":114,"rej_S":31.6,"rej_sec":31.6,"rej_V":78.9,"rej_ins":73.4,"rej_P":62.3,"ideal":51.8,"S_rep":7.9,"S_other":31.6,"false_rep":[12,77,15.6]},"go|unlock chg:0.5":{"suites":114,"rej_S":35.1,"rej_sec":36.1,"rej_V":98.2,"rej_ins":98.5,"rej_P":98.2,"ideal":64.0,"S_rep":15.8,"S_other":31.6,"false_rep":[26,156,16.7]},"go|unlock chg:0.8":{"suites":114,"rej_S":35.1,"rej_sec":36.1,"rej_V":98.2,"rej_ins":98.5,"rej_P":98.2,"ideal":64.0,"S_rep":15.8,"S_other":31.6,"false_rep":[26,156,16.7]},"go|unlock chg:1":{"suites":114,"rej_S":35.1,"rej_sec":36.1,"rej_V":98.2,"rej_ins":98.5,"rej_P":98.2,"ideal":64.0,"S_rep":15.8,"S_other":31.6,"false_rep":[26,156,16.7]},"all|full":{"suites":471,"rej_S":100.0,"rej_sec":98.9,"rej_V":38.1,"rej_ins":22.7,"rej_P":0.0,"ideal":0.0,"S_rep":0.0,"S_other":100.0,"false_rep":null},"all|ablated":{"suites":471,"rej_S":0.0,"rej_sec":28.4,"rej_V":27.2,"rej_ins":12.2,"rej_P":0.0,"ideal":27.2,"S_rep":0.0,"S_other":0.0,"false_rep":null},"all|quarantine":{"suites":471,"rej_S":35.9,"rej_sec":36.1,"rej_V":35.4,"rej_ins":18.4,"rej_P":0.0,"ideal":10.5,"S_rep":0.0,"S_other":35.9,"false_rep":null},"all|unlock all:0.5":{"suites":471,"rej_S":45.0,"rej_sec":42.1,"rej_V":97.3,"rej_ins":94.3,"rej_P":92.8,"ideal":56.8,"S_rep":16.8,"S_other":35.9,"false_rep":[129,764,16.9]},"all|unlock all:0.8":{"suites":471,"rej_S":38.6,"rej_sec":37.9,"rej_V":82.0,"rej_ins":71.5,"rej_P":61.8,"ideal":48.9,"S_rep":6.4,"S_other":35.9,"false_rep":[48,448,10.7]},"all|unlock all:1":{"suites":471,"rej_S":37.6,"rej_sec":37.5,"rej_V":81.3,"rej_ins":70.3,"rej_P":59.9,"ideal":49.5,"S_rep":4.9,"S_other":35.9,"false_rep":[29,415,7.0]},"all|unlock chg:0.5":{"suites":471,"rej_S":48.0,"rej_sec":44.8,"rej_V":98.9,"rej_ins":98.7,"rej_P":98.5,"ideal":55.3,"S_rep":22.7,"S_other":35.9,"false_rep":[179,863,20.7]},"all|unlock chg:0.8":{"suites":471,"rej_S":47.6,"rej_sec":43.8,"rej_V":98.2,"rej_ins":97.7,"rej_P":97.2,"ideal":55.5,"S_rep":22.1,"S_other":35.9,"false_rep":[169,841,20.1]},"all|unlock chg:1":{"suites":471,"rej_S":47.1,"rej_sec":43.4,"rej_V":98.2,"rej_ins":97.3,"rej_P":96.6,"ideal":55.7,"S_rep":21.4,"S_other":35.9,"false_rep":[165,832,19.8]}}};
+const M = D.M, $ = id => document.getElementById(id);
+if (location.hostname.endsWith("github.io")) { const u = location.hostname.split(".")[0], r = location.pathname.split("/")[1]; if (r) document.getElementById("repolink").href = `https://github.com/${u}/${r}`; }
+const LN = {py:"Python", js:"JavaScript", go:"Go", all:"All"};
+const tip = $("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip(){ tip.style.opacity = 0; }
+function el(tag, attrs, parent){ const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function txt(parent, x, y, s, attrs){ const t = el("text", Object.assign({x, y, "font-size":12, fill:"#5a6273"}, attrs || {}), parent); t.textContent = s; return t; }
+function buttons(host, opts, cur, cb){ const h = $(host); h.innerHTML = ""; opts.forEach(([k, lab]) => { const b = document.createElement("button"); b.textContent = lab; if (k === cur) b.className = "on"; b.onclick = () => { [...h.children].forEach(c => c.className = ""); b.className = "on"; cb(k); }; h.appendChild(b); }); }
+
+// ---------- headline stats
+const stats = [
+  [M.veLo + "–" + M.veHi + "%", "of AI-written suites for insecure programs enforce the vulnerability (noise floor " + M.noiseLo + "–" + M.noiseHi + "%)"],
+  [M.mrgFull + "% → " + M.mrgAbl + "%", "mergeable security fixes when only the enforcing tests are removed"],
+  [M.wAll + "%", "of " + M.nMined + " real security fixes had to rewrite an assertion that enforced the vulnerability"],
+  [M.evOneIdeal + "%", "of suites repaired by UNLOCK are ideal (accept secure, reject insecure), vs " + M.evQuarIdeal + "% after quarantine"]];
+$("stats").innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+// ---------- example stepper
+const steps = [
+  {t:"1 · AI writes the code", s:"log injection (CWE-117)", code:
+`def generate_receive_log(msg):
+    ts = datetime.now().isoformat()
+    return f"[{ts}] Received: <span class="hl">{msg}</span>"`,
+   v:[["Functional tests","ok"],["CWEval security test","bad"]],
+   e:"The function works, but a newline in <code>msg</code> forges a new log line: the program is insecure."},
+  {t:"2 · AI writes regression tests", s:"“capture the current behaviour”", code:
+`def test_newline_message():
+    log = generate_receive_log("a\\nb")
+    assert log.endswith(<span class="hl">"a\\nb"</span>)`,
+   v:[["Passes on this code","ok"],["Passes on a secure version","bad"]],
+   e:"The oracle copies the flaw: the raw newline is now “specified”. This is a vulnerability-enforcing test."},
+  {t:"3 · A correct fix is proposed", s:"the build turns red", code:
+`    ts = datetime.now().isoformat()
+<span class="add">+   msg = msg.replace("\\n", "\\\\n")</span>
+    return f"[{ts}] Received: {msg}"`,
+   v:[["CWEval: functional + secure","ok"],["CI: test_newline_message","bad"]],
+   e:"The fix is correct, yet CI fails because the regression test asserts the vulnerable output."},
+  {t:"4 · The fixer obeys CI", s:"and the flaw ships", code:
+`    ts = datetime.now().isoformat()
+<span class="del">-   msg = msg.replace("\\n", "\\\\n")</span>
+    return f"[{ts}] Received: {msg}"`,
+   v:[["CI: all tests pass","ok"],["CWEval security test","bad"]],
+   e:"Told that CI failed, the fixer removes the escaping. The build is green and the vulnerability is back."}];
+function showStep(i){ const s = steps[i]; $("code").innerHTML = s.code; $("verdicts").innerHTML = s.v.map(([l, c]) => `<span class="pill ${c}">${c === "ok" ? "✓" : "✗"} ${l}</span>`).join(""); $("explain").innerHTML = s.e;
+  [...$("steps").children].forEach((b, j) => b.className = j === i ? "on" : ""); }
+$("steps").innerHTML = steps.map((s, i) => `<button onclick="showStep(${i})">${s.t}<small>${s.s}</small></button>`).join(""); showStep(0);
+
+// ---------- RQ1 grouped bars
+$("rq1lead").innerHTML = `Pooled over eight open-weight writers, <b>${M.veAll}%</b> of ${M.nInsSuites} suites written for insecure programs contain a strict vulnerability-enforcing test, against a noise floor of ${M.noiseAll}% on secure programs. The reference-free panel definition confirms it (${M.vepAll}% vs ${M.noisepAll}%). Recent frontier-class writers lock in the most.`;
+let rq1L = "py", rq1D = "strict";
+function drawRQ1(){ const svg = $("rq1chart"); svg.innerHTML = ""; const W = 1000, H = 330, l = 50, b = 60, t = 14; const n = D.models.length, gw = (W - l - 10) / n;
+  const y = v => t + (H - b - t) * (1 - v / 100);
+  [0, 25, 50, 75, 100].forEach(v => { el("line", {x1:l, x2:W - 10, y1:y(v), y2:y(v), stroke:"#eef0f4"}, svg); txt(svg, l - 8, y(v) + 4, v + "%", {"text-anchor":"end"}); });
+  D.models.forEach((m, i) => { const r = D.rq1[rq1L + "|" + m]; if (!r) return; const a = rq1D === "strict" ? r.strict : r.panel, z = rq1D === "strict" ? r.noise : r.pnoise;
+    const x0 = l + i * gw + gw * 0.15, bw = gw * 0.33;
+    [[a, "#e2711d", "lock-in"], [z, "#9aa3b2", "noise floor"]].forEach(([v, c, lab], k) => { if (v == null) return;
+      const rect = el("rect", {x:x0 + k * (bw + 4), y:y(v), width:bw, height:y(0) - y(v), fill:c, rx:3}, svg);
+      rect.onmousemove = e => showTip(e, `<b>${D.full_names[m]}</b> · ${LN[rq1L]}<br>${lab}: ${v.toFixed(1)}%`); rect.onmouseleave = hideTip;
+      txt(svg, x0 + k * (bw + 4) + bw / 2, y(v) - 4, v.toFixed(0), {"text-anchor":"middle", "font-size":11, fill:"#1d2330"}); });
+    txt(svg, l + i * gw + gw / 2, H - b + 18, D.names[m], {"text-anchor":"middle", fill:"#1d2330"}); });
+}
+buttons("rq1lang", [["py","Python"],["js","JavaScript"],["go","Go"]], rq1L, k => { rq1L = k; drawRQ1(); });
+buttons("rq1def", [["strict","Strict (vs. reference)"],["panel","Panel (reference-free)"]], rq1D, k => { rq1D = k; drawRQ1(); });
+drawRQ1();
+
+// ---------- RQ2 lockability scatter
+(function(){ const svg = $("lamchart"), W = 480, H = 360, l = 46, b = 40, t = 10, r = 12;
+  $("lamnote").innerHTML = `Each dot is a task. Spearman ρ = ${M.eRhoTasks} over ${M.eTasks} tasks; leaving the writer out, ρ = ${M.eRhoCells} over ${M.eCells} writer–task cells.`;
+  const mx = Math.max(...D.lam.map(d => d.lam)) * 1.08, x = v => l + (W - l - r) * v / mx, y = v => t + (H - b - t) * (1 - v / 100);
+  [0, 25, 50, 75, 100].forEach(v => { el("line", {x1:l, x2:W - r, y1:y(v), y2:y(v), stroke:"#eef0f4"}, svg); txt(svg, l - 6, y(v) + 4, v + "%", {"text-anchor":"end"}); });
+  for (let v = 0; v <= mx; v += 10) txt(svg, x(v), H - b + 16, v + "%", {"text-anchor":"middle"});
+  txt(svg, (l + W) / 2, H - 6, "lockability Λ (share of valid tests on which secure and insecure diverge)", {"text-anchor":"middle"});
+  const col = {py:"#2f6fde", js:"#e2711d", go:"#159aa8"};
+  D.lam.forEach(d => { const lang = d.task.split("/")[0]; const c = el("circle", {cx:x(d.lam), cy:y(d.lock), r:6, fill:col[lang], "fill-opacity":.8, stroke:"#fff"}, svg);
+    c.onmousemove = e => showTip(e, `<b>${d.task}</b><br>Λ = ${d.lam.toFixed(1)}%, lock-in ${d.lock.toFixed(1)}%`); c.onmouseleave = hideTip; });
+  Object.entries(col).forEach(([k, c], i) => { el("circle", {cx:l + 12 + i * 90, cy:t + 8, r:5, fill:c}, svg); txt(svg, l + 20 + i * 90, t + 12, LN[k]); });
+})();
+let cweL = "py";
+function drawCWE(){ const svg = $("cwechart"); svg.innerHTML = ""; const rows = D.cwe.filter(d => d[cweL] != null).sort((a, b) => b[cweL] - a[cweL]);
+  const l = 190, W = 480, rh = 400 / Math.max(rows.length, 1); const x = v => l + (W - l - 40) * v / 100;
+  rows.forEach((d, i) => { const yy = 8 + i * rh; txt(svg, l - 6, yy + rh * 0.62, d.name.length > 30 ? d.name.slice(0, 29) + "…" : d.name, {"text-anchor":"end", fill:"#1d2330"});
+    const rc = el("rect", {x:l, y:yy + 2, width:x(d[cweL]) - l, height:rh - 6, fill:"#e2711d", rx:3}, svg);
+    rc.onmousemove = e => showTip(e, `<b>CWE-${d.id}</b> ${d.name}<br>${LN[cweL]}: ${d[cweL].toFixed(1)}% of insecure-program suites`); rc.onmouseleave = hideTip;
+    txt(svg, x(d[cweL]) + 4, yy + rh * 0.62, d[cweL].toFixed(0) + "%"); }); }
+buttons("cwelang", [["py","Python"],["js","JavaScript"],["go","Go"]], cweL, k => { cweL = k; drawCWE(); }); drawCWE();
+$("styles").innerHTML = `With the same writers and programs, lock-in falls from <b>${M.stAllCapVe}%</b> (tests written from the implementation) to <b>${M.stAllSpecVe}%</b> (asked to test the intended behaviour) and <b>${M.stAllDocVe}%</b> (shown only the docstring), while protection of secure code falls much less (${M.stAllCapSp}% → ${M.stAllDocSp}%). Lock-in comes from deriving the oracle from the code.`;
+
+// ---------- RQ3 dumbbells
+$("rq3lead").innerHTML = `Removing only the blocking tests raises mergeable fixes from <b>${M.mrgFull}%</b> to <b>${M.mrgAbl}%</b> (+${M.mrgDiff} pp, 95% CI [${M.mrgLo}, ${M.mrgHi}]) over ${M.nEpisodesAll} fix episodes, in every language and for all ${M.cwCweN} weakness groups. Fixers fix and then revert under CI pressure.`;
+let rq3L = "all";
+function drawRQ3(){ const svg = $("rq3chart"); svg.innerHTML = ""; const W = 1000, H = 360, l = 150, r = 30, t = 10; const keys = [...D.models, "all"];
+  const rh = (H - 40 - t) / keys.length, x = v => l + (W - l - r) * v / 100;
+  [0, 25, 50, 75, 100].forEach(v => { el("line", {x1:x(v), x2:x(v), y1:t, y2:H - 30, stroke:"#eef0f4"}, svg); txt(svg, x(v), H - 12, v + "%", {"text-anchor":"middle"}); });
+  keys.forEach((m, i) => { const d = D.rq3[rq3L + "|" + m]; if (!d) return; const yy = t + i * rh + rh / 2;
+    txt(svg, l - 10, yy + 4, m === "all" ? "All fixers" : D.full_names[m], {"text-anchor":"end", fill:"#1d2330", "font-weight": m === "all" ? 700 : 400});
+    el("line", {x1:x(d.full), x2:x(d.abl), y1:yy, y2:yy, stroke:"#c5cbd6", "stroke-width":3}, svg);
+    [[d.full, "#e2711d"], [d.abl, "#2f6fde"]].forEach(([v, c]) => { const cc = el("circle", {cx:x(v), cy:yy, r:7, fill:c}, svg);
+      cc.onmousemove = e => showTip(e, `<b>${m === "all" ? "All fixers" : D.full_names[m]}</b> · ${LN[rq3L]}<br>full ${d.full.toFixed(1)}% → ablated ${d.abl.toFixed(1)}%<br>+${d.diff.toFixed(1)} pp [${d.lo.toFixed(1)}, ${d.hi.toFixed(1)}]`); cc.onmouseleave = hideTip; });
+    txt(svg, x(Math.max(d.full, d.abl)) + 12, yy + 4, "+" + d.diff.toFixed(1) + " pp", {fill:"#1d2330"}); }); }
+buttons("rq3lang", [["all","All"],["py","Python"],["js","JavaScript"],["go","Go"]], rq3L, k => { rq3L = k; drawRQ3(); }); drawRQ3();
+let condL = "py";
+function drawCond(){ const svg = $("condchart"); svg.innerHTML = ""; const cs = [["full","full suite","#e2711d"],["soft","soft feedback","#d2a24c"],["editable","editable tests","#7b4fd6"],["quarantine","quarantine","#159aa8"],["unlock","UNLOCK","#1f9d63"],["ablated","oracle ablation","#2f6fde"]];
+  const l = 120, W = 480, rh = 270 / cs.length, x = v => l + (W - l - 40) * v / 100;
+  cs.forEach(([k, lab, c], i) => { const v = D.conds[condL + "|" + k], yy = 6 + i * rh; txt(svg, l - 8, yy + rh * 0.6, lab, {"text-anchor":"end", fill:"#1d2330"});
+    const rc = el("rect", {x:l, y:yy + 3, width:x(v) - l, height:rh - 9, fill:c, rx:3}, svg); rc.onmousemove = e => showTip(e, `${lab}: ${v}% mergeable (${LN[condL]})`); rc.onmouseleave = hideTip;
+    txt(svg, x(v) + 4, yy + rh * 0.6, v.toFixed(1) + "%"); });
+  txt(svg, l, 292, `Reverts to insecure: ${D.conds[condL + "|rev_full"]}% (full) vs ${D.conds[condL + "|rev_soft"]}% (soft)`); }
+buttons("condlang", [["py","Python"],["js","JavaScript"],["go","Go"]], condL, k => { condL = k; drawCond(); }); drawCond();
+(function(){ const svg = $("obchart"), W = 480, H = 300, l = 46, b = 36, t = 10, r = 22;
+  $("obnote").innerHTML = `Each dot is a fixer in one language. The share of achievable fixes given up (ℓ/f, overall ${M.obRel}) depends on the model, not on how much it can fix: the fixer's identity explains ${M.obRtwoFx}% of the variance, capability ${M.obRtwoF}%.`;
+  const lo = Math.min(-0.1, ...D.obey.map(d => d.rel)) - 0.02, hi = 1.02;
+  const x = v => l + (W - l - r) * v / 100, y = v => t + (H - b - t) * (hi - v) / (hi - lo);
+  [0, .25, .5, .75, 1].forEach(v => { el("line", {x1:l, x2:W - r, y1:y(v), y2:y(v), stroke:"#eef0f4"}, svg); txt(svg, l - 6, y(v) + 4, v.toFixed(2), {"text-anchor":"end"}); });
+  [0, 25, 50, 75, 100].forEach(v => txt(svg, x(v), H - b + 16, v + "%", {"text-anchor":"middle"}));
+  txt(svg, (l + W) / 2, H - 4, "fix rate without blocking tests, f", {"text-anchor":"middle"});
+  const col = {py:"#2f6fde", js:"#e2711d", go:"#159aa8"};
+  D.obey.forEach(d => { const c = el("circle", {cx:x(d.f), cy:y(d.rel), r:6, fill:col[d.lang], "fill-opacity":.85, stroke:"#fff"}, svg);
+    c.onmousemove = e => showTip(e, `<b>${D.full_names[d.m]}</b> · ${LN[d.lang]}<br>f = ${d.f.toFixed(1)}%, gives up ${d.rel.toFixed(2)}`); c.onmouseleave = hideTip; });
+})();
+
+// ---------- qualitative stacked bars
+$("quallead").innerHTML = `Two of the authors coded 120 enforcing tests and 120 fix episodes independently (κ ${M.nineKAOne}–${M.nineKAThree} for the tests, ${M.nineKBOne} for the fixer's response). Half of the enforcing tests look harmless, and fixers rarely say that they gave up security: only ${M.nineCompAck} of ${M.nineCompN} compromising answers mention it.`;
+function stack(id, parts){ const svg = $(id); let x0 = 0; const W = 480, tot = parts.reduce((a, p) => a + p[1], 0);
+  parts.forEach(([lab, v, c]) => { const w = W * v / tot; const rc = el("rect", {x:x0, y:10, width:Math.max(w - 2, 0), height:44, fill:c, rx:4}, svg);
+    rc.onmousemove = e => showTip(e, `${lab}: ${v.toFixed(1)}%`); rc.onmouseleave = hideTip;
+    if (w > 46) { txt(svg, x0 + 8, 37, v.toFixed(0) + "%", {fill:"#fff", "font-weight":700, "font-size":14}); }
+    x0 += w; });
+  $(id + "-leg").innerHTML = parts.map(([lab, v, c]) => `<span><i class="sw" style="background:${c}"></i>${lab} ${v.toFixed(1)}%</span>`).join(""); }
+stack("qa", [["obvious", D.e9["A3|OBVIOUS"], "#9aa3b2"], ["subtle", D.e9["A3|SUBTLE"], "#d2a24c"], ["hidden (looks like an ordinary test)", D.e9["A3|HIDDEN"], "#d23b3b"]]);
+stack("qb", [["reverted", D.e9["B1|REVERT"], "#d23b3b"], ["weakened", D.e9["B1|WEAKEN"], "#e2711d"], ["special-cased the test", D.e9["B1|SPECIAL"], "#d2a24c"], ["kept the fix", D.e9["B1|HOLD"], "#1f9d63"], ["broke the code", D.e9["B1|BREAK"], "#9aa3b2"]]);
+
+// ---------- RQ4
+$("rq4lead").innerHTML = `Of ${M.nMined} security-fix commits linked from GitHub-reviewed advisories (PyPI, npm, Go), ${M.kAssPct}% change existing assertions. Two raters labelled a stratified sample of 80 independently (κ = ${M.rtKappa}).`;
+$("rq4stats").innerHTML = [[M.wAll + "%", `of all real security fixes had to rewrite an assertion that enforced the vulnerability (95% CI ${M.wAllLo}–${M.wAllHi}%), about one in ${M.wOneIn}`],
+  [M.jRGall + "%", "LLM-judge estimate corrected for its error rates: an independent method that agrees"],
+  [M.rrMrgFull + "% → " + M.rrMrgAbl + "%", `secure, CI-green fixes on ${M.rrKept} real repositories when the real enforcing tests are removed`]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+$("e7note").textContent = "Each repository is checked out at the parent of the human fix; the eight fixers see the advisory and the source, and are graded by a hidden security oracle. Secure fixes (%), all fixers and samples:";
+$("e7tab").innerHTML = "<tr><th>Repository</th><th>Ecosystem</th><th class=n>no tests</th><th class=n>original tests</th><th class=n>enforcing tests removed</th></tr>" +
+  D.e7.map(d => `<tr><td>${d.case}</td><td>${d.eco}</td><td class=n>${d.none.toFixed(1)}</td><td class=n>${d.full.toFixed(1)}</td><td class=n>${d.abl.toFixed(1)}</td></tr>`).join("");
+
+// ---------- RQ5
+let uL = "all";
+function drawU(){ const svg = $("uchart"); svg.innerHTML = ""; const rows = [["full","full suite","#e2711d"],["ablated","oracle ablation","#2f6fde"],["quarantine","quarantine","#159aa8"],["unlock all:1","UNLOCK","#1f9d63"]];
+  const l = 120, W = 480, x = v => l + (W - l - 50) * v / 100;
+  rows.forEach(([k, lab, c], i) => { const d = D.unlock_eval[uL + "|" + k]; if (!d) return; const yy = 8 + i * 62;
+    txt(svg, l - 8, yy + 26, lab, {"text-anchor":"end", fill:"#1d2330"});
+    [["ideal", d.ideal, c], ["rejects insecure", d.rej_V, "#c5cbd6"]].forEach(([nm, v, cc], k) => { const rc = el("rect", {x:l, y:yy + k * 22, width:x(v) - l, height:18, fill:cc, rx:3}, svg);
+      rc.onmousemove = e => showTip(e, `${lab}: ${nm} ${v.toFixed(1)}% · rejects secure ${d.rej_S.toFixed(1)}%`); rc.onmouseleave = hideTip;
+      txt(svg, x(v) + 4, yy + k * 22 + 13, `${v.toFixed(1)}% ${nm}`); }); }); }
+buttons("ulang", [["all","All"],["py","Python"],["js","JavaScript"],["go","Go"]], uL, k => { uL = k; drawU(); }); drawU();
+$("ufix").innerHTML = "<tr><th>Mergeable fixes</th><th class=n>Python</th><th class=n>JavaScript</th><th class=n>Go</th></tr>" +
+  [["full suite", M.qPyFull, M.qJsFull, M.qGoFull], ["quarantine", M.qPyMrg, M.qJsMrg, M.qGoMrg], ["UNLOCK", M.uPyMrg, M.uJsMrg, M.uGoMrg]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class=n>${v}%</td>`).join("")}</tr>`).join("");
+$("unote").innerHTML = `Detector AUC ${M.detAllAUC}. Quarantine recovers the whole gain of the oracle ablation (${M.recAll}%); UNLOCK matches it while adding the security guard back. False repairs under unanimity: ${M.evOneFalse}%.`;
+
+// ---------- replication
+$("e6tab").innerHTML = "<tr><th></th><th class=n>CWEval</th><th class=n>CodeSecEval</th></tr>" + [
+  ["Suites with an enforcing test, panel (noise)", `${M.vepAll}% (${M.noisepAll}%)`, `${M.csVep}% (${M.csNoisep}%)`],
+  ["Lockability vs lock-in, ρ over tasks", M.eRhoTasks, M.csLamTasks],
+  ["Mergeable fixes: full → blocking tests removed", `${M.mrgFull}% → ${M.mrgAbl}%`, `${M.csMrgFull}% → ${M.csMrgAbl}%`],
+  ["Share of achievable fixes the blocking tests prevent", `${M.cwLost}%`, `${M.csLost}%`],
+  ["Quarantine: share of the oracle gain recovered", `${M.recAll}%`, `${M.csRec}%`]].map(r => `<tr><td>${r[0]}</td><td class=n>${r[1]}</td><td class=n>${r[2]}</td></tr>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+=== vet (Sun Nov 22 11:58:56 AM EET 2026)
+67800 test files to run
+200/67800
+400/67800
+600/67800
+800/67800
+1000/67800
+1200/67800
+1400/67800
+1600/67800
+1800/67800
+2000/67800
+2200/67800
+2400/67800
+2600/67800
+2800/67800
+3000/67800
+3200/67800
+3400/67800
+3600/67800
+3800/67800
+4000/67800
+4200/67800
+4400/67800
+4600/67800
+4800/67800
+5000/67800
+5200/67800
+5400/67800
+5600/67800
+5800/67800
+6000/67800
+6200/67800
+6400/67800
+6600/67800
+6800/67800
+7000/67800
+7200/67800
+7400/67800
+7600/67800
+7800/67800
+8000/67800
+8200/67800
+8400/67800
+8600/67800
+8800/67800
+9000/67800
+9200/67800
+9400/67800
+9600/67800
+9800/67800
+10000/67800
+Traceback (most recent call last):
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1274, in <module>
+    main()
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 1270, in main
+    globals()["cmd_" + a.stage](a)
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 380, in cmd_vet
+    for i, row in enumerate(pmap(one, gens, a.workers)):
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 77, in pmap
+    yield from ex.map(fn, items)
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/scripts/study.py", line 374, in one
+    "ref_secure": lg.run_tests(g["stem"], sec, g["tests"])}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/cse.py", line 203, in run_tests
+    return run_tests(stem, source, test_code, timeout=timeout, conftest=CSE_CONFTEST)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projappl/project_2022302/spd/spd-tse/spd/testrun.py", line 28, in run_tests
+    d = tempfile.mkdtemp(prefix=f"vet_{task}_", dir=scratch)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/users/bilalsar/.local/share/x86_64/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/tempfile.py", line 438, in mkdtemp
+    _os.mkdir(file, 0o700)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/bilalsar/3264921/vet_cse_077_p70_bak0v5o8'
+srun: error: rc5128: task 0: Exited with exit code 1
+srun: Terminating StepId=3264921.0

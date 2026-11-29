@@ -1,0 +1,37 @@
+{
+ "parent_fails": [],
+ "fix_fails": [
+  "TestDigest_MarshalJSON",
+  "TestDigest_UnmarshalJSON",
+  "TestGetHeaderMetadata",
+  "TestGetImageMetadata",
+  "TestGetObjectMetadata",
+  "TestGroupSigner_SignWithEntity",
+  "TestSignAndEncodeJSON",
+  "TestVerifyAndDecodeJSON"
+ ],
+ "built": [
+  true,
+  true
+ ],
+ "drop": {},
+ "ablate": {
+  "pkg/integrity/digest_test.go": [
+   "TestDigest_MarshalJSON",
+   "TestDigest_UnmarshalJSON"
+  ],
+  "pkg/integrity/metadata_test.go": [
+   "TestGetHeaderMetadata",
+   "TestGetImageMetadata",
+   "TestGetObjectMetadata"
+  ],
+  "pkg/integrity/sign_test.go": [
+   "TestGroupSigner_SignWithEntity"
+  ],
+  "pkg/integrity/clearsign_test.go": [
+   "TestSignAndEncodeJSON",
+   "TestVerifyAndDecodeJSON"
+  ]
+ },
+ "unremovable": []
+}

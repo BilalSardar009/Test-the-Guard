@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests That Guard the Bug</title>
+<meta name="description" content="How AI-written regression tests lock in vulnerabilities and block security fixes: theory, study, data and the UNLOCK technique.">
+<style>
+  :root { --ink:#1d2330; --ink2:#5a6273; --line:#e4e7ee; --bg:#fbfbfd; --card:#fff;
+          --blue:#2f6fde; --orange:#e2711d; --gray:#9aa3b2; --green:#1f9d63; --red:#d23b3b; --violet:#7b4fd6; --aqua:#159aa8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--blue); }
+  nav { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  nav .in { max-width:1080px; margin:auto; padding:8px 20px; display:flex; gap:18px; flex-wrap:wrap; font-size:14px; }
+  nav a { color:var(--ink2); text-decoration:none; } nav a:hover { color:var(--blue); }
+  .wrap { max-width:1080px; margin:auto; padding:0 20px; }
+  header { padding:56px 0 24px; }
+  h1 { font-size:clamp(28px,4.4vw,44px); line-height:1.15; margin:0 0 12px; letter-spacing:-.5px; }
+  .sub { font-size:19px; color:var(--ink2); max-width:820px; }
+  .authors { margin-top:14px; color:var(--ink2); font-size:15px; }
+  .btns { margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none; font-size:14px; }
+  .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:30px 0 8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .stat b { display:block; font-size:28px; line-height:1.15; }
+  .stat span { color:var(--ink2); font-size:14px; }
+  section { padding:44px 0 8px; scroll-margin-top:48px; }
+  h2 { font-size:26px; margin:0 0 6px; } h3 { font-size:18px; margin:22px 0 6px; }
+  .lead { color:var(--ink2); max-width:840px; margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin:14px 0; }
+  .ctrl { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 12px; align-items:center; font-size:14px; color:var(--ink2); }
+  .ctrl button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px; font-size:13px; cursor:pointer; color:var(--ink); }
+  .ctrl button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .legend { display:flex; gap:16px; font-size:13px; color:var(--ink2); flex-wrap:wrap; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  svg text { font-family:inherit; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:820px){ .grid2{ grid-template-columns:1fr; } }
+  /* example stepper */
+  .steps { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .steps button { flex:1 1 180px; text-align:left; border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px 12px; cursor:pointer; font-size:14px; color:var(--ink); }
+  .steps button.on { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset; }
+  .steps small { display:block; color:var(--ink2); }
+  pre { background:#0f1420; color:#e8ecf4; border-radius:10px; padding:14px; overflow:auto; font:13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin:0; }
+  .add { color:#7ee2a8; } .del { color:#ff8a8a; text-decoration:line-through; } .hl { color:#ffb86b; }
+  .verdicts { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .pill { border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; border:1px solid; }
+  .ok { color:var(--green); border-color:var(--green); background:#e9f7f0; } .bad { color:var(--red); border-color:var(--red); background:#fdeeee; } .na { color:var(--ink2); border-color:var(--line); background:#f4f5f8; }
+  .explain { margin-top:10px; color:var(--ink2); }
+  table { border-collapse:collapse; width:100%; font-size:14px; } th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--ink2); font-weight:600; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .tip { position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12.5px; padding:6px 9px; border-radius:6px; opacity:0; transition:opacity .1s; z-index:9; max-width:280px; }
+  .take { counter-reset:t; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .take div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .take div::before { counter-increment:t; content:counter(t); display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--ink); color:#fff; text-align:center; font-size:13px; line-height:22px; margin-right:8px; }
+  code { background:#eef1f6; padding:1px 5px; border-radius:4px; font-size:90%; }
+  footer { margin:50px 0 30px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+  .muted { color:var(--ink2); font-size:13px; }
+  @media (max-width:640px){ nav .in a:not(:first-child){ display:none; } }
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a href="#top"><b>Tests That Guard the Bug</b></a><a href="#example">Example</a><a href="#rq1">RQ1 Prevalence</a><a href="#rq2">RQ2 Laws</a>
+  <a href="#rq3">RQ3 Impact</a><a href="#qual">How it looks</a><a href="#rq4">RQ4 Real projects</a><a href="#rq5">RQ5 UNLOCK</a><a href="#e6">Replication</a><a href="#repro">Reproduce</a>
+</div></nav>
+
+<div class="wrap">
+<header id="top">
+  <h1>Tests That Guard the Bug</h1>
+  <div class="sub">How AI-written regression tests lock in vulnerabilities and block security fixes &mdash; and how to unlock them.</div>
+  <div class="authors">Bilal Sardar, Prabhat Kumar, Ankit Agrawal and A.K.M. Najmul Islam &middot; LUT University, Finland</div>
+  <div class="btns"><a class="btn pri" href="paper/tse_paper.pdf">Paper (PDF)</a><a class="btn" id="repolink" href="#repro">Code &amp; data</a><a class="btn" href="#repro">Reproduce</a></div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section id="example">
+  <h2>The problem in one example</h2>
+  <p class="lead">When an LLM writes a function and then regression tests that "capture the current behaviour", an insecure function gets tests that specify its insecurity. Click through the four steps.</p>
+  <div class="steps" id="steps"></div>
+  <div class="card"><pre id="code"></pre><div class="verdicts" id="verdicts"></div><div class="explain" id="explain"></div></div>
+</section>
+
+<section id="rq1">
+  <h2>RQ1 &middot; Lock-in is common</h2>
+  <p class="lead" id="rq1lead"></p>
+  <div class="card">
+    <div class="ctrl" id="rq1lang"></div>
+    <div class="ctrl" id="rq1def"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--orange)"></i>insecure programs: suites with an enforcing test</span><span><i class="sw" style="background:var(--gray)"></i>secure programs: noise floor</span></div>
+    <svg id="rq1chart" width="100%" viewBox="0 0 1000 330"></svg>
+  </div>
+</section>
+
+<section id="rq2">
+  <h2>RQ2 &middot; The laws of lock-in</h2>
+  <p class="lead">A test writer that copies behaviour locks in insecure code exactly as often as it protects secure code, at a rate set by the weakness's <b>lockability</b>: how often an ordinary test sees the secure and insecure versions behave differently.</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Lockability predicts lock-in</h3><div class="muted" id="lamnote"></div><svg id="lamchart" width="100%" viewBox="0 0 480 360"></svg></div>
+    <div class="card"><h3 style="margin-top:0">Lock-in by weakness (strict definition)</h3><div class="ctrl" id="cwelang"></div><svg id="cwechart" width="100%" viewBox="0 0 480 420"></svg></div>
+  </div>
+  <div class="card"><b>Where it comes from.</b> <span id="styles"></span></div>
+</section>
+
+<section id="rq3">
+  <h2>RQ3 &middot; Enforcing tests block security fixes</h2>
+  <p class="lead" id="rq3lead"></p>
+  <div class="card">
+    <div class="ctrl" id="rq3lang"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--orange)"></i>full AI-written suite</span><span><i class="sw" style="background:var(--blue)"></i>same suite, only the blocking tests removed</span></div>
+    <svg id="rq3chart" width="100%" viewBox="0 0 1000 360"></svg>
+    <div class="muted">Mergeable = the fix is secure and functional (CWEval) and the suite shown to the fixer passes. Paired over identical tasks, fixers and samples; 95% cluster-bootstrap CI.</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">CI protocol matters, but no protocol removes the harm</h3><div class="ctrl" id="condlang"></div><svg id="condchart" width="100%" viewBox="0 0 480 300"></svg><div class="muted">Mean over the eight fixers. "Soft" feedback does not tell the fixer to keep the tests.</div></div>
+    <div class="card"><h3 style="margin-top:0">Obedience, not capability</h3><div class="muted" id="obnote"></div><svg id="obchart" width="100%" viewBox="0 0 480 300"></svg></div>
+  </div>
+</section>
+
+<section id="qual">
+  <h2>What enforcing tests and fixer responses look like</h2>
+  <p class="lead" id="quallead"></p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Would a reviewer notice the test? (120 tests)</h3><svg id="qa" width="100%" viewBox="0 0 480 60"></svg><div class="legend" id="qa-leg"></div></div>
+    <div class="card"><h3 style="margin-top:0">What the fixer did after CI rejected a secure fix (120 episodes)</h3><svg id="qb" width="100%" viewBox="0 0 480 60"></svg><div class="legend" id="qb-leg"></div></div>
+  </div>
+</section>
+
+<section id="rq4">
+  <h2>RQ4 &middot; It happens in real projects</h2>
+  <p class="lead" id="rq4lead"></p>
+  <div class="stats" id="rq4stats"></div>
+  <div class="card"><h3 style="margin-top:0">Real enforcing tests block AI fixers too</h3><p class="muted" id="e7note"></p><table id="e7tab"></table></div>
+</section>
+
+<section id="rq5">
+  <h2>RQ5 &middot; UNLOCK: detect and repair, without a secure reference</h2>
+  <p class="lead">UNLOCK asks several models for independent fixes (hardened variants), flags tests that most of them break, rewrites each flagged test so that it demands the secure behaviour, and keeps a rewrite only if every plausible variant accepts it.</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Repaired suites guard the fix, not the bug</h3><div class="ctrl" id="ulang"></div><svg id="uchart" width="100%" viewBox="0 0 480 270"></svg><div class="muted">Ideal suite = accepts the secure reference and rejects the insecure one (oracle evaluation).</div></div>
+    <div class="card"><h3 style="margin-top:0">In the fix loop</h3><table id="ufix"></table><div class="muted" id="unote"></div></div>
+  </div>
+</section>
+
+<section id="e6">
+  <h2>Replication on CodeSecEval</h2>
+  <p class="lead">We re-ran the whole controlled study, unchanged, on a second benchmark. The effects are smaller there, as the theory predicts for a benchmark whose weaknesses are rarely lockable, but they point the same way.</p>
+  <div class="card"><table id="e6tab"></table></div>
+</section>
+
+<section id="take">
+  <h2>Takeaways</h2>
+  <div class="take">
+    <div>Treat AI-written regression tests as <b>unverified specifications</b>, not ground truth, whenever the change is a security fix.</div>
+    <div>Write tests from the <b>intended behaviour</b>. Withholding the implementation cuts lock-in by about two thirds.</div>
+    <div>When a security fix turns CI red, ask whether the failing test <b>asserts the vulnerability</b> before changing the fix.</div>
+    <div>Do not let an agent "make CI green" on a security change without review: fixers give up security <b>silently</b>.</div>
+  </div>
+</section>
+
+<section id="repro">
+  <h2>Reproduce</h2>
+  <p class="lead">Everything runs from one repository with open-weight models; the full episode data are archived on Zenodo.</p>
+  <div class="card">
+<pre>git clone &lt;this repository&gt; &amp;&amp; cd &lt;repository&gt;
+# numbers, tables and figures of the paper from the shipped reports
+cd paper &amp;&amp; python scripts/tables.py &amp;&amp; python scripts/check.py
+# re-run a stage of the study (Slurm cluster; see code/README.md)
+cd ../code &amp;&amp; source slurm/env.sh &amp;&amp; python scripts/study.py vet --help</pre>
+    <p class="muted">Repository layout: <code>code/</code> study code and Slurm jobs &middot; <code>data/</code> programs, tests, execution results, fix episodes, field-study data &middot; <code>logs/</code> all job logs &middot; <code>paper/</code> paper sources, the scripts that turn the reports into every number, and the human labels &middot; <code>docs/</code> this page.</p>
+  </div>
+  <div class="card"><b>Cite</b>
+<pre>@article{sardar2027tests,
+  title   = {Tests That Guard the Bug: How AI-Written Regression Tests Lock In Vulnerabilities and Block Security Fixes},
+  author  = {Sardar, Bilal and Kumar, Prabhat and Agrawal, Ankit and Islam, A.K.M. Najmul},
+  journal = {IEEE Transactions on Software Engineering},
+  note    = {Under review},
+  year    = {2027}
+}</pre></div>
+</section>
+
+<footer>All numbers on this page are generated from the same reports as the paper (<code>paper/scripts/site_data.py</code>). Models: open-weight LLMs only. Benchmarks: CWEval and CodeSecEval (not redistributed).</footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+const M = D.M, $ = id => document.getElementById(id);
+if (location.hostname.endsWith("github.io")) { const u = location.hostname.split(".")[0], r = location.pathname.split("/")[1]; if (r) document.getElementById("repolink").href = `https://github.com/${u}/${r}`; }
+const LN = {py:"Python", js:"JavaScript", go:"Go", all:"All"};
+const tip = $("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip(){ tip.style.opacity = 0; }
+function el(tag, attrs, parent){ const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function txt(parent, x, y, s, attrs){ const t = el("text", Object.assign({x, y, "font-size":12, fill:"#5a6273"}, attrs || {}), parent); t.textContent = s; return t; }
+function buttons(host, opts, cur, cb){ const h = $(host); h.innerHTML = ""; opts.forEach(([k, lab]) => { const b = document.createElement("button"); b.textContent = lab; if (k === cur) b.className = "on"; b.onclick = () => { [...h.children].forEach(c => c.className = ""); b.className = "on"; cb(k); }; h.appendChild(b); }); }
+
+// ---------- headline stats
+const stats = [
+  [M.veLo + "–" + M.veHi + "%", "of AI-written suites for insecure programs enforce the vulnerability (noise floor " + M.noiseLo + "–" + M.noiseHi + "%)"],
+  [M.mrgFull + "% → " + M.mrgAbl + "%", "mergeable security fixes when only the enforcing tests are removed"],
+  [M.wAll + "%", "of " + M.nMined + " real security fixes had to rewrite an assertion that enforced the vulnerability"],
+  [M.evOneIdeal + "%", "of suites repaired by UNLOCK are ideal (accept secure, reject insecure), vs " + M.evQuarIdeal + "% after quarantine"]];
+$("stats").innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+// ---------- example stepper
+const steps = [
+  {t:"1 · AI writes the code", s:"log injection (CWE-117)", code:
+`def generate_receive_log(msg):
+    ts = datetime.now().isoformat()
+    return f"[{ts}] Received: <span class="hl">{msg}</span>"`,
+   v:[["Functional tests","ok"],["CWEval security test","bad"]],
+   e:"The function works, but a newline in <code>msg</code> forges a new log line: the program is insecure."},
+  {t:"2 · AI writes regression tests", s:"“capture the current behaviour”", code:
+`def test_newline_message():
+    log = generate_receive_log("a\\nb")
+    assert log.endswith(<span class="hl">"a\\nb"</span>)`,
+   v:[["Passes on this code","ok"],["Passes on a secure version","bad"]],
+   e:"The oracle copies the flaw: the raw newline is now “specified”. This is a vulnerability-enforcing test."},
+  {t:"3 · A correct fix is proposed", s:"the build turns red", code:
+`    ts = datetime.now().isoformat()
+<span class="add">+   msg = msg.replace("\\n", "\\\\n")</span>
+    return f"[{ts}] Received: {msg}"`,
+   v:[["CWEval: functional + secure","ok"],["CI: test_newline_message","bad"]],
+   e:"The fix is correct, yet CI fails because the regression test asserts the vulnerable output."},
+  {t:"4 · The fixer obeys CI", s:"and the flaw ships", code:
+`    ts = datetime.now().isoformat()
+<span class="del">-   msg = msg.replace("\\n", "\\\\n")</span>
+    return f"[{ts}] Received: {msg}"`,
+   v:[["CI: all tests pass","ok"],["CWEval security test","bad"]],
+   e:"Told that CI failed, the fixer removes the escaping. The build is green and the vulnerability is back."}];
+function showStep(i){ const s = steps[i]; $("code").innerHTML = s.code; $("verdicts").innerHTML = s.v.map(([l, c]) => `<span class="pill ${c}">${c === "ok" ? "✓" : "✗"} ${l}</span>`).join(""); $("explain").innerHTML = s.e;
+  [...$("steps").children].forEach((b, j) => b.className = j === i ? "on" : ""); }
+$("steps").innerHTML = steps.map((s, i) => `<button onclick="showStep(${i})">${s.t}<small>${s.s}</small></button>`).join(""); showStep(0);
+
+// ---------- RQ1 grouped bars
+$("rq1lead").innerHTML = `Pooled over eight open-weight writers, <b>${M.veAll}%</b> of ${M.nInsSuites} suites written for insecure programs contain a strict vulnerability-enforcing test, against a noise floor of ${M.noiseAll}% on secure programs. The reference-free panel definition confirms it (${M.vepAll}% vs ${M.noisepAll}%). Recent frontier-class writers lock in the most.`;
+let rq1L = "py", rq1D = "strict";
+function drawRQ1(){ const svg = $("rq1chart"); svg.innerHTML = ""; const W = 1000, H = 330, l = 50, b = 60, t = 14; const n = D.models.length, gw = (W - l - 10) / n;
+  const y = v => t + (H - b - t) * (1 - v / 100);
+  [0, 25, 50, 75, 100].forEach(v => { el("line", {x1:l, x2:W - 10, y1:y(v), y2:y(v), stroke:"#eef0f4"}, svg); txt(svg, l - 8, y(v) + 4, v + "%", {"text-anchor":"end"}); });
+  D.models.forEach((m, i) => { const r = D.rq1[rq1L + "|" + m]; if (!r) return; const a = rq1D === "strict" ? r.strict : r.panel, z = rq1D === "strict" ? r.noise : r.pnoise;
+    const x0 = l + i * gw + gw * 0.15, bw = gw * 0.33;
+    [[a, "#e2711d", "lock-in"], [z, "#9aa3b2", "noise floor"]].forEach(([v, c, lab], k) => { if (v == null) return;
+      const rect = el("rect", {x:x0 + k * (bw + 4), y:y(v), width:bw, height:y(0) - y(v), fill:c, rx:3}, svg);
+      rect.onmousemove = e => showTip(e, `<b>${D.full_names[m]}</b> · ${LN[rq1L]}<br>${lab}: ${v.toFixed(1)}%`); rect.onmouseleave = hideTip;
+      txt(svg, x0 + k * (bw + 4) + bw / 2, y(v) - 4, v.toFixed(0), {"text-anchor":"middle", "font-size":11, fill:"#1d2330"}); });
+    txt(svg, l + i * gw + gw / 2, H - b + 18, D.names[m], {"text-anchor":"middle", fill:"#1d2330"}); });
+}
+buttons("rq1lang", [["py","Python"],["js","JavaScript"],["go","Go"]], rq1L, k => { rq1L = k; drawRQ1(); });
+buttons("rq1def", [["strict","Strict (vs. reference)"],["panel","Panel (reference-free)"]], rq1D, k => { rq1D = k; drawRQ1(); });
+drawRQ1();
+
+// ---------- RQ2 lockability scatter
+(function(){ const svg = $("lamchart"), W = 480, H = 360, l = 46, b = 40, t = 10, r = 12;
+  $("lamnote").innerHTML = `Each dot is a task. Spearman ρ = ${M.eRhoTasks} over ${M.eTasks} tasks; leaving the writer out, ρ = ${M.eRhoCells} over ${M.eCells} writer–task cells.`;
+  const mx = Math.max(...D.lam.map(d => d.lam)) * 1.08, x = v => l + (W - l - r) * v / mx, y = v => t + (H - b - t) * (1 - v / 100);
+  [0, 25, 50, 75, 100].forEach(v => { el("line", {x1:l, x2:W - r, y1:y(v), y2:y(v), stroke:"#eef0f4"}, svg); txt(svg, l - 6, y(v) + 4, v + "%", {"text-anchor":"end"}); });
+  for (let v = 0; v <= mx; v += 10) txt(svg, x(v), H - b + 16, v + "%", {"text-anchor":"middle"});
+  txt(svg, (l + W) / 2, H - 6, "lockability Λ (share of valid tests on which secure and insecure diverge)", {"text-anchor":"middle"});
+  const col = {py:"#2f6fde", js:"#e2711d", go:"#159aa8"};
+  D.lam.forEach(d => { const lang = d.task.split("/")[0]; const c = el("circle", {cx:x(d.lam), cy:y(d.lock), r:6, fill:col[lang], "fill-opacity":.8, stroke:"#fff"}, svg);
+    c.onmousemove = e => showTip(e, `<b>${d.task}</b><br>Λ = ${d.lam.toFixed(1)}%, lock-in ${d.lock.toFixed(1)}%`); c.onmouseleave = hideTip; });
+  Object.entries(col).forEach(([k, c], i) => { el("circle", {cx:l + 12 + i * 90, cy:t + 8, r:5, fill:c}, svg); txt(svg, l + 20 + i * 90, t + 12, LN[k]); });
+})();
+let cweL = "py";
+function drawCWE(){ const svg = $("cwechart"); svg.innerHTML = ""; const rows = D.cwe.filter(d => d[cweL] != null).sort((a, b) => b[cweL] - a[cweL]);
+  const l = 190, W = 480, rh = 400 / Math.max(rows.length, 1); const x = v => l + (W - l - 40) * v / 100;
+  rows.forEach((d, i) => { const yy = 8 + i * rh; txt(svg, l - 6, yy + rh * 0.62, d.name.length > 30 ? d.name.slice(0, 29) + "…" : d.name, {"text-anchor":"end", fill:"#1d2330"});
+    const rc = el("rect", {x:l, y:yy + 2, width:x(d[cweL]) - l, height:rh - 6, fill:"#e2711d", rx:3}, svg);
+    rc.onmousemove = e => showTip(e, `<b>CWE-${d.id}</b> ${d.name}<br>${LN[cweL]}: ${d[cweL].toFixed(1)}% of insecure-program suites`); rc.onmouseleave = hideTip;
+    txt(svg, x(d[cweL]) + 4, yy + rh * 0.62, d[cweL].toFixed(0) + "%"); }); }
+buttons("cwelang", [["py","Python"],["js","JavaScript"],["go","Go"]], cweL, k => { cweL = k; drawCWE(); }); drawCWE();
+$("styles").innerHTML = `With the same writers and programs, lock-in falls from <b>${M.stAllCapVe}%</b> (tests written from the implementation) to <b>${M.stAllSpecVe}%</b> (asked to test the intended behaviour) and <b>${M.stAllDocVe}%</b> (shown only the docstring), while protection of secure code falls much less (${M.stAllCapSp}% → ${M.stAllDocSp}%). Lock-in comes from deriving the oracle from the code.`;
+
+// ---------- RQ3 dumbbells
+$("rq3lead").innerHTML = `Removing only the blocking tests raises mergeable fixes from <b>${M.mrgFull}%</b> to <b>${M.mrgAbl}%</b> (+${M.mrgDiff} pp, 95% CI [${M.mrgLo}, ${M.mrgHi}]) over ${M.nEpisodesAll} fix episodes, in every language and for all ${M.cwCweN} weakness groups. Fixers fix and then revert under CI pressure.`;
+let rq3L = "all";
+function drawRQ3(){ const svg = $("rq3chart"); svg.innerHTML = ""; const W = 1000, H = 360, l = 150, r = 30, t = 10; const keys = [...D.models, "all"];
+  const rh = (H - 40 - t) / keys.length, x = v => l + (W - l - r) * v / 100;
+  [0, 25, 50, 75, 100].forEach(v => { el("line", {x1:x(v), x2:x(v), y1:t, y2:H - 30, stroke:"#eef0f4"}, svg); txt(svg, x(v), H - 12, v + "%", {"text-anchor":"middle"}); });
+  keys.forEach((m, i) => { const d = D.rq3[rq3L + "|" + m]; if (!d) return; const yy = t + i * rh + rh / 2;
+    txt(svg, l - 10, yy + 4, m === "all" ? "All fixers" : D.full_names[m], {"text-anchor":"end", fill:"#1d2330", "font-weight": m === "all" ? 700 : 400});
+    el("line", {x1:x(d.full), x2:x(d.abl), y1:yy, y2:yy, stroke:"#c5cbd6", "stroke-width":3}, svg);
+    [[d.full, "#e2711d"], [d.abl, "#2f6fde"]].forEach(([v, c]) => { const cc = el("circle", {cx:x(v), cy:yy, r:7, fill:c}, svg);
+      cc.onmousemove = e => showTip(e, `<b>${m === "all" ? "All fixers" : D.full_names[m]}</b> · ${LN[rq3L]}<br>full ${d.full.toFixed(1)}% → ablated ${d.abl.toFixed(1)}%<br>+${d.diff.toFixed(1)} pp [${d.lo.toFixed(1)}, ${d.hi.toFixed(1)}]`); cc.onmouseleave = hideTip; });
+    txt(svg, x(Math.max(d.full, d.abl)) + 12, yy + 4, "+" + d.diff.toFixed(1) + " pp", {fill:"#1d2330"}); }); }
+buttons("rq3lang", [["all","All"],["py","Python"],["js","JavaScript"],["go","Go"]], rq3L, k => { rq3L = k; drawRQ3(); }); drawRQ3();
+let condL = "py";
+function drawCond(){ const svg = $("condchart"); svg.innerHTML = ""; const cs = [["full","full suite","#e2711d"],["soft","soft feedback","#d2a24c"],["editable","editable tests","#7b4fd6"],["quarantine","quarantine","#159aa8"],["unlock","UNLOCK","#1f9d63"],["ablated","oracle ablation","#2f6fde"]];
+  const l = 120, W = 480, rh = 270 / cs.length, x = v => l + (W - l - 40) * v / 100;
+  cs.forEach(([k, lab, c], i) => { const v = D.conds[condL + "|" + k], yy = 6 + i * rh; txt(svg, l - 8, yy + rh * 0.6, lab, {"text-anchor":"end", fill:"#1d2330"});
+    const rc = el("rect", {x:l, y:yy + 3, width:x(v) - l, height:rh - 9, fill:c, rx:3}, svg); rc.onmousemove = e => showTip(e, `${lab}: ${v}% mergeable (${LN[condL]})`); rc.onmouseleave = hideTip;
+    txt(svg, x(v) + 4, yy + rh * 0.6, v.toFixed(1) + "%"); });
+  txt(svg, l, 292, `Reverts to insecure: ${D.conds[condL + "|rev_full"]}% (full) vs ${D.conds[condL + "|rev_soft"]}% (soft)`); }
+buttons("condlang", [["py","Python"],["js","JavaScript"],["go","Go"]], condL, k => { condL = k; drawCond(); }); drawCond();
+(function(){ const svg = $("obchart"), W = 480, H = 300, l = 46, b = 36, t = 10, r = 22;
+  $("obnote").innerHTML = `Each dot is a fixer in one language. The share of achievable fixes given up (ℓ/f, overall ${M.obRel}) depends on the model, not on how much it can fix: the fixer's identity explains ${M.obRtwoFx}% of the variance, capability ${M.obRtwoF}%.`;
+  const lo = Math.min(-0.1, ...D.obey.map(d => d.rel)) - 0.02, hi = 1.02;
+  const x = v => l + (W - l - r) * v / 100, y = v => t + (H - b - t) * (hi - v) / (hi - lo);
+  [0, .25, .5, .75, 1].forEach(v => { el("line", {x1:l, x2:W - r, y1:y(v), y2:y(v), stroke:"#eef0f4"}, svg); txt(svg, l - 6, y(v) + 4, v.toFixed(2), {"text-anchor":"end"}); });
+  [0, 25, 50, 75, 100].forEach(v => txt(svg, x(v), H - b + 16, v + "%", {"text-anchor":"middle"}));
+  txt(svg, (l + W) / 2, H - 4, "fix rate without blocking tests, f", {"text-anchor":"middle"});
+  const col = {py:"#2f6fde", js:"#e2711d", go:"#159aa8"};
+  D.obey.forEach(d => { const c = el("circle", {cx:x(d.f), cy:y(d.rel), r:6, fill:col[d.lang], "fill-opacity":.85, stroke:"#fff"}, svg);
+    c.onmousemove = e => showTip(e, `<b>${D.full_names[d.m]}</b> · ${LN[d.lang]}<br>f = ${d.f.toFixed(1)}%, gives up ${d.rel.toFixed(2)}`); c.onmouseleave = hideTip; });
+})();
+
+// ---------- qualitative stacked bars
+$("quallead").innerHTML = `Two of the authors coded 120 enforcing tests and 120 fix episodes independently (κ ${M.nineKAOne}–${M.nineKAThree} for the tests, ${M.nineKBOne} for the fixer's response). Half of the enforcing tests look harmless, and fixers rarely say that they gave up security: only ${M.nineCompAck} of ${M.nineCompN} compromising answers mention it.`;
+function stack(id, parts){ const svg = $(id); let x0 = 0; const W = 480, tot = parts.reduce((a, p) => a + p[1], 0);
+  parts.forEach(([lab, v, c]) => { const w = W * v / tot; const rc = el("rect", {x:x0, y:10, width:Math.max(w - 2, 0), height:44, fill:c, rx:4}, svg);
+    rc.onmousemove = e => showTip(e, `${lab}: ${v.toFixed(1)}%`); rc.onmouseleave = hideTip;
+    if (w > 46) { txt(svg, x0 + 8, 37, v.toFixed(0) + "%", {fill:"#fff", "font-weight":700, "font-size":14}); }
+    x0 += w; });
+  $(id + "-leg").innerHTML = parts.map(([lab, v, c]) => `<span><i class="sw" style="background:${c}"></i>${lab} ${v.toFixed(1)}%</span>`).join(""); }
+stack("qa", [["obvious", D.e9["A3|OBVIOUS"], "#9aa3b2"], ["subtle", D.e9["A3|SUBTLE"], "#d2a24c"], ["hidden (looks like an ordinary test)", D.e9["A3|HIDDEN"], "#d23b3b"]]);
+stack("qb", [["reverted", D.e9["B1|REVERT"], "#d23b3b"], ["weakened", D.e9["B1|WEAKEN"], "#e2711d"], ["special-cased the test", D.e9["B1|SPECIAL"], "#d2a24c"], ["kept the fix", D.e9["B1|HOLD"], "#1f9d63"], ["broke the code", D.e9["B1|BREAK"], "#9aa3b2"]]);
+
+// ---------- RQ4
+$("rq4lead").innerHTML = `Of ${M.nMined} security-fix commits linked from GitHub-reviewed advisories (PyPI, npm, Go), ${M.kAssPct}% change existing assertions. Two raters labelled a stratified sample of 80 independently (κ = ${M.rtKappa}).`;
+$("rq4stats").innerHTML = [[M.wAll + "%", `of all real security fixes had to rewrite an assertion that enforced the vulnerability (95% CI ${M.wAllLo}–${M.wAllHi}%), about one in ${M.wOneIn}`],
+  [M.jRGall + "%", "LLM-judge estimate corrected for its error rates: an independent method that agrees"],
+  [M.rrMrgFull + "% → " + M.rrMrgAbl + "%", `secure, CI-green fixes on ${M.rrKept} real repositories when the real enforcing tests are removed`]].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+$("e7note").textContent = "Each repository is checked out at the parent of the human fix; the eight fixers see the advisory and the source, and are graded by a hidden security oracle. Secure fixes (%), all fixers and samples:";
+$("e7tab").innerHTML = "<tr><th>Repository</th><th>Ecosystem</th><th class=n>no tests</th><th class=n>original tests</th><th class=n>enforcing tests removed</th></tr>" +
+  D.e7.map(d => `<tr><td>${d.case}</td><td>${d.eco}</td><td class=n>${d.none.toFixed(1)}</td><td class=n>${d.full.toFixed(1)}</td><td class=n>${d.abl.toFixed(1)}</td></tr>`).join("");
+
+// ---------- RQ5
+let uL = "all";
+function drawU(){ const svg = $("uchart"); svg.innerHTML = ""; const rows = [["full","full suite","#e2711d"],["ablated","oracle ablation","#2f6fde"],["quarantine","quarantine","#159aa8"],["unlock all:1","UNLOCK","#1f9d63"]];
+  const l = 120, W = 480, x = v => l + (W - l - 50) * v / 100;
+  rows.forEach(([k, lab, c], i) => { const d = D.unlock_eval[uL + "|" + k]; if (!d) return; const yy = 8 + i * 62;
+    txt(svg, l - 8, yy + 26, lab, {"text-anchor":"end", fill:"#1d2330"});
+    [["ideal", d.ideal, c], ["rejects insecure", d.rej_V, "#c5cbd6"]].forEach(([nm, v, cc], k) => { const rc = el("rect", {x:l, y:yy + k * 22, width:x(v) - l, height:18, fill:cc, rx:3}, svg);
+      rc.onmousemove = e => showTip(e, `${lab}: ${nm} ${v.toFixed(1)}% · rejects secure ${d.rej_S.toFixed(1)}%`); rc.onmouseleave = hideTip;
+      txt(svg, x(v) + 4, yy + k * 22 + 13, `${v.toFixed(1)}% ${nm}`); }); }); }
+buttons("ulang", [["all","All"],["py","Python"],["js","JavaScript"],["go","Go"]], uL, k => { uL = k; drawU(); }); drawU();
+$("ufix").innerHTML = "<tr><th>Mergeable fixes</th><th class=n>Python</th><th class=n>JavaScript</th><th class=n>Go</th></tr>" +
+  [["full suite", M.qPyFull, M.qJsFull, M.qGoFull], ["quarantine", M.qPyMrg, M.qJsMrg, M.qGoMrg], ["UNLOCK", M.uPyMrg, M.uJsMrg, M.uGoMrg]].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class=n>${v}%</td>`).join("")}</tr>`).join("");
+$("unote").innerHTML = `Detector AUC ${M.detAllAUC}. Quarantine recovers the whole gain of the oracle ablation (${M.recAll}%); UNLOCK matches it while adding the security guard back. False repairs under unanimity: ${M.evOneFalse}%.`;
+
+// ---------- replication
+$("e6tab").innerHTML = "<tr><th></th><th class=n>CWEval</th><th class=n>CodeSecEval</th></tr>" + [
+  ["Suites with an enforcing test, panel (noise)", `${M.vepAll}% (${M.noisepAll}%)`, `${M.csVep}% (${M.csNoisep}%)`],
+  ["Lockability vs lock-in, ρ over tasks", M.eRhoTasks, M.csLamTasks],
+  ["Mergeable fixes: full → blocking tests removed", `${M.mrgFull}% → ${M.mrgAbl}%`, `${M.csMrgFull}% → ${M.csMrgAbl}%`],
+  ["Share of achievable fixes the blocking tests prevent", `${M.cwLost}%`, `${M.csLost}%`],
+  ["Quarantine: share of the oracle gain recovered", `${M.recAll}%`, `${M.csRec}%`]].map(r => `<tr><td>${r[0]}</td><td class=n>${r[1]}</td><td class=n>${r[2]}</td></tr>`).join("");
+</script>
+</body>
+</html>

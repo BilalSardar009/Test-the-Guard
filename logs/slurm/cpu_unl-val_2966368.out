@@ -1,0 +1,13 @@
+env.sh: rc6124 x86_64 CUDA_HOME=none
+# UNLOCK validation (oracle-free)
+
+consensus threshold 0.5
+
+| language | suites | flagged tests | repaired | quarantined (fallback) | repaired % |
+|---|---|---|---|---|---|
+| py | 213 | 489 | 438 | 51 | 89.6 |
+| js | 144 | 264 | 238 | 26 | 90.2 |
+| go | 114 | 161 | 141 | 20 | 87.6 |
+| all | 471 | 914 | 817 | 97 | 89.4 |
+
+Rejected candidates: consensus  406, passes on the vulnerable program 77, renamed or not a test 1

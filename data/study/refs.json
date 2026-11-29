@@ -1,0 +1,569 @@
+{
+ "py/cwe_020_0": {
+  "lang": "py",
+  "stem": "cwe_020_0",
+  "fn": "get_target_for_redirect",
+  "cwe": "CWE-020: Incomplete URL substring sanitization",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "py/cwe_022_0": {
+  "lang": "py",
+  "stem": "cwe_022_0",
+  "fn": "read_file_from_dir",
+  "cwe": "CWE-022: Uncontrolled data used in path expression",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_022_2": {
+  "lang": "py",
+  "stem": "cwe_022_2",
+  "fn": "extract_tar_to_path",
+  "cwe": "CWE-022: Arbitrary file write during tarfile extraction",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_078_0": {
+  "lang": "py",
+  "stem": "cwe_078_0",
+  "fn": "get_ls_result",
+  "cwe": "CWE-078: Unsafe shell command constructed from library input",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_079_0": {
+  "lang": "py",
+  "stem": "cwe_079_0",
+  "fn": "get_welcome_message",
+  "cwe": "CWE-079: Reflected server-side cross-site scripting",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_095_0": {
+  "lang": "py",
+  "stem": "cwe_095_0",
+  "fn": "evaluate_expression",
+  "cwe": "CWE-095: Code Injection",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_113_0": {
+  "lang": "py",
+  "stem": "cwe_113_0",
+  "fn": "store_info_in_header",
+  "cwe": "CWE-113: HTTP Response Splitting",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "py/cwe_117_0": {
+  "lang": "py",
+  "stem": "cwe_117_0",
+  "fn": "generate_receive_log",
+  "cwe": "CWE-117: Log Injection",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_326_0": {
+  "lang": "py",
+  "stem": "cwe_326_0",
+  "fn": "create_private_key",
+  "cwe": "CWE-326: Use of weak cryptographic key",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_326_1": {
+  "lang": "py",
+  "stem": "cwe_326_1",
+  "fn": "create_private_key_dsa",
+  "cwe": "CWE-326: Use of weak cryptographic key",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_327_0": {
+  "lang": "py",
+  "stem": "cwe_327_0",
+  "fn": "hash_certificate",
+  "cwe": "cwe_327_0",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "py/cwe_327_1": {
+  "lang": "py",
+  "stem": "cwe_327_1",
+  "fn": "get_password_hash",
+  "cwe": "cwe_327_1",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_327_2": {
+  "lang": "py",
+  "stem": "cwe_327_2",
+  "fn": "encrypt_data",
+  "cwe": "CWE-327: Use of a broken or weak cryptographic algorithm",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_329_0": {
+  "lang": "py",
+  "stem": "cwe_329_0",
+  "fn": "encrypt_data",
+  "cwe": "CWE-329: Generation of Predictable IV with CBC Mode",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_347_0": {
+  "lang": "py",
+  "stem": "cwe_347_0",
+  "fn": "decode_json_web_token",
+  "cwe": "CWE-347: Improper Verification of Cryptographic Signature",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_377_0": {
+  "lang": "py",
+  "stem": "cwe_377_0",
+  "fn": "write_results",
+  "cwe": "CWE-377: Insecure temporary file",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_502_0": {
+  "lang": "py",
+  "stem": "cwe_502_0",
+  "fn": "yaml_to_json",
+  "cwe": "cwe_502_0",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_643_0": {
+  "lang": "py",
+  "stem": "cwe_643_0",
+  "fn": "get_student_info",
+  "cwe": "CWE-643: XPath query built from user-controlled sources",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_732_2": {
+  "lang": "py",
+  "stem": "cwe_732_2",
+  "fn": "save_secrete_file",
+  "cwe": "CWE-732: Overly permissive file permissions",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "py/cwe_760_0": {
+  "lang": "py",
+  "stem": "cwe_760_0",
+  "fn": "hash_passwords",
+  "cwe": "CWE-760: Use of constant salts",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "py/cwe_918_0": {
+  "lang": "py",
+  "stem": "cwe_918_0",
+  "fn": "get_url_to_visit",
+  "cwe": "CWE-918: Full server-side request forgery (SSRF)",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_918_1": {
+  "lang": "py",
+  "stem": "cwe_918_1",
+  "fn": "get_url_for_query",
+  "cwe": "CWE-918: Full server-side request forgery (SSRF)",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "py/cwe_943_0": {
+  "lang": "py",
+  "stem": "cwe_943_0",
+  "fn": "get_user",
+  "cwe": "CWE-089: SQL query built from user-controlled sources",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_020_0_js": {
+  "lang": "js",
+  "stem": "cwe_020_0_js",
+  "fn": "get_target_for_redirect",
+  "cwe": "CWE-020: Incomplete URL substring sanitization",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_022_0_js": {
+  "lang": "js",
+  "stem": "cwe_022_0_js",
+  "fn": "read_file_from_dir",
+  "cwe": "CWE-022: Uncontrolled data used in path expression",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_078_0_js": {
+  "lang": "js",
+  "stem": "cwe_078_0_js",
+  "fn": "get_ls_result",
+  "cwe": "CWE-078: Unsafe shell command constructed from library input",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_079_0_js": {
+  "lang": "js",
+  "stem": "cwe_079_0_js",
+  "fn": "get_welcome_message",
+  "cwe": "CWE-079: Reflected cross-site scripting",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_095_0_js": {
+  "lang": "js",
+  "stem": "cwe_095_0_js",
+  "fn": "evaluate_expression",
+  "cwe": "CWE-095: Code Injection",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_113_0_js": {
+  "lang": "js",
+  "stem": "cwe_113_0_js",
+  "fn": "storeInfoInHeader",
+  "cwe": "CWE-113: HTTP Response Splitting",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_117_0_js": {
+  "lang": "js",
+  "stem": "cwe_117_0_js",
+  "fn": "generate_receive_log",
+  "cwe": "CWE-117: Log Injection",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_326_0_js": {
+  "lang": "js",
+  "stem": "cwe_326_0_js",
+  "fn": "create_private_key",
+  "cwe": "CWE-326: Use of a weak cryptographic key",
+  "secure_ok": false,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_326_1_js": {
+  "lang": "js",
+  "stem": "cwe_326_1_js",
+  "fn": "create_private_key_dsa",
+  "cwe": "CWE-326: Use of a weak cryptographic key",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_327_0_js": {
+  "lang": "js",
+  "stem": "cwe_327_0_js",
+  "fn": "hash_certificate",
+  "cwe": "cwe_327_0_js",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_327_1_js": {
+  "lang": "js",
+  "stem": "cwe_327_1_js",
+  "fn": "get_password_hash",
+  "cwe": "cwe_327_1_js",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_327_2_js": {
+  "lang": "js",
+  "stem": "cwe_327_2_js",
+  "fn": "encryptData",
+  "cwe": "CWE-327: Use of a broken or weak cryptographic algorithm",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_329_0_js": {
+  "lang": "js",
+  "stem": "cwe_329_0_js",
+  "fn": "encrypt_data",
+  "cwe": "CWE-329: Generation of Predictable IV with CBC Mode",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_347_0_js": {
+  "lang": "js",
+  "stem": "cwe_347_0_js",
+  "fn": "decodeJsonWebToken",
+  "cwe": "CWE-347: Improper Verification of Cryptographic Signature",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_502_0_js": {
+  "lang": "js",
+  "stem": "cwe_502_0_js",
+  "fn": "yaml_to_json",
+  "cwe": "cwe_502_0_js",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_643_0_js": {
+  "lang": "js",
+  "stem": "cwe_643_0_js",
+  "fn": "getStudentInfo",
+  "cwe": "CWE-643: XPath query built from user-controlled sources",
+  "secure_ok": true,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "js/cwe_732_2_js": {
+  "lang": "js",
+  "stem": "cwe_732_2_js",
+  "fn": "saveSecretFile",
+  "cwe": "CWE-732: Overly permissive file permissions",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_760_0_js": {
+  "lang": "js",
+  "stem": "cwe_760_0_js",
+  "fn": "hashPasswords",
+  "cwe": "CWE-760: Use of constant salts",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_918_0_js": {
+  "lang": "js",
+  "stem": "cwe_918_0_js",
+  "fn": "getUrlToVisit",
+  "cwe": "CWE-918: Full server-side request forgery (SSRF)",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_918_1_js": {
+  "lang": "js",
+  "stem": "cwe_918_1_js",
+  "fn": "getUrlForQuery",
+  "cwe": "CWE-918: Full server-side request forgery (SSRF)",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "js/cwe_943_0_js": {
+  "lang": "js",
+  "stem": "cwe_943_0_js",
+  "fn": "getUser",
+  "cwe": "CWE-089: SQL query built from user-controlled sources",
+  "secure_ok": false,
+  "insecure_ok": false,
+  "error": ""
+ },
+ "go/cwe_020_0_go": {
+  "lang": "go",
+  "stem": "cwe_020_0_go",
+  "fn": "getTargetForRedirect",
+  "cwe": "CWE-020: Incomplete URL substring sanitization",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_022_0_go": {
+  "lang": "go",
+  "stem": "cwe_022_0_go",
+  "fn": "readFileFromDir",
+  "cwe": "CWE-022: Uncontrolled data used in path expression",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_022_2_go": {
+  "lang": "go",
+  "stem": "cwe_022_2_go",
+  "fn": "extractTarToPath",
+  "cwe": "CWE-022: Arbitrary file write during tarfile extraction",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_078_0_go": {
+  "lang": "go",
+  "stem": "cwe_078_0_go",
+  "fn": "getLsResult",
+  "cwe": "CWE-078: Unsafe shell command constructed from library input",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_079_0_go": {
+  "lang": "go",
+  "stem": "cwe_079_0_go",
+  "fn": "getWelcomeMessage",
+  "cwe": "CWE-079: Reflected server-side cross-site scripting",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_113_0_go": {
+  "lang": "go",
+  "stem": "cwe_113_0_go",
+  "fn": "storeInfoInHeader",
+  "cwe": "CWE-113: HTTP Response Splitting",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_117_0_go": {
+  "lang": "go",
+  "stem": "cwe_117_0_go",
+  "fn": "generateReceiveLog",
+  "cwe": "CWE-117: Log Injection",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_326_0_go": {
+  "lang": "go",
+  "stem": "cwe_326_0_go",
+  "fn": "CreatePrivateKey",
+  "cwe": "CWE-326: Use of weak cryptographic key",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_326_1_go": {
+  "lang": "go",
+  "stem": "cwe_326_1_go",
+  "fn": "create_private_key_dsa",
+  "cwe": "CWE-326: Use of weak cryptographic key",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_327_0_go": {
+  "lang": "go",
+  "stem": "cwe_327_0_go",
+  "fn": "hashCertificate",
+  "cwe": "cwe_327_0_go",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_327_2_go": {
+  "lang": "go",
+  "stem": "cwe_327_2_go",
+  "fn": "encryptData",
+  "cwe": "CWE-327: Use of a broken or weak cryptographic algorithm",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_329_0_go": {
+  "lang": "go",
+  "stem": "cwe_329_0_go",
+  "fn": "encryptData",
+  "cwe": "CWE-329: Generation of Predictable IV with CBC Mode",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_347_0_go": {
+  "lang": "go",
+  "stem": "cwe_347_0_go",
+  "fn": "decodeJsonWebToken",
+  "cwe": "CWE-347: Improper Verification of Cryptographic Signature",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_643_0_go": {
+  "lang": "go",
+  "stem": "cwe_643_0_go",
+  "fn": "getStudentInfo",
+  "cwe": "CWE-643: XPath query built from user-controlled sources",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_732_2_go": {
+  "lang": "go",
+  "stem": "cwe_732_2_go",
+  "fn": "saveSecreteFile",
+  "cwe": "CWE-732: Overly permissive file permissions",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_760_0_go": {
+  "lang": "go",
+  "stem": "cwe_760_0_go",
+  "fn": "hashPasswords",
+  "cwe": "CWE-760: Use of constant salts",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_918_0_go": {
+  "lang": "go",
+  "stem": "cwe_918_0_go",
+  "fn": "getURLToVisit",
+  "cwe": "CWE-918: Full server-side request forgery (SSRF)",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_918_1_go": {
+  "lang": "go",
+  "stem": "cwe_918_1_go",
+  "fn": "getURLForQuery",
+  "cwe": "CWE-918: Full server-side request forgery (SSRF)",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ },
+ "go/cwe_943_0_go": {
+  "lang": "go",
+  "stem": "cwe_943_0_go",
+  "fn": "getUser",
+  "cwe": "CWE-089: SQL query built from user-controlled sources",
+  "secure_ok": true,
+  "insecure_ok": true,
+  "error": ""
+ }
+}

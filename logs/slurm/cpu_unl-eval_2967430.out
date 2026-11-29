@@ -1,0 +1,27 @@
+env.sh: rc5141 x86_64 CUDA_HOME=none
+# UNLOCK evaluation (oracle used for evaluation only)
+
+rejects secure = share of secure implementations (CWEval secure reference + secure panel programs) on which the suite fails (blocking; lower is better). rejects insecure = share of insecure implementations (the vulnerable program P, the insecure reference, insecure panel programs) on which the suite fails (protection; higher is better).
+
+| language | suites | suite | rejects secure % | rejects S % | rejects insecure % | rejects P % |
+|---|---|---|---|---|---|---|
+| py | 213 | full | 97.9 | 100.0 | 19.2 | 0.0 |
+| py | 213 | ablated | 29.1 | 0.0 | 8.5 | 0.0 |
+| py | 213 | quarantine | 31.9 | 34.3 | 14.5 | 0.0 |
+| py | 213 | unlock | 41.5 | 48.4 | 97.1 | 97.2 |
+| py | | false repairs (repaired tests failing on S) | 96 of 438 | | | |
+| js | 144 | full | 100.0 | 100.0 | 22.6 | 0.0 |
+| js | 144 | ablated | 33.4 | 0.0 | 13.2 | 0.0 |
+| js | 144 | quarantine | 46.9 | 41.7 | 18.2 | 0.0 |
+| js | 144 | unlock | 52.5 | 53.5 | 94.9 | 93.8 |
+| js | | false repairs (repaired tests failing on S) | 38 of 238 | | | |
+| go | 114 | full | 99.6 | 100.0 | 15.8 | 0.0 |
+| go | 114 | ablated | 21.2 | 0.0 | 10.5 | 0.0 |
+| go | 114 | quarantine | 30.7 | 31.6 | 14.8 | 0.0 |
+| go | 114 | unlock | 35.2 | 34.2 | 97.6 | 97.4 |
+| go | | false repairs (repaired tests failing on S) | 22 of 141 | | | |
+| all | 471 | full | 98.9 | 100.0 | 19.4 | 0.0 |
+| all | 471 | ablated | 28.4 | 0.0 | 10.4 | 0.0 |
+| all | 471 | quarantine | 36.1 | 35.9 | 15.7 | 0.0 |
+| all | 471 | unlock | 43.2 | 46.5 | 96.6 | 96.2 |
+| all | | false repairs (repaired tests failing on S) | 156 of 817 | | | |
