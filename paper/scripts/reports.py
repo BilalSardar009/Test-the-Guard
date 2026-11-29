@@ -53,7 +53,7 @@ def num(s):
     s = s.strip().replace("%", "")
     if s in ("-", "", "nan"):
         return None
-    m = re.match(r"^[+]?(-?\d+(?:\.\d+)?)", s)
+    m = re.match(r"^[+]?(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)", s)
     return float(m.group(1)) if m else None
 
 

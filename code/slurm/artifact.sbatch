@@ -22,7 +22,8 @@ OUT=${OUT:-/scratch/$PROJECT/spd/artifact}
 A=$OUT/tse-artifact
 echo "=== artifact build $(date)"
 mkdir -p "$OUT"
-rm -rf "$A" && mkdir -p "$A"/{code,data,logs}
+rm -f "$OUT/COMPLETENESS.txt"
+[ -d "$A" ] && chmod -R u+w "$A" 2>/dev/null; rm -rf "$A" && mkdir -p "$A"/{code,data,logs}
 
 # ---------- 0. sizes before copying (for the record)
 { echo "# sizes of the source folders ($(date))"; du -sh "$CODE" "$CODE/logs" 2>/dev/null
@@ -35,7 +36,7 @@ rsync -a --exclude logs/ --exclude .git/ --exclude __pycache__/ --exclude '*.pyc
       "$CODE/" "$A/code/"
 
 # ---------- 2. data: the four study folders, without cloned repositories, toolchains and caches
-EXC=(--exclude repos/ --exclude worktrees/ --exclude work/ --exclude node_modules/ --exclude gopath/ --exclude toolchain*/
+EXC=(--exclude repos/ --exclude gomod/ --exclude venv/ --exclude worktrees/ --exclude work/ --exclude node_modules/ --exclude gopath/ --exclude toolchain*/
      --exclude .cache/ --exclude __pycache__/ --exclude 'hf/' --exclude '*.lock' --exclude 'tmp*/' --exclude sandbox*/)
 for d in study cse e7 rq4; do
   if [ -d "$RUNS/$d" ]; then rsync -a "${EXC[@]}" "$RUNS/$d/" "$A/data/$d/"; echo "copied $d"; else echo "MISSING $RUNS/$d"; fi
@@ -43,6 +44,13 @@ done
 
 # ---------- 3. logs: every job log of the study and the list of all jobs
 rsync -a "$CODE/logs/" "$A/logs/slurm/" 2>/dev/null
+# completeness: every file of the source folders (minus the excluded caches) must be in the package
+for d in study cse e7 rq4; do
+  n_src=$(rsync -a --dry-run --out-format='%n' "${EXC[@]}" "$RUNS/$d/" /tmp/nonexistent_$$/ 2>/dev/null | grep -v '/$' | wc -l)
+  n_pkg=$(find "$A/data/$d" \( -type f -o -type l \) | wc -l)
+  echo "completeness $d: source $n_src files, package $n_pkg files" | tee -a "$OUT/COMPLETENESS.txt"
+  [ "$n_src" = "$n_pkg" ] || { echo "!!! file counts differ for $d; stopping"; exit 1; }
+done
 sacct -X -S 2026-11-01 -A "$PROJECT" -o JobID%12,JobName%40,Partition%12,State%22,Elapsed,Start,End,ExitCode -P \
   > "$A/logs/jobs.tsv" 2>/dev/null || true
 
@@ -57,12 +65,15 @@ cp "$A/ENVIRONMENT.txt" "$OUT/"
 
 # ---------- 5. secret scan: files that match are moved out of the package and listed
 cd "$A"
-grep -rIlE 'hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|HF_TOKEN=[A-Za-z0-9]|xox[bp]-[A-Za-z0-9-]{10,}' . \
+# Credentials (Hugging Face, GitHub, Slack tokens). PEM private keys are NOT treated as secrets: they are test fixtures
+# that the models generated for CWEval's cryptography tasks (listed in PEM_FILES.txt for the record).
+grep -rIlE 'hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|HF_TOKEN=[A-Za-z0-9]|xox[bp]-[A-Za-z0-9-]{10,}' . \
   > "$OUT/SECRET_SCAN.txt" 2>/dev/null || true
+grep -rIlE 'BEGIN [A-Z ]*PRIVATE KEY' . > "$OUT/PEM_FILES.txt" 2>/dev/null || true
+echo "files with generated PEM keys (kept): $(wc -l < "$OUT/PEM_FILES.txt")"
 if [ -s "$OUT/SECRET_SCAN.txt" ]; then
-  echo "!!! possible secrets in these files; they are moved to $OUT/quarantined and left out of the package:"; cat "$OUT/SECRET_SCAN.txt"
-  mkdir -p "$OUT/quarantined"; while read -r f; do mkdir -p "$OUT/quarantined/$(dirname "$f")"; mv "$f" "$OUT/quarantined/$f"; done < "$OUT/SECRET_SCAN.txt"
-else echo "secret scan: nothing found"; fi
+  echo "!!! possible credentials in these files. Nothing was removed and NO bundle was built; check them first:"; cat "$OUT/SECRET_SCAN.txt"; exit 1
+else echo "secret scan: no credentials found"; fi
 
 # ---------- 6. compress large text files (jsonl, logs, md) in place; keeps every file, only gzips it
 find . -type f \( -name '*.jsonl' -o -name '*.out' -o -name '*.log' -o -name '*.json' \) -size +5M -print0 | xargs -0 -r -P "${SLURM_CPUS_PER_TASK:-4}" -n 8 gzip -9
@@ -92,19 +103,25 @@ cp MANIFEST.sha256 "$OUT/"
 
 # ---------- 8. the two bundles
 cd "$OUT"
+rm -f tse-artifact-github.zip tse-artifact-full.tar.gz COMPLETENESS.txt.bak
 find tse-artifact -type f -size +90M > LARGE_FILES.txt
 echo "files over 90 MB (only in the full bundle): $(wc -l < LARGE_FILES.txt)"
 python3 - <<'PY'
 import os, zipfile
 big = set(l.strip() for l in open("LARGE_FILES.txt") if l.strip())
+only_full = lambda p: p in big or "/fix_bak_" in p or "/fix_raw/" in p
+skipped = []
 n = 0
 with zipfile.ZipFile("tse-artifact-github.zip", "w", zipfile.ZIP_DEFLATED, allowZip64=True) as z:
     for root, _, files in os.walk("tse-artifact"):
         for f in files:
             p = os.path.join(root, f)
-            if p not in big:
+            if only_full(p):
+                skipped.append(p)
+            else:
                 z.write(p); n += 1
-print("github zip:", n, "files")
+open("ONLY_IN_FULL_ARCHIVE.txt", "w").write("\n".join(sorted(skipped)) + "\n")
+print("github zip:", n, "files; only in the full archive:", len(skipped), "files (ONLY_IN_FULL_ARCHIVE.txt)")
 PY
 tar -czf tse-artifact-full.tar.gz tse-artifact
 ls -la "$OUT"

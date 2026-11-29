@@ -48,6 +48,7 @@
   .pill { border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; border:1px solid; }
   .ok { color:var(--green); border-color:var(--green); background:#e9f7f0; } .bad { color:var(--red); border-color:var(--red); background:#fdeeee; } .na { color:var(--ink2); border-color:var(--line); background:#f4f5f8; }
   .explain { margin-top:10px; color:var(--ink2); }
+  #stable th { cursor:pointer; white-space:nowrap; } #stable th:hover { color:var(--blue); } #stable tr.full td { background:#f3f6fd; }
   table { border-collapse:collapse; width:100%; font-size:14px; } th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; }
   th { color:var(--ink2); font-weight:600; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
   .tip { position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12.5px; padding:6px 9px; border-radius:6px; opacity:0; transition:opacity .1s; z-index:9; max-width:280px; }
@@ -63,7 +64,7 @@
 <body>
 <nav><div class="in">
   <a href="#top"><b>Tests That Guard the Bug</b></a><a href="#example">Example</a><a href="#rq1">RQ1 Prevalence</a><a href="#rq2">RQ2 Laws</a>
-  <a href="#rq3">RQ3 Impact</a><a href="#qual">How it looks</a><a href="#rq4">RQ4 Real projects</a><a href="#rq5">RQ5 UNLOCK</a><a href="#e6">Replication</a><a href="#repro">Reproduce</a>
+  <a href="#rq3">RQ3 Impact</a><a href="#qual">How it looks</a><a href="#rq4">RQ4 Real projects</a><a href="#rq5">RQ5 UNLOCK</a><a href="#e6">Replication</a><a href="#supp">Supplement data</a><a href="#repro">Reproduce</a>
 </div></nav>
 
 <div class="wrap">
@@ -71,7 +72,7 @@
   <h1>Tests That Guard the Bug</h1>
   <div class="sub">How AI-written regression tests lock in vulnerabilities and block security fixes &mdash; and how to unlock them.</div>
   <div class="authors">Bilal Sardar, Prabhat Kumar, Ankit Agrawal and A.K.M. Najmul Islam &middot; LUT University, Finland</div>
-  <div class="btns"><a class="btn pri" href="paper/tse_paper.pdf">Paper (PDF)</a><a class="btn" id="repolink" href="#repro">Code &amp; data</a><a class="btn" href="#repro">Reproduce</a></div>
+  <div class="btns"><a class="btn pri" href="paper/tse_paper.pdf">Paper (PDF)</a><a class="btn" href="paper/tse_supplement.pdf">Supplement (PDF)</a><a class="btn" href="#supp">Supplement data</a><a class="btn" id="repolink" href="#repro">Code &amp; data</a><a class="btn" href="#repro">Reproduce</a></div>
   <div class="stats" id="stats"></div>
 </header>
 
@@ -147,6 +148,20 @@
   <h2>Replication on CodeSecEval</h2>
   <p class="lead">We re-ran the whole controlled study, unchanged, on a second benchmark. The effects are smaller there, as the theory predicts for a benchmark whose weaknesses are rarely lockable, but they point the same way.</p>
   <div class="card"><table id="e6tab"></table></div>
+</section>
+
+<section id="supp">
+  <h2>Supplementary data</h2>
+  <p class="lead">Every table of the supplement, row for row, for every language, writer, fixer and condition. Filter, sort by any column, or download a table as CSV. The same numbers are in the <a href="paper/tse_supplement.pdf">supplement PDF</a> and are generated from the same reports.</p>
+  <div class="card">
+    <div class="ctrl" id="stab"></div>
+    <div class="ctrl" id="slang"></div>
+    <div class="ctrl" id="sfix"></div>
+    <h3 style="margin-top:4px" id="stitle"></h3>
+    <p class="muted" id="snote"></p>
+    <div style="overflow-x:auto"><table id="stable"></table></div>
+    <div class="ctrl" style="margin-top:10px"><span class="muted" id="scount"></span><button id="scsv">Download CSV</button></div>
+  </div>
 </section>
 
 <section id="take">
@@ -348,6 +363,45 @@ $("e6tab").innerHTML = "<tr><th></th><th class=n>CWEval</th><th class=n>CodeSecE
   ["Mergeable fixes: full → blocking tests removed", `${M.mrgFull}% → ${M.mrgAbl}%`, `${M.csMrgFull}% → ${M.csMrgAbl}%`],
   ["Share of achievable fixes the blocking tests prevent", `${M.cwLost}%`, `${M.csLost}%`],
   ["Quarantine: share of the oracle gain recovered", `${M.recAll}%`, `${M.csRec}%`]].map(r => `<tr><td>${r[0]}</td><td class=n>${r[1]}</td><td class=n>${r[2]}</td></tr>`).join("");
+
+// ---------- supplementary tables
+(function(){
+  const S = D.supp, ANY = "*"; let cur = "conds", lang = ANY, fix = ANY, sortC = -1, sortD = 1;
+  const isNum = v => typeof v === "number";
+  const idx = t => [t.cols.indexOf("Language"), Math.max(t.cols.indexOf("Fixer"), t.cols.indexOf("Writer"))];
+  function rows(){
+    const t = S[cur], [li, fi] = idx(t);
+    let r = t.rows.filter(x => (lang === ANY || li < 0 || x[li] === lang) && (fix === ANY || fi < 0 || x[fi] === fix));
+    if (sortC >= 0) r = r.slice().sort((a, b) => { const x = a[sortC], y = b[sortC]; if (x === null) return 1; if (y === null) return -1; return (isNum(x) ? x - y : String(x).localeCompare(String(y))) * sortD; });
+    return r;
+  }
+  const fmt = (v, c) => v === null ? "&ndash;" : (/^p \(/.test(c) && v === 0.0009 ? "&lt;0.001" : (isNum(v) ? v.toLocaleString("en-US", {maximumFractionDigits:3}) : v));
+  function draw(){
+    const t = S[cur], r = rows();
+    $("stitle").textContent = `Table ${t.tab}. ${t.title}`; $("snote").textContent = t.note;
+    $("stable").innerHTML = "<tr>" + t.cols.map((c, i) => `<th class="${isNum(t.rows[0][i]) ? "n" : ""}" data-i="${i}">${c}${i === sortC ? (sortD > 0 ? " &#9650;" : " &#9660;") : ""}</th>`).join("") + "</tr>" +
+      r.map(x => `<tr class="${x.includes("full") ? "full" : ""}">` + x.map((v, i) => `<td class="${isNum(v) || v === null ? "n" : ""}">${fmt(v, t.cols[i])}</td>`).join("") + "</tr>").join("");
+    [...$("stable").querySelectorAll("th")].forEach(th => th.onclick = () => { const i = +th.dataset.i; if (sortC === i) sortD = -sortD; else { sortC = i; sortD = 1; } draw(); });
+    $("scount").textContent = `${r.length} of ${t.rows.length} rows` + (t.rows.some(x => x.includes("full")) ? " (shaded: full suite)" : "");
+  }
+  function filters(){
+    const t = S[cur], [li, fi] = idx(t);
+    const ord = D.models.map(m => D.names[m]), rk = v => { const i = ord.indexOf(v); return i < 0 ? 99 : i; };
+    const ls = li < 0 ? [] : [...new Set(t.rows.map(x => x[li]))], fs = fi < 0 ? [] : [...new Set(t.rows.map(x => x[fi]))].sort((a, b) => rk(a) - rk(b));
+    if (!ls.includes(lang)) lang = ANY; if (!fs.includes(fix)) fix = ANY;
+    $("slang").style.display = ls.length > 1 ? "" : "none"; $("sfix").style.display = fs.length > 1 ? "" : "none";
+    const lab = v => v === "All" || v === "all" ? "Pooled" : v;
+    buttons("slang", [[ANY, "All languages"]].concat(ls.map(x => [x, lab(x)])), lang, k => { lang = k; draw(); });
+    if (fi >= 0) buttons("sfix", [[ANY, `All ${t.cols[fi].toLowerCase()}s`]].concat(fs.map(x => [x, lab(x)])), fix, k => { fix = k; draw(); });
+  }
+  buttons("stab", Object.entries(S).map(([k, t]) => [k, `${t.tab}: ${t.title}`]), cur, k => { cur = k; sortC = -1; filters(); draw(); });
+  $("scsv").onclick = () => {
+    const t = S[cur], q = v => v === null ? "" : (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v);
+    const csv = [t.cols].concat(rows()).map(x => x.map(q).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = `supplement_${t.tab}_${cur}.csv`; a.click();
+  };
+  filters(); draw();
+})();
 </script>
 </body>
 </html>

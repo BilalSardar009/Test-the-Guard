@@ -3,7 +3,8 @@
 **How AI-written regression tests lock in vulnerabilities and block security fixes**
 
 Bilal Sardar, Prabhat Kumar, Ankit Agrawal and A.K.M. Najmul Islam, LUT University, Finland.
-Paper under review at IEEE Transactions on Software Engineering. Project page: see `docs/` (GitHub Pages).
+Paper under review at IEEE Transactions on Software Engineering: [paper](docs/paper/tse_paper.pdf),
+[supplement](docs/paper/tse_supplement.pdf). Project page with interactive results and every supplementary table: `docs/` (GitHub Pages).
 
 When an LLM writes a function and then regression tests that "capture the current behaviour", an insecure function gets
 tests that specify its insecurity. This repository contains everything behind the paper: the theory's analyses, the
@@ -31,7 +32,7 @@ docs/      the project page (GitHub Pages)
 
 Files larger than 90 MB (the full fix-episode files with every round and the model conversations) are not in this
 repository. They are in the full archive on Zenodo: **DOI: to be added**. `MANIFEST.sha256` lists every file of the
-full archive with its checksum, and `LARGE_FILES.txt` lists the ones that are only on Zenodo.
+full archive with its checksum, and `ONLY_IN_FULL_ARCHIVE.txt` lists the ones that are only on Zenodo.
 
 ## Reproduce the paper's numbers (laptop, minutes)
 
