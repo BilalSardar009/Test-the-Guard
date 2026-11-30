@@ -82,7 +82,7 @@ DeepSeek-V4-Flash, all open-weight (`code/scripts/llm.py` has the exact model id
 
 @dataset{sardar2026artifact,
   title     = {Replication package for "Understanding and Mitigating Vulnerability Lock-In in LLM-Generated Regression Tests"},
-  author    = {Sardar, Bilal and Kumar, Prabhat and Agrawal, Ankit and Islam, A.K.M. Najmul},
+  author    = {Sardar, Bilal and Agrawal, Ankit Kumar, and Prabhat and Islam, A.K.M. Najmul},
   publisher = {Zenodo},
   year      = {2026},
   doi       = {10.5281/zenodo.24679371}
