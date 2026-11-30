@@ -3,6 +3,8 @@
 **How AI-written regression tests lock in vulnerabilities and block security fixes**
 
 Bilal Sardar, Prabhat Kumar, Ankit Agrawal and A.K.M. Najmul Islam, LUT University, Finland.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24679371.svg)](https://doi.org/10.5281/zenodo.24679371)
+
 Paper under review at IEEE Transactions on Software Engineering: [paper](docs/paper/tse_paper.pdf),
 [supplement](docs/paper/tse_supplement.pdf). Project page with interactive results and every supplementary table: `docs/` (GitHub Pages).
 
@@ -31,7 +33,7 @@ docs/      the project page (GitHub Pages)
 ```
 
 Files larger than 90 MB (the full fix-episode files with every round and the model conversations) are not in this
-repository. They are in the full archive on Zenodo: **DOI: to be added**. `MANIFEST.sha256` lists every file of the
+repository. They are in the full archive on Zenodo: **[10.5281/zenodo.24679371](https://doi.org/10.5281/zenodo.24679371)**. `MANIFEST.sha256` lists every file of the
 full archive with its checksum, and `ONLY_IN_FULL_ARCHIVE.txt` lists the ones that are only on Zenodo.
 
 ## Reproduce the paper's numbers (laptop, minutes)
@@ -76,6 +78,14 @@ DeepSeek-V4-Flash, all open-weight (`code/scripts/llm.py` has the exact model id
   journal = {IEEE Transactions on Software Engineering},
   note    = {Under review},
   year    = {2027}
+}
+
+@dataset{sardar2026artifact,
+  title     = {Replication package for "Tests That Guard the Bug"},
+  author    = {Sardar, Bilal and Kumar, Prabhat and Agrawal, Ankit and Islam, A.K.M. Najmul},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24679371}
 }
 ```
 

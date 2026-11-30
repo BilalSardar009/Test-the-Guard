@@ -47,31 +47,31 @@ def _p(x):
 ln = lambda k: {"py": "Python", "js": "JavaScript", "go": "Go"}.get(k, "All")
 wn = lambda m: D.MODEL_SHORT.get(m, "all")
 supp = {}
-supp["conds"] = dict(title="Every outcome of every fix condition", tab="S1-S3",
+supp["conds"] = dict(short="S1–S3 · Fix conditions", title="Every outcome of every fix condition", tab="S1-S3",
     note="Episodes (n) and outcomes in %. Quarantine and UNLOCK use the fix tasks with at least one flagged test.",
     cols=["Language", "Fixer", "Condition", "n", "fixed r1 %", "fixed %", "green %", "mergeable %", "rev. insecure %", "rev. broken %"],
     rows=[[ln(l), wn(m), c, D.RQ3[(l, m, c)][0]] + [_f(x) for x in D.RQ3[(l, m, c)][1:]]
           for l in L for m in D.MODELS for c in D.CONDS if (l, m, c) in D.RQ3])
-supp["edit"] = dict(title="Editable tests", tab="S4",
+supp["edit"] = dict(short="S4 · Editable tests", title="Editable tests", tab="S4",
     note="Share of editable-condition episodes in which the fixer changed a blocking test in any round, the mergeable rate, and both (%).",
     cols=["Language", "Fixer", "changed a blocking test %", "mergeable %", "mergeable and changed %"],
     rows=[[ln(l), wn(m)] + [_f(x) for x in D.EDIT_CHANGED[(l, m)]] for l in L for m in D.MODELS if (l, m) in D.EDIT_CHANGED])
-supp["p1"] = dict(title="Theorem 1 per language and writer", tab="S5",
+supp["p1"] = dict(short="S5 · Theorem 1", title="Theorem 1 per language and writer", tab="S5",
     note="Per-test VE rate on insecure programs, SP rate on secure programs, iota with 95% cluster-bootstrap CI, conditional iota, and agreement with the vulnerability predicate.",
     cols=["Language", "Writer", "tests (ins.)", "VE %", "tests (sec.)", "SP %", "iota", "CI low", "CI high", "cond. iota", "agree %"],
     rows=[[ln(l), wn(w), r["n_ins"], _f(r["ve"]), r["n_sec"], _f(r["sp"]), _f(r["iota"]), _f(r["lo"]), _f(r["hi"]), _f(r["ciota"]), _f(r["agree"])]
           for (l, w), r in D.P1.items()])
-supp["p3"] = dict(title="Theorem 3 (suite law) per language and writer", tab="S6",
+supp["p3"] = dict(short="S6 · Theorem 3", title="Theorem 3 (suite law) per language and writer", tab="S6",
     note="Observed and predicted share of insecure-program suites with a strict VE test, zero inflation, intra-suite correlation, predicted share at n = 5/10/20 tests, and AIC of the zero-inflated vs plain beta-binomial fit.",
     cols=["Language", "Writer", "suites", "obs. %", "pred. %", "pi0", "ICC", "n=5 %", "n=10 %", "n=20 %", "AIC (ZI)", "AIC (BB)"],
     rows=[[ln(l), wn(w), r["n"], _f(r["obs"]), _f(r["pred"]), _f(r["pi0"], 2), _f(r["icc"], 2)] + [_f(x) for x in r["at"]] + [r["aic_zi"], r["aic_bb"]]
           for (l, w), r in D.P3.items()])
-supp["p7"] = dict(title="Proposition 1 per language and fixer", tab="S7",
+supp["p7"] = dict(short="S7 · Proposition 1", title="Proposition 1 per language and fixer", tab="S7",
     note="Fix rate without blocking tests f, fixes lost l (pp), share lost l/f with 95% CI, Holm-adjusted p of ablated minus full (fixed, mergeable). p shown as 0.0009 means p < 0.001.",
     cols=["Language", "Fixer", "pairs", "f %", "l (pp)", "l/f", "CI low", "CI high", "p (fixed)", "p (merge.)"],
     rows=[[ln(l), wn(m), r["pairs"], _f(r["f"]), _f(r["l"]), _f(r["rel"], 2), _f(r["lo"], 2), _f(r["hi"], 2), _p(r["p_fix"]), _p(r["p_mrg"])]
           for (l, m), r in D.P7.items() if l != "all"])
-supp["cwe"] = dict(title="Mergeable fixes by CWE and condition", tab="S8",
+supp["cwe"] = dict(short="S8 · By CWE", title="Mergeable fixes by CWE and condition", tab="S8",
     note="All languages and fixers (%).", cols=["CWE"] + [c if c != "unlock" else "UNLOCK" for c in D.CONDS],
     rows=[[f"CWE-{c}"] + [_f(r[k]) for k in D.CONDS] for c, r in sorted(D.CWE_MERGE.items())])
 

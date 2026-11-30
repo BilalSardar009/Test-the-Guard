@@ -12,7 +12,7 @@
   body { margin:0; font:16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
   a { color:var(--blue); }
   nav { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
-  nav .in { max-width:1080px; margin:auto; padding:8px 20px; display:flex; gap:18px; flex-wrap:wrap; font-size:14px; }
+  nav .in { max-width:1080px; margin:auto; padding:10px 20px; display:flex; gap:20px; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; font-size:14px; } nav .in a:first-child { margin-right:auto; } @media (max-width:760px) { nav .in a:first-child { display:none; } }
   nav a { color:var(--ink2); text-decoration:none; } nav a:hover { color:var(--blue); }
   .wrap { max-width:1080px; margin:auto; padding:0 20px; }
   header { padding:56px 0 24px; }
@@ -24,7 +24,7 @@
   .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:30px 0 8px; }
   .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
-  .stat b { display:block; font-size:28px; line-height:1.15; }
+  .stat b { display:block; font-size:26px; line-height:1.15; white-space:nowrap; }
   .stat span { color:var(--ink2); font-size:14px; }
   section { padding:44px 0 8px; scroll-margin-top:48px; }
   h2 { font-size:26px; margin:0 0 6px; } h3 { font-size:18px; margin:22px 0 6px; }
@@ -48,7 +48,7 @@
   .pill { border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; border:1px solid; }
   .ok { color:var(--green); border-color:var(--green); background:#e9f7f0; } .bad { color:var(--red); border-color:var(--red); background:#fdeeee; } .na { color:var(--ink2); border-color:var(--line); background:#f4f5f8; }
   .explain { margin-top:10px; color:var(--ink2); }
-  #stable th { cursor:pointer; white-space:nowrap; } #stable th:hover { color:var(--blue); } #stable tr.full td { background:#f3f6fd; }
+  .sbox { max-height:520px; overflow:auto; border:1px solid var(--line); border-radius:8px; } #stable { margin:0; } #stable th { position:sticky; top:0; background:var(--card); z-index:1; box-shadow:0 1px 0 var(--line); } #stable th { cursor:pointer; white-space:nowrap; } #stable th:hover { color:var(--blue); } #stable tr.full td { background:#f3f6fd; }
   table { border-collapse:collapse; width:100%; font-size:14px; } th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; }
   th { color:var(--ink2); font-weight:600; } td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
   .tip { position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12.5px; padding:6px 9px; border-radius:6px; opacity:0; transition:opacity .1s; z-index:9; max-width:280px; }
@@ -58,21 +58,19 @@
   code { background:#eef1f6; padding:1px 5px; border-radius:4px; font-size:90%; }
   footer { margin:50px 0 30px; color:var(--ink2); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
   .muted { color:var(--ink2); font-size:13px; }
-  @media (max-width:640px){ nav .in a:not(:first-child){ display:none; } }
+  @media (max-width:640px){ nav .in { gap:16px; } }
 </style>
 </head>
 <body>
 <nav><div class="in">
-  <a href="#top"><b>Tests That Guard the Bug</b></a><a href="#example">Example</a><a href="#rq1">RQ1 Prevalence</a><a href="#rq2">RQ2 Laws</a>
-  <a href="#rq3">RQ3 Impact</a><a href="#qual">How it looks</a><a href="#rq4">RQ4 Real projects</a><a href="#rq5">RQ5 UNLOCK</a><a href="#e6">Replication</a><a href="#supp">Supplement data</a><a href="#repro">Reproduce</a>
+  <a href="#top"><b>Tests That Guard the Bug</b></a><a href="#example">Example</a><a href="#rq1">RQ1</a><a href="#rq2">RQ2</a><a href="#rq3">RQ3</a><a href="#rq4">RQ4</a><a href="#rq5">RQ5</a><a href="#e6">Replication</a><a href="#supp">Supplement</a><a href="#repro">Reproduce</a>
 </div></nav>
 
 <div class="wrap">
 <header id="top">
   <h1>Tests That Guard the Bug</h1>
   <div class="sub">How AI-written regression tests lock in vulnerabilities and block security fixes &mdash; and how to unlock them.</div>
-  <div class="authors">Bilal Sardar, Prabhat Kumar, Ankit Agrawal and A.K.M. Najmul Islam &middot; LUT University, Finland</div>
-  <div class="btns"><a class="btn pri" href="paper/tse_paper.pdf">Paper (PDF)</a><a class="btn" href="paper/tse_supplement.pdf">Supplement (PDF)</a><a class="btn" href="#supp">Supplement data</a><a class="btn" id="repolink" href="#repro">Code &amp; data</a><a class="btn" href="#repro">Reproduce</a></div>
+  <div class="btns"><a class="btn pri" href="https://doi.org/10.5281/zenodo.24679371">Zenodo archive &middot; DOI 10.5281/zenodo.24679371</a><a class="btn" href="https://github.com/BilalSardar009/Test-the-Guard">GitHub repository</a><a class="btn" href="#supp">Supplementary tables</a><a class="btn" href="paper/tse_supplement.pdf">Supplement (PDF)</a><a class="btn" href="#repro">Reproduce</a></div>
   <div class="stats" id="stats"></div>
 </header>
 
@@ -159,7 +157,7 @@
     <div class="ctrl" id="sfix"></div>
     <h3 style="margin-top:4px" id="stitle"></h3>
     <p class="muted" id="snote"></p>
-    <div style="overflow-x:auto"><table id="stable"></table></div>
+    <div class="sbox"><table id="stable"></table></div>
     <div class="ctrl" style="margin-top:10px"><span class="muted" id="scount"></span><button id="scsv">Download CSV</button></div>
   </div>
 </section>
@@ -176,23 +174,15 @@
 
 <section id="repro">
   <h2>Reproduce</h2>
-  <p class="lead">Everything runs from one repository with open-weight models; the full episode data are archived on Zenodo.</p>
+  <p class="lead">Everything runs from one repository with open-weight models; the complete data, including the full fix episodes too large for GitHub, are archived on <a href="https://doi.org/10.5281/zenodo.24679371">Zenodo (DOI 10.5281/zenodo.24679371)</a>.</p>
   <div class="card">
-<pre>git clone &lt;this repository&gt; &amp;&amp; cd &lt;repository&gt;
+<pre>git clone https://github.com/BilalSardar009/Test-the-Guard.git &amp;&amp; cd Test-the-Guard
 # numbers, tables and figures of the paper from the shipped reports
 cd paper &amp;&amp; python scripts/tables.py &amp;&amp; python scripts/check.py
 # re-run a stage of the study (Slurm cluster; see code/README.md)
 cd ../code &amp;&amp; source slurm/env.sh &amp;&amp; python scripts/study.py vet --help</pre>
     <p class="muted">Repository layout: <code>code/</code> study code and Slurm jobs &middot; <code>data/</code> programs, tests, execution results, fix episodes, field-study data &middot; <code>logs/</code> all job logs &middot; <code>paper/</code> paper sources, the scripts that turn the reports into every number, and the human labels &middot; <code>docs/</code> this page.</p>
   </div>
-  <div class="card"><b>Cite</b>
-<pre>@article{sardar2027tests,
-  title   = {Tests That Guard the Bug: How AI-Written Regression Tests Lock In Vulnerabilities and Block Security Fixes},
-  author  = {Sardar, Bilal and Kumar, Prabhat and Agrawal, Ankit and Islam, A.K.M. Najmul},
-  journal = {IEEE Transactions on Software Engineering},
-  note    = {Under review},
-  year    = {2027}
-}</pre></div>
 </section>
 
 <footer>All numbers on this page are generated from the same reports as the paper (<code>paper/scripts/site_data.py</code>). Models: open-weight LLMs only. Benchmarks: CWEval and CodeSecEval (not redistributed).</footer>
@@ -202,7 +192,6 @@ cd ../code &amp;&amp; source slurm/env.sh &amp;&amp; python scripts/study.py vet
 <script>
 const D = /*__DATA__*/null;
 const M = D.M, $ = id => document.getElementById(id);
-if (location.hostname.endsWith("github.io")) { const u = location.hostname.split(".")[0], r = location.pathname.split("/")[1]; if (r) document.getElementById("repolink").href = `https://github.com/${u}/${r}`; }
 const LN = {py:"Python", js:"JavaScript", go:"Go", all:"All"};
 const tip = $("tip");
 function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
@@ -323,7 +312,7 @@ buttons("condlang", [["py","Python"],["js","JavaScript"],["go","Go"]], condL, k 
 })();
 
 // ---------- qualitative stacked bars
-$("quallead").innerHTML = `Two of the authors coded 120 enforcing tests and 120 fix episodes independently (κ ${M.nineKAOne}–${M.nineKAThree} for the tests, ${M.nineKBOne} for the fixer's response). Half of the enforcing tests look harmless, and fixers rarely say that they gave up security: only ${M.nineCompAck} of ${M.nineCompN} compromising answers mention it.`;
+$("quallead").innerHTML = `Two raters coded 120 enforcing tests and 120 fix episodes independently (κ ${M.nineKAOne}–${M.nineKAThree} for the tests, ${M.nineKBOne} for the fixer's response). Half of the enforcing tests look harmless, and fixers rarely say that they gave up security: only ${M.nineCompAck} of ${M.nineCompN} compromising answers mention it.`;
 function stack(id, parts){ const svg = $(id); let x0 = 0; const W = 480, tot = parts.reduce((a, p) => a + p[1], 0);
   parts.forEach(([lab, v, c]) => { const w = W * v / tot; const rc = el("rect", {x:x0, y:10, width:Math.max(w - 2, 0), height:44, fill:c, rx:4}, svg);
     rc.onmousemove = e => showTip(e, `${lab}: ${v.toFixed(1)}%`); rc.onmouseleave = hideTip;
@@ -394,7 +383,7 @@ $("e6tab").innerHTML = "<tr><th></th><th class=n>CWEval</th><th class=n>CodeSecE
     buttons("slang", [[ANY, "All languages"]].concat(ls.map(x => [x, lab(x)])), lang, k => { lang = k; draw(); });
     if (fi >= 0) buttons("sfix", [[ANY, `All ${t.cols[fi].toLowerCase()}s`]].concat(fs.map(x => [x, lab(x)])), fix, k => { fix = k; draw(); });
   }
-  buttons("stab", Object.entries(S).map(([k, t]) => [k, `${t.tab}: ${t.title}`]), cur, k => { cur = k; sortC = -1; filters(); draw(); });
+  buttons("stab", Object.entries(S).map(([k, t]) => [k, t.short]), cur, k => { cur = k; sortC = -1; filters(); draw(); });
   $("scsv").onclick = () => {
     const t = S[cur], q = v => v === null ? "" : (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v);
     const csv = [t.cols].concat(rows()).map(x => x.map(q).join(",")).join("\n");

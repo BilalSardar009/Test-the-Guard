@@ -19,6 +19,7 @@ vals |= set(macros.values())
 tex = (Path(__file__).resolve().parent.parent / "main.tex").read_text()
 body = tex[tex.index(r"\begin{document}"):]
 body = re.sub(r"(?m)%.*$", "", body)
+body = re.sub(r"\\(url|href)\{[^}]*\}", "", body)  # DOIs and links are not results
 bad = []
 for m in re.finditer(r"(?<![\w.{])(\d+\.\d+)(?![\w.])", body):
     v = m.group(1)
