@@ -27,8 +27,6 @@ code/      study code and Slurm jobs (see code/README.md for every stage)
 data/      study data: CWEval study (data/study), CodeSecEval replication (data/cse),
            real-repository replay (data/e7), field study (data/rq4); files > 5 MB are gzip-compressed
 logs/      every Slurm job log of the study and the list of all jobs (logs/jobs.tsv)
-paper/     LaTeX sources, the reports copied from the cluster (paper/reports), the human labels and
-           qualitative codes (paper/data), and the scripts that produce every number (paper/scripts)
 docs/      the project page (GitHub Pages)
 ```
 
