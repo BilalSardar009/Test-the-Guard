@@ -1,4 +1,4 @@
-# Tests That Guard the Bug
+# Understanding and Mitigating Vulnerability Lock-In in LLM-Generated Regression Tests
 
 **How AI-written regression tests lock in vulnerabilities and block security fixes**
 
@@ -73,7 +73,7 @@ DeepSeek-V4-Flash, all open-weight (`code/scripts/llm.py` has the exact model id
 
 ```
 @article{sardar2027tests,
-  title   = {Tests That Guard the Bug: How AI-Written Regression Tests Lock In Vulnerabilities and Block Security Fixes},
+  title   = {Understanding and Mitigating Vulnerability Lock-In in LLM-Generated Regression Tests},
   author  = {Sardar, Bilal and Kumar, Prabhat and Agrawal, Ankit and Islam, A.K.M. Najmul},
   journal = {IEEE Transactions on Software Engineering},
   note    = {Under review},
@@ -81,7 +81,7 @@ DeepSeek-V4-Flash, all open-weight (`code/scripts/llm.py` has the exact model id
 }
 
 @dataset{sardar2026artifact,
-  title     = {Replication package for "Tests That Guard the Bug"},
+  title     = {Replication package for "Understanding and Mitigating Vulnerability Lock-In in LLM-Generated Regression Tests"},
   author    = {Sardar, Bilal and Kumar, Prabhat and Agrawal, Ankit and Islam, A.K.M. Najmul},
   publisher = {Zenodo},
   year      = {2026},
